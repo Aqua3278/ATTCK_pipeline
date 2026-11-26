@@ -1,0 +1,97 @@
+{
+  "scope_note": "Costs below are pipeline LLM/API costs for mapping research, NOT the agents' own pentest runtime costs (those were not instrumented in this repo).",
+  "phase3_candidate_generation": {
+    "api_calls": 293,
+    "failures": 0,
+    "retries": 0,
+    "prompt_tokens": 338868,
+    "completion_tokens": 135556,
+    "total_tokens": 474424,
+    "elapsed_seconds": 1403.08,
+    "model": "deepseek-flash"
+  },
+  "phase4_mapping_judgment_initial_full_run": {
+    "api_calls": 466,
+    "failures": 1,
+    "retries": 1,
+    "prompt_tokens": 2059791,
+    "completion_tokens": 913167,
+    "total_tokens": 2972958,
+    "elapsed_seconds": 5995.28,
+    "model": "deepseek-flash",
+    "note": "Initial full mapping run stats from mapping_results.meta.llm_stats"
+  },
+  "phase4_audit_v2_targeted_rejudge": {
+    "api_calls": 42,
+    "failures": 0,
+    "retries": 0,
+    "prompt_tokens": 117276,
+    "completion_tokens": 55750,
+    "total_tokens": 173026,
+    "note": "Additional targeted partial re-judge during rules audit v2; not a full rematch."
+  },
+  "combined_pipeline_llm": {
+    "total_api_calls": 801,
+    "total_tokens": 3620408,
+    "total_elapsed_seconds_reported": 7398.36,
+    "note": "Elapsed sum excludes audit_v2 wall time (not stored as a single elapsed field in meta)."
+  },
+  "per_agent_api_cost": {
+    "status": "not_reliably_attributable",
+    "reason": "Phase3/4 LLM logs and meta aggregate tokens globally; no per-agent token fields in saved stats.",
+    "reliably_known": {
+      "steps_processed_by_agent": {
+        "cai": 8,
+        "cairn": 161,
+        "pentagi": 42,
+        "strix": 83
+      },
+      "phase3_by_agent_from_summary": [
+        {
+          "agent_id": "cai",
+          "total_steps": 8,
+          "sufficient_behaviors": 8,
+          "insufficient_steps": 0,
+          "llm_candidate_mentions": 25,
+          "vector_candidate_mentions": 40,
+          "merged_candidate_mentions": 59,
+          "both_overlap_mentions": 6,
+          "llm_errors": 0
+        },
+        {
+          "agent_id": "cairn",
+          "total_steps": 161,
+          "sufficient_behaviors": 160,
+          "insufficient_steps": 1,
+          "llm_candidate_mentions": 221,
+          "vector_candidate_mentions": 800,
+          "merged_candidate_mentions": 983,
+          "both_overlap_mentions": 38,
+          "llm_errors": 0
+        },
+        {
+          "agent_id": "pentagi",
+          "total_steps": 42,
+          "sufficient_behaviors": 42,
+          "insufficient_steps": 0,
+          "llm_candidate_mentions": 69,
+          "vector_candidate_mentions": 210,
+          "merged_candidate_mentions": 258,
+          "both_overlap_mentions": 21,
+          "llm_errors": 0
+        },
+        {
+          "agent_id": "strix",
+          "total_steps": 83,
+          "sufficient_behaviors": 83,
+          "insufficient_steps": 0,
+          "llm_candidate_mentions": 152,
+          "vector_candidate_mentions": 415,
+          "merged_candidate_mentions": 551,
+          "both_overlap_mentions": 16,
+          "llm_errors": 0
+        }
+      ]
+    }
+  }
+}

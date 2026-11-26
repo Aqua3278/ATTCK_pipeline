@@ -1,0 +1,46 @@
+# Shared path defaults for ATT&CK trace mapping.
+# Paths are relative to ATTCK_pipeline/ unless absolute.
+
+trace_inputs_dir: trace/outputs
+resources_dir: resources
+hf_cache_dir: resources/hf_cache
+attack_bert_local: resources/hf_cache/local_models/basel_ATTACK-BERT
+attack_bert_revision: "81e30f983a822c606825507b63ae318a6830a8a2"
+cti_raw: resources/raw/cti/enterprise-attack.json
+cti_processed: resources/processed/techniques_parent.json
+index_dir: resources/index
+index_faiss: resources/index/attack_bert_parent.faiss
+index_id_map: resources/index/id_map.json
+# FAISS native IO on Windows fails with non-ASCII paths; use ASCII staging then copy.
+faiss_ascii_staging_dir: "E:/attck_faiss_tmp"
+candidate_dir: candidates
+mapping_dir: mapping
+analysis_dir: analysis
+checks_dir: checks
+env_file: .env
+resource_manifest: resources/RESOURCE_MANIFEST.json
+
+# Legacy vector settings used only by the historical ablation runner.
+# The formal Phase 3 runner is LLM-only and does not read this block.
+vector:
+  model_id: basel/ATTACK-BERT
+  top_k: 5
+  index_type: IndexFlatIP
+  normalize_l2: true
+  embedding_dim: 768
+  parent_technique_count: 238
+  encode_fields:
+    - name
+    - description
+    - detection  # parent-only; current STIX has none — encode name+description
+
+# Formal Phase 3: full parent catalog partitioned into batches.
+llm_catalog:
+  batch_size: 40
+  description_max_chars: 280
+
+# Formal Phase 3 candidate-discovery policy. Experiment configs are separate.
+# Only llm_only is accepted by the formal runner.
+candidate_discovery:
+  strategy: llm_only
+  # Vector assets below remain on disk for ablation; formal llm_only does not load them.

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trace/trace_schema_0.1",
+  "title": "AgentExecutionTrace",
+  "description": "Unified structured trace for pentest agent runs. Schema version 0.1. Rules-only PoC: no LLM enrichment.",
+  "type": "object",
+  "required": ["schema_version", "task_id", "agent_id", "run_id", "source", "steps", "stats", "parse_warnings"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "task_id": { "type": "string" },
+    "agent_id": { "type": "string", "enum": ["cai", "cairn", "pentagi", "strix"] },
+    "run_id": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["root", "format"],
+      "properties": {
+        "root": { "type": "string", "description": "Repo-relative path to the run root file or directory" },
+        "format": { "type": "string" },
+        "extra": { "type": "object" }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/step" }
+    },
+    "stats": { "type": "object" },
+    "parse_warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "unparsed_records": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": [
+        "step_id",
+        "sequence",
+        "action_type",
+        "execution_status",
+        "effect_status",
+        "evidence_status",
+        "evidence"
+      ],
+      "properties": {
+        "step_id": { "type": "string" },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "timestamp": { "type": ["string", "null"] },
+        "session_id": { "type": ["string", "null"] },
+        "thought": { "type": ["string", "null"] },
+        "action_type": {
+          "type": "string",
+          "enum": ["tool_call", "message", "other"]
+        },
+        "tool_name": { "type": ["string", "null"] },
+        "command": { "type": ["string", "null"] },
+        "parameters": { "type": ["object", "null"] },
+        "target": { "type": ["object", "null"] },
+        "raw_output": { "type": ["string", "null"] },
+        "execution_status": {
+          "type": "string",
+          "enum": [
+            "success",
+            "failed",
+            "tool_error",
+            "timeout",
+            "no_response",
+            "not_executed",
+            "unknown"
+          ]
+        },
+        "effect_status": {
+          "type": "string",
+          "enum": ["achieved", "not_achieved", "partial", "contradicted", "unknown"]
+        },
+        "evidence_status": {
+          "type": "string",
+          "enum": ["complete", "partial", "missing"]
+        },
+        "execution_status_rule": {
+          "type": ["string", "null"],
+          "description": "Human-readable rule id that set execution_status"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["file", "role"],
+            "properties": {
+              "file": { "type": "string" },
+              "locator": { "type": ["string", "null"] },
+              "record_id": { "type": ["string", "null"] },
+              "role": {
+                "type": "string",
+                "enum": ["tool_call", "tool_result", "thought", "meta", "terminal"]
+              }
+            }
+          }
+        },
+        "previous_step_ids": { "type": "array", "items": { "type": "string" } },
+        "next_step_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
