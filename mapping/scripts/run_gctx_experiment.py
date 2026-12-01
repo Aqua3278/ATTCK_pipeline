@@ -323,7 +323,6 @@ def main() -> int:
             technique_base={},
             decision_cards={},
             attach_base=False,
-            general_rules={},
             cross_review=False,
         )
         if err:

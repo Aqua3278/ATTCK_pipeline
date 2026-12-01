@@ -83,7 +83,6 @@ JUDGE_PROMPT_FILE = PROMPT_DIR / "technique_verify_v2.txt"
 CROSS_REVIEW_PROMPT_FILE = PROMPT_DIR / "technique_cross_review_v1.txt"
 TECHNIQUE_BASE_DIR = ROOT / "knowledge" / "technique_base"
 DECISION_CARDS_DIR = ROOT / "knowledge" / "decision_cards"
-GENERAL_RULES_PATH = ROOT / "knowledge" / "general_rules" / "mapping_principles.json"
 
 # Fields exposed to the Phase-4 judge from a decision/base card (keep payload lean).
 # Prefer: necessary_conditions / retention_conditions / supporting_evidence /
@@ -162,16 +161,6 @@ def load_technique_cards(cards_dir: Path | None = None) -> dict[str, dict]:
 
 def load_technique_base(cards_dir: Path | None = None) -> dict[str, dict]:
     return _load_card_dir(cards_dir or TECHNIQUE_BASE_DIR)
-
-
-def load_general_rules(path: Path | None = None) -> dict:
-    p = path or GENERAL_RULES_PATH
-    if not p.is_file():
-        return {}
-    try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
 
 
 def card_for_judge(card: dict | None) -> tuple[dict | None, dict | None]:
@@ -264,7 +253,6 @@ def build_judge_user(
     technique_base: dict[str, dict] | None = None,
     decision_cards: dict[str, dict] | None = None,
     attach_base: bool = False,
-    general_rules: dict | None = None,
 ) -> str:
     """Build Phase-4 user payload.
 
@@ -278,7 +266,6 @@ def build_judge_user(
         else (cards if cards is not None else load_decision_cards())
     )
     base_map = technique_base if technique_base is not None else (load_technique_base() if attach_base else {})
-    rules = general_rules if general_rules is not None else (load_general_rules() if attach_base else {})
 
     tech_blocks = []
     for c in cands:
@@ -306,7 +293,6 @@ def build_judge_user(
     n_base = sum(1 for b in tech_blocks if b.get("technique_base"))
     payload = {
         "task": "Judge each candidate independently against Trace evidence.",
-        "general_rules": (rules.get("principles") if isinstance(rules, dict) else None) or [],
         "step": {
             "run_id": beh["run_id"],
             "step_id": beh["step_id"],
@@ -496,16 +482,18 @@ def normalize_judgments(parsed: dict, expected_tids: set[str]) -> dict[str, dict
         if req is None:
             req = it.get("necessary_conditions_met")
         dm = it.get("definition_match")
-        # Hard consistency before program post-rules
+        # Hard consistency before program post-rules.
+        # Three-state rules are behavior-based (Section D): "partial" is NOT a
+        # synonym for "partial success" and must NOT mechanically downgrade a
+        # retained decision. Only "no" directly contradicts retained.
         if status == "retained":
-            if str(dm).strip().lower() == "partial":
-                status = "uncertain"
-                req = False
-            elif str(dm).strip().lower() == "no":
+            if str(dm).strip().lower() == "no":
                 status = "rejected"
                 req = False
             else:
-                dm = "yes"
+                # "yes", "partial", or missing: honor the Phase-4 decision.
+                if dm is None or str(dm).strip() == "":
+                    dm = "yes"
                 req = True if req is None else req
                 if req is False:
                     status = "uncertain"

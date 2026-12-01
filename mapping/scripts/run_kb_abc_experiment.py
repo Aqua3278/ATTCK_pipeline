@@ -31,7 +31,6 @@ from mapping_lib import (  # noqa: E402
     load_cross_review_prompt,
     load_decision_cards,
     load_dotenv,
-    load_general_rules,
     load_judge_system_prompt,
     load_technique_base,
 )
@@ -106,11 +105,9 @@ def _run_variant(
         # of A now use current decision_cards only (no technique_base).
         special = load_decision_cards(ROOT / "knowledge" / "decision_cards")
         base = {}
-        rules = {}
     else:
         special = load_decision_cards(ROOT / "knowledge" / "decision_cards")
         base = load_technique_base(ROOT / "knowledge" / "technique_base")
-        rules = load_general_rules()
 
     print(f"[{variant}] out={out_dir}")
     print(
@@ -139,7 +136,6 @@ def _run_variant(
             technique_base=base,
             decision_cards=special,
             attach_base=attach_base,
-            general_rules=rules,
             cross_review=cross_review,
             cross_review_system=cross_system,
         )
@@ -449,7 +445,6 @@ def main() -> int:
                 "version_A_source": str(a_dir),
                 "variants_requested": variants,
                 "knowledge": {
-                    "general_rules": "knowledge/general_rules/mapping_principles.json",
                     "technique_base": "knowledge/technique_base/",
                     "decision_cards": "knowledge/decision_cards/",
                 },

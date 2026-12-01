@@ -2,7 +2,6 @@
 
 ```text
 knowledge/
-├── general_rules/       # shared Phase-4 mapping principles
 ├── technique_base/      # one deterministic base card per parent technique
 └── decision_cards/      # special overlays for boundary-prone techniques
 ```
@@ -40,7 +39,7 @@ Legacy fields `decision_conditions` / `insufficient_evidence` have been removed 
 
 ## Shared principle: actor / location / object
 
-`general_rules` requires distinguishing who acts, where execution happens, and what object is acted on. Agent-local Bash/Python, `ls`/`find`, or `ip addr`/`ip route` alone must not be mapped as target-environment T1059 / T1083 / T1016.
+The judge prompt (Section E) requires distinguishing who acts, where execution happens, and what object is acted on. Agent-local Bash/Python, `ls`/`find`, or `ip addr`/`ip route` alone must not be mapped as target-environment T1059 / T1083 / T1016.
 
 A/B/C experiment:
 

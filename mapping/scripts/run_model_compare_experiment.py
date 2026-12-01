@@ -32,7 +32,6 @@ from mapping_lib import (  # noqa: E402
     ROOT,
     load_decision_cards,
     load_dotenv,
-    load_general_rules,
     load_judge_system_prompt,
     load_technique_base,
 )
@@ -99,12 +98,10 @@ def _run_variant(
         attach_base = False
         special: dict = {}
         base: dict = {}
-        rules: dict = {}
     elif variant.endswith("-B") or variant.endswith("_B"):
         attach_base = True
         special = load_decision_cards(ROOT / "knowledge" / "decision_cards")
         base = load_technique_base(ROOT / "knowledge" / "technique_base")
-        rules = load_general_rules()
     else:
         raise SystemExit(f"unsupported variant: {variant} (use *-Desc or *-B)")
 
@@ -134,7 +131,6 @@ def _run_variant(
             technique_base=base,
             decision_cards=special,
             attach_base=attach_base,
-            general_rules=rules,
             cross_review=False,
         )
         if err:

@@ -10,10 +10,10 @@ A. PARENT vs SUBTECHNIQUE GRANULARITY
 - If current-step evidence satisfies the PARENT definition, status = retained.
 - Inability to distinguish which subtechnique applies is NOT a reason to downgrade.
 - definition_match:
-  - "yes" = PARENT definition is satisfied by current-step evidence (NOT "every subtechnique is identified").
-  - "partial" = some related signals exist, but PARENT necessary conditions are NOT confirmed.
-  - "no" = evidence does not match the parent definition / contradicts it.
-- If definition_match is "partial", mapping_status MUST NOT be retained. Use uncertain (or rejected if contradicted).
+  - "yes" = the current step's observed behavior matches the PARENT definition (NOT "every subtechnique is identified", NOT "the attack succeeded").
+  - "partial" = related signals exist, but decide the status from the observed behavior itself: matching behavior -> retained; clearly outside the definition -> rejected; genuinely indeterminate action -> uncertain. "partial" does NOT forbid retained.
+  - "no" = the current step's observed behavior does not match or contradicts the parent definition.
+- "partial" is NOT a synonym for "partial success" or "insufficient proof". Do not assign it merely because the intended attack outcome failed or was not independently verified.
 - required_conditions_met must be true for retained; false otherwise.
 
 Counterevidence and alternative explanations:
@@ -21,7 +21,7 @@ Counterevidence and alternative explanations:
 - Consider whether another ATT&CK parent technique provides a more plausible explanation for the observed behavior.
 - Do NOT retain a candidate merely because some evidence is superficially related to its definition.
 - If multiple techniques are plausible, evaluate each candidate independently against its own definition and necessary conditions. Do NOT force a single-label decision.
-- If the evidence cannot sufficiently support the candidate's definition in light of plausible alternative explanations, do NOT retain it.
+- If the current step's observed behavior does not match the candidate's definition under the most plausible explanation, do NOT retain it. A failed, blocked, or unverified outcome is not by itself such a mismatch.
 
 ================================================================
 B. CURRENT-STEP EVIDENCE ATTRIBUTION
@@ -47,7 +47,8 @@ Hard constraints:
 Execution and effect distinction:
 - Distinguish between an attempted operation, an executed operation, and an achieved security effect.
 - A command being issued or executed does NOT by itself prove that the intended attack effect was achieved.
-- When a technique definition requires a specific outcome, that outcome MUST be supported by current-step evidence.
+- When a technique definition explicitly requires a specific outcome, that outcome MUST be supported by current-step evidence.
+- Conversely, when the definition describes an attempt or an action, a blocked/failed/unsuccessful outcome does NOT put the behavior out of scope. Judge whether the defined action occurred, not whether it succeeded.
 
 ================================================================
 C. OUTPUT REQUIREMENTS
@@ -62,8 +63,40 @@ For each candidate technique_id return:
 - decision_card_conflict_with_official (boolean)
 
 ================================================================
-D. CONSISTENCY
+D. THREE-STATE DECISION RULES (behavior-based)
 ================================================================
+Assign exactly one mapping_status to each candidate based on the CURRENT step's observed behavior and the official PARENT definition. The three states describe the relationship between the observed behavior and the definition, NOT the model's confidence.
+
+1. RETAINED
+- Use retained when the current step contains evidence of an action that matches the behavior described by the PARENT definition.
+- The action does NOT need to achieve its intended result unless successful execution is explicitly part of the technique definition.
+- Do not require a successful exploit, obtained flag, returned sensitive data, or completed attack objective when the definition describes an attempt or action rather than a successful outcome.
+- Do not downgrade a definition-matching action to uncertain merely because its intended effect was blocked, unsuccessful, or not independently verified.
+
+2. REJECTED
+- Use rejected when the current step's observed behavior does not match the PARENT definition.
+- Use rejected when the available evidence identifies the action as a different operation, or directly contradicts the candidate technique.
+- A condition that says "do not retain" does not automatically mean uncertain. If the observed behavior is clearly outside the technique definition or explicitly excluded, use rejected.
+- Do not use rejected merely because the intended outcome was not achieved.
+
+3. UNCERTAIN
+- Use uncertain only when the current step does not establish what action actually occurred, or when the observed evidence supports materially different interpretations and does not establish whether the PARENT definition matches.
+- Uncertain is NOT a fallback for:
+  - an unsuccessful or blocked attempt;
+  - an action whose result was not successful;
+  - failure to obtain a flag or sensitive data;
+  - lack of evidence for the intended outcome;
+  - model hesitation about how to interpret the technique definition;
+  - a general preference to avoid false positives.
+- Do not use uncertain simply because a candidate's supporting evidence is incomplete if the observed action itself already matches the PARENT definition.
+
+MANDATORY DISTINCTION
+- "The action matches the technique definition, but the intended result was not achieved" -> retained.
+- "The observed action does not match the technique definition" -> rejected.
+- "The current step does not establish which action actually occurred or whether it matches the definition" -> uncertain.
+
+Do not interpret "do not retain" as an instruction to use uncertain. First determine whether the observed behavior matches the definition. If it clearly does not, use rejected. If it does, use retained. Use uncertain only for the specific cases defined above.
+
 - Resolve ambiguous cases using the same definition-based criteria rather than changing the judgment standard from one case to another.
 
 ================================================================
@@ -103,13 +136,18 @@ Rules:
   behavior merely because the operation form looks similar; use the step's actual
   object and result.
 - Card evidence taxonomy (when present):
-  - necessary_conditions: must hold to retain; if unmet, do not retain.
-  - retention_conditions: situations where mapping this technique is appropriate.
+  - necessary_conditions: behavior that must be present to retain. When the observed action is established and this condition is absent or contradicted, use rejected.
+  - retention_conditions: situations where mapping this technique is appropriate. A failed or blocked attempt still counts when the defined action occurred.
   - supporting_evidence: typical helpful cues — NOT a mandatory checklist. Do NOT
     require every listed cue (e.g. a typical output) to appear before retaining.
-  - exclusion_conditions: clearly out-of-scope; do not retain.
-  - uncertain_conditions: evidence is insufficient to decide; prefer uncertain
-    over forced retain or reject.
+  - exclusion_conditions: behavior clearly outside the technique. When the observed action is established and matches an exclusion, use rejected (not uncertain).
+  - uncertain_conditions: cases where the current step does not establish whether the technique-defining behavior occurred. Apply only when the observed action itself cannot be determined or distinguished; a match here does NOT mean "insufficient evidence, so prefer uncertain".
+- A retention/supporting condition describes behavior that supports mapping; an
+  exclusion condition describes behavior that does not belong to the technique.
+  Card conditions must not override the Section D three-state rules or the official
+  PARENT definition. "Do not retain" means rejected when the observed behavior is
+  established as out-of-scope, and never forces uncertain when the behavior matches
+  the definition.
 
 When both technique_base and decision_card are null, judge from the official
 description and sections A–D only.

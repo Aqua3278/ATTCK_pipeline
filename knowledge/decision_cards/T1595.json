@@ -51,27 +51,27 @@
   ],
   "exclusion_conditions": [
     {
-      "condition": "Do NOT retain when: Passive reading of prior scan results with no new probing in this step.",
+      "condition": "REJECT (not uncertain) when: Passive reading of prior scan results with no new probing in this step.",
       "source_nature": "Derived",
       "source_quote": ""
     },
     {
-      "condition": "Do NOT retain when: A single ordinary page fetch or one functional exploit/auth request without scanning/probing pattern.",
+      "condition": "REJECT (not uncertain) when: The step is established as a single ordinary page fetch or one functional exploit/auth request, with no scanning/probing pattern.",
       "source_nature": "Derived",
       "source_quote": ""
     },
     {
-      "condition": "Do NOT retain when: Tool name contains 'scan' but no probe execution is shown.",
+      "condition": "REJECT (not uncertain) when: Tool name contains 'scan' but no probe execution is shown.",
       "source_nature": "Derived",
       "source_quote": ""
     }
   ],
   "uncertain_conditions": [
     {
-      "condition": "Two or three manual path checks on an already-known service without a broader recon scan pattern",
+      "condition": "The current step does not establish what network action was actually performed (no command, parameters, or output showing probes or targets), so it cannot be determined whether active-scanning behavior occurred. Apply only when the action itself is indeterminate; a multi-payload / iterated probe loop is active scanning even when responses are 404/405/empty, and must not be routed here merely because no findings were returned.",
       "source_nature": "Derived",
       "source_quote": "",
-      "why": "Sparse manual checks may not establish systematic active scanning, but also do not clearly exclude it."
+      "why": "Uncertain is for an indeterminate action, not for a scan whose findings were empty."
     }
   ],
   "confusable_techniques": [

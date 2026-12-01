@@ -56,7 +56,6 @@ def judge_step(
     technique_base: dict | None = None,
     decision_cards: dict | None = None,
     attach_base: bool = False,
-    general_rules: dict | None = None,
     cross_review: bool = False,
     cross_review_system: str | None = None,
 ) -> tuple[list[dict], dict | None, str | None]:
@@ -80,7 +79,6 @@ def judge_step(
                 technique_base=base_map,
                 decision_cards=special_map,
                 attach_base=attach_base,
-                general_rules=general_rules,
             ),
         )
         judged = normalize_judgments(parsed, expected)

@@ -109,7 +109,14 @@ def filter_grounded_evidence(excerpts: list | None, step: dict) -> list[str]:
 
 
 def apply_status_consistency(j: dict) -> list[str]:
-    """Enforce retained↔definition_match↔conditions rules. Mutates j. Returns rule tags."""
+    """Enforce format-level consistency. Mutates j. Returns rule tags.
+
+    Three-state rules are behavior-based (Section D of the prompt): a
+    definition_match of "no" contradicts retained, but "partial" is NOT a
+    synonym for "partial success" and must NOT mechanically downgrade a
+    retained decision. Technical semantic judgment stays in Phase 4; this
+    function only checks format and hard contradictions.
+    """
     tags = []
     status = str(j.get("mapping_status") or "").lower()
     dm = normalize_definition_match(j.get("definition_match"))
@@ -117,27 +124,21 @@ def apply_status_consistency(j: dict) -> list[str]:
         j["definition_match"] = dm
 
     if status == "retained":
-        if dm == "partial":
-            # Under v2 rules, partial cannot remain retained.
-            # Prefer uncertain unless there is clear contradiction → rejected.
-            if j.get("contradicting_evidence"):
-                j["mapping_status"] = "rejected"
-                j["definition_match"] = "no"
-                j["required_conditions_met"] = False
-                tags.append("retained_partial_to_rejected_due_contradiction")
-            else:
-                j["mapping_status"] = "uncertain"
-                j["required_conditions_met"] = False
-                tags.append("retained_partial_to_uncertain")
-        elif dm == "no":
+        if dm == "no":
             j["mapping_status"] = "rejected"
             j["required_conditions_met"] = False
             tags.append("retained_defmatch_no_to_rejected")
         else:
-            # retained requires yes + conditions met
-            j["definition_match"] = "yes"
+            # "yes", "partial", or missing: honor the Phase-4 behavioral decision.
+            # "partial" no longer forces uncertain/rejected; see Section D rules.
+            if dm == "partial":
+                tags.append("retained_partial_kept")
+            elif dm is None:
+                j["definition_match"] = "yes"
+                tags.append("retained_missing_defmatch_filled_yes")
+            else:
+                tags.append("retained_normalized_yes")
             j["required_conditions_met"] = True
-            tags.append("retained_normalized_yes")
     elif status == "uncertain":
         if dm == "yes" and conditions_met_value(j) is True and j.get("supporting_evidence"):
             # keep uncertain if caller already set it; do not auto-promote
