@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1005",
+  "technique_name": "Data from Local System",
+  "card_tier": "base",
+  "official_description": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior to Exfiltration.\n\nAdversaries may do this using a [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059), such as [cmd](https://attack.mitre.org/software/S0106) as well as a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008), which have functionality to interact with the file system to gather information.(Citation: show_run_config_cmd_cisco) Adversaries may also use [Automated Collection](https://attack.mitre.org/techniques/T1119) on the local system.\n",
+  "core_behavior": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior to Exfiltration.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1005 (Data from Local System)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior to Exfiltration.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior to Exfiltration.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1005 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对本地系统来源进行搜索，以查找感兴趣的文件和敏感数据。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "搜索",
+        "source_quote": "search local system sources"
+      },
+      {
+        "value": "与文件系统交互以收集信息",
+        "source_quote": "interact with the file system to gather information"
+      },
+      {
+        "value": "在本地系统上使用自动化收集",
+        "source_quote": "use [Automated Collection](https://attack.mitre.org/techniques/T1119) on the local system"
+      }
+    ],
+    "objects": [
+      {
+        "value": "本地系统来源",
+        "source_quote": "local system sources"
+      },
+      {
+        "value": "文件系统、配置文件、本地数据库、虚拟机文件或进程内存",
+        "source_quote": "file systems, configuration files, local databases, virtual machine files, or process memory"
+      },
+      {
+        "value": "感兴趣的文件和敏感数据",
+        "source_quote": "files of interest and sensitive data"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "在外传之前查找感兴趣的文件和敏感数据",
+        "source_quote": "to find files of interest and sensitive data prior to Exfiltration"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:18:49.969766+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

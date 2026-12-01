@@ -1,0 +1,135 @@
+{
+  "technique_id": "T1204",
+  "technique_name": "User Execution",
+  "card_tier": "base",
+  "official_description": "An adversary may rely upon specific actions by a user in order to gain execution. Users may be subjected to social engineering to get them to execute malicious code by, for example, opening a malicious document file or link. These user actions will typically be observed as follow-on behavior from forms of [Phishing](https://attack.mitre.org/techniques/T1566).\n\nWhile [User Execution](https://attack.mitre.org/techniques/T1204) frequently occurs shortly after Initial Access it may occur at other phases of an intrusion, such as when an adversary places a file in a shared directory or on a user's desktop hoping that a user will click on it. This activity may also be seen shortly after [Internal Spearphishing](https://attack.mitre.org/techniques/T1534).\n\nAdversaries may also deceive users into performing actions such as:\n\n* Enabling [Remote Access Tools](https://attack.mitre.org/techniques/T1219), allowing direct control of the system to the adversary\n* Running malicious JavaScript in their browser, allowing adversaries to [Steal Web Session Cookie](https://attack.mitre.org/techniques/T1539)s(Citation: Talos Roblox Scam 2023)(Citation: Krebs Discord Bookmarks 2023)\n* Downloading and executing malware for [User Execution](https://attack.mitre.org/techniques/T1204)\n* Coerceing users to copy, paste, and execute malicious code manually(Citation: Reliaquest-execution)(Citation: proofpoint-selfpwn)\n\nFor example, tech support scams can be facilitated through [Phishing](https://attack.mitre.org/techniques/T1566), vishing, or various forms of user interaction. Adversaries can use a combination of these methods, such as spoofing and promoting toll-free numbers or call centers that are used to direct victims to malicious websites, to deliver and execute payloads containing malware or [Remote Access Tools](https://attack.mitre.org/techniques/T1219).(Citation: Telephone Attack Delivery)",
+  "core_behavior": "An adversary may rely upon specific actions by a user in order to gain execution.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1204 (User Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "An adversary may rely upon specific actions by a user in order to gain execution.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "An adversary may rely upon specific actions by a user in order to gain execution.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1204 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手依赖用户执行特定操作来获得代码执行，也可能诱使用户启用工具、运行恶意代码或下载并执行恶意软件。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "依赖用户执行特定操作",
+        "source_quote": "rely upon specific actions by a user"
+      },
+      {
+        "value": "诱使用户执行恶意代码",
+        "source_quote": "get them to execute malicious code"
+      },
+      {
+        "value": "诱使用户打开恶意文档文件或链接",
+        "source_quote": "opening a malicious document file or link"
+      },
+      {
+        "value": "诱使用户启用远程访问工具",
+        "source_quote": "Enabling [Remote Access Tools](https://attack.mitre.org/techniques/T1219)"
+      },
+      {
+        "value": "诱使用户在浏览器中运行恶意 JavaScript",
+        "source_quote": "Running malicious JavaScript in their browser"
+      },
+      {
+        "value": "诱使用户下载并执行恶意软件",
+        "source_quote": "Downloading and executing malware"
+      },
+      {
+        "value": "诱使用户手动复制、粘贴并执行恶意代码",
+        "source_quote": "Coerceing users to copy, paste, and execute malicious code manually"
+      }
+    ],
+    "objects": [
+      {
+        "value": "用户",
+        "source_quote": "a user"
+      },
+      {
+        "value": "恶意代码",
+        "source_quote": "malicious code"
+      },
+      {
+        "value": "恶意文档文件或链接",
+        "source_quote": "a malicious document file or link"
+      },
+      {
+        "value": "远程访问工具",
+        "source_quote": "[Remote Access Tools](https://attack.mitre.org/techniques/T1219)"
+      },
+      {
+        "value": "恶意 JavaScript",
+        "source_quote": "malicious JavaScript"
+      },
+      {
+        "value": "恶意软件",
+        "source_quote": "malware"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获得代码执行",
+        "source_quote": "in order to gain execution"
+      },
+      {
+        "value": "允许对手直接控制系统",
+        "source_quote": "allowing direct control of the system to the adversary"
+      },
+      {
+        "value": "允许对手窃取 Web 会话 Cookie",
+        "source_quote": "allowing adversaries to [Steal Web Session Cookie](https://attack.mitre.org/techniques/T1539)s"
+      },
+      {
+        "value": "向受害者提供并执行包含恶意软件或远程访问工具的载荷",
+        "source_quote": "to deliver and execute payloads containing malware or [Remote Access Tools](https://attack.mitre.org/techniques/T1219)"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "用户操作通常表现为网络钓鱼之后的后续行为。",
+      "source_quote": "These user actions will typically be observed as follow-on behavior from forms of [Phishing](https://attack.mitre.org/techniques/T1566)."
+    },
+    {
+      "value": "这种行为可能发生在入侵的其他阶段，而不只是在初始访问之后。",
+      "source_quote": "While [User Execution](https://attack.mitre.org/techniques/T1204) frequently occurs shortly after Initial Access it may occur at other phases of an intrusion"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:54:41.177484+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

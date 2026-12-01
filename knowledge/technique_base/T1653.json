@@ -1,0 +1,114 @@
+{
+  "technique_id": "T1653",
+  "technique_name": "Power Settings",
+  "card_tier": "base",
+  "official_description": "Adversaries may impair a system's ability to hibernate, reboot, or shut down in order to extend access to infected machines. When a computer enters a dormant state, some or all software and hardware may cease to operate which can disrupt malicious activity.(Citation: Sleep, shut down, hibernate)\n\nAdversaries may abuse system utilities and configuration settings to maintain access by preventing machines from entering a state, such as standby, that can terminate malicious activity.(Citation: Microsoft: Powercfg command-line options)(Citation: systemdsleep Linux)\n\nFor example, `powercfg` controls all configurable power system settings on a Windows system and can be abused to prevent an infected host from locking or shutting down.(Citation: Two New Monero Malware Attacks Target Windows and Android Users) Adversaries may also extend system lock screen timeout settings.(Citation: BATLOADER: The Evasive Downloader Malware) Other relevant settings, such as disk and hibernate timeout, can be similarly abused to keep the infected machine running even if no user is active.(Citation: CoinLoader: A Sophisticated Malware Loader Campaign)\n\nAware that some malware cannot survive system reboots, adversaries may entirely delete files used to invoke system shut down or reboot.(Citation: Condi-Botnet-binaries)",
+  "core_behavior": "Adversaries may impair a system's ability to hibernate, reboot, or shut down in order to extend access to infected machines.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1653 (Power Settings)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may impair a system's ability to hibernate, reboot, or shut down in order to extend access to infected machines.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may impair a system's ability to hibernate, reboot, or shut down in order to extend access to infected machines.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1653 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能削弱系统休眠、重启或关机的能力，以延长对受感染机器的访问；也可能滥用系统工具和配置，或删除用于调用关机或重启的文件。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "削弱",
+        "source_quote": "Adversaries may impair a system's ability to hibernate, reboot, or shut down"
+      },
+      {
+        "value": "滥用",
+        "source_quote": "Adversaries may abuse system utilities and configuration settings"
+      },
+      {
+        "value": "阻止机器进入某种状态",
+        "source_quote": "preventing machines from entering a state, such as standby"
+      },
+      {
+        "value": "延长系统锁屏超时设置",
+        "source_quote": "Adversaries may also extend system lock screen timeout settings."
+      },
+      {
+        "value": "删除文件",
+        "source_quote": "adversaries may entirely delete files used to invoke system shut down or reboot."
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统休眠、重启或关机的能力",
+        "source_quote": "a system's ability to hibernate, reboot, or shut down"
+      },
+      {
+        "value": "系统工具和配置设置",
+        "source_quote": "system utilities and configuration settings"
+      },
+      {
+        "value": "机器进入的状态，例如待机",
+        "source_quote": "machines from entering a state, such as standby"
+      },
+      {
+        "value": "系统锁屏超时设置",
+        "source_quote": "system lock screen timeout settings"
+      },
+      {
+        "value": "磁盘和休眠超时设置",
+        "source_quote": "disk and hibernate timeout"
+      },
+      {
+        "value": "用于调用系统关机或重启的文件",
+        "source_quote": "files used to invoke system shut down or reboot"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "延长对受感染机器的访问",
+        "source_quote": "in order to extend access to infected machines"
+      },
+      {
+        "value": "维持访问",
+        "source_quote": "to maintain access"
+      },
+      {
+        "value": "让受感染的机器保持运行",
+        "source_quote": "to keep the infected machine running even if no user is active."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:30:46.625903+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

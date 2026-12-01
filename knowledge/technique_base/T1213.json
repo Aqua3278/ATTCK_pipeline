@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1213",
+  "technique_name": "Data from Information Repositories",
+  "card_tier": "base",
+  "official_description": "Adversaries may leverage information repositories to mine valuable information. Information repositories are tools that allow for storage of information, typically to facilitate collaboration or information sharing between users, and can store a wide variety of data that may aid adversaries in further objectives, such as Credential Access, Lateral Movement, or Defense Evasion, or direct access to the target information. Adversaries may also abuse external sharing features to share sensitive documents with recipients outside of the organization (i.e., [Transfer Data to Cloud Account](https://attack.mitre.org/techniques/T1537)). \n\nThe following is a brief list of example information that may hold potential value to an adversary and may also be found on an information repository:\n\n* Policies, procedures, and standards\n* Physical / logical network diagrams\n* System architecture diagrams\n* Technical system documentation\n* Testing / development credentials (i.e., [Unsecured Credentials](https://attack.mitre.org/techniques/T1552)) \n* Work / project schedules\n* Source code snippets\n* Links to network shares and other internal resources\n* Contact or other sensitive information about business partners and customers, including personally identifiable information (PII) \n\nInformation stored in a repository may vary based on the specific instance or environment. Specific common information repositories include the following:\n\n* Storage services such as IaaS databases, enterprise databases, and more specialized platforms such as customer relationship management (CRM) databases \n* Collaboration platforms such as SharePoint, Confluence, and code repositories\n* Messaging platforms such as Slack and Microsoft Teams \n\nIn some cases, information repositories have been improperly secured, typically by unintentionally allowing for overly-broad access by all users or even public access to unauthenticated users. This is particularly common with cloud-native or cloud-hosted services, such as AWS Relational Database Service (RDS), Redis, or ElasticSearch.(Citation: Mitiga)(Citation: TrendMicro Exposed Redis 2020)(Citation: Cybernews Reuters Leak 2022)",
+  "core_behavior": "Adversaries may leverage information repositories to mine valuable information.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1213 (Data from Information Repositories)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may leverage information repositories to mine valuable information.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may leverage information repositories to mine valuable information.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1213 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能利用信息存储库挖掘有价值的信息，也可能滥用外部共享功能，将敏感文档分享给组织外的接收者。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用信息存储库挖掘有价值的信息",
+        "source_quote": "leverage information repositories to mine valuable information"
+      },
+      {
+        "value": "滥用外部共享功能分享敏感文档",
+        "source_quote": "abuse external sharing features to share sensitive documents"
+      }
+    ],
+    "objects": [
+      {
+        "value": "信息存储库",
+        "source_quote": "information repositories"
+      },
+      {
+        "value": "有价值的信息",
+        "source_quote": "valuable information"
+      },
+      {
+        "value": "敏感文档",
+        "source_quote": "sensitive documents"
+      },
+      {
+        "value": "组织外的接收者",
+        "source_quote": "recipients outside of the organization"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "帮助对手实现进一步目标，例如凭证访问、横向移动或防御规避，或直接访问目标信息",
+        "source_quote": "may aid adversaries in further objectives, such as Credential Access, Lateral Movement, or Defense Evasion, or direct access to the target information"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "信息存储库是允许存储信息的工具，通常用于促进用户之间的协作或信息共享，并且能够存储多种数据。",
+      "source_quote": "Information repositories are tools that allow for storage of information, typically to facilitate collaboration or information sharing between users, and can store a wide variety of data"
+    },
+    {
+      "value": "存储库中保存的信息可能因具体实例或环境而异。",
+      "source_quote": "Information stored in a repository may vary based on the specific instance or environment."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:56:38.552538+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

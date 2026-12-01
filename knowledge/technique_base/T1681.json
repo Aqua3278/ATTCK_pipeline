@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1681",
+  "technique_name": "Search Threat Vendor Data",
+  "card_tier": "base",
+  "official_description": "Threat actors may seek information/indicators from closed or open threat intelligence sources gathered about their own campaigns, as well as those conducted by other adversaries that may align with their target industries, capabilities/objectives, or other operational concerns. These checks may include descriptions of behavior, detailed breakdowns of attacks, atomic indicators such as malware hashes or IP addresses, timelines of a group’s activity, and more. Adversaries may change their behavior when planning their future operations. \n\nAdversaries have been observed replacing atomic indicators mentioned in blog posts in under a week.(Citation: Google Cloud Threat Intelligence VMWare ESXi Zero-Day 2023) Adversaries have also been seen searching for their own domain names in threat vendor data and then taking them down, likely to avoid seizure or further investigation.(Citation: Sentinel One Contagious Interview ClickFix September 2025)\n\nThis technique is distinct from [Threat Intel Vendors](https://attack.mitre.org/techniques/T1597/001) in that it describes threat actors performing reconnaissance on their own activity, not in search of victim information. ",
+  "core_behavior": "Threat actors may seek information/indicators from closed or open threat intelligence sources gathered about their own campaigns, as well as those conducted by other adversaries that may align with their target industries, capabilities/objectives, or other operational concerns.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1681 (Search Threat Vendor Data)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Threat actors may seek information/indicators from closed or open threat intelligence sources gathered about their own campaigns, as well as those conducted by other adversaries that may align with their target industries, capabilities/objectives, or other operational concerns.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Threat actors may seek information/indicators from closed or open threat intelligence sources gathered about their own campaigns, as well as those conducted by other adversaries that may align with their target industries, capabilities/objectives, or other operational concerns.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1681 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "威胁行为者可能从封闭或开放的威胁情报来源中查找与自身活动或其他相关对手活动有关的信息和指标。他们也可能在威胁供应商数据中搜索自己的域名，并将其下线。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "查找信息或指标",
+        "source_quote": "may seek information/indicators"
+      },
+      {
+        "value": "搜索自己的域名",
+        "source_quote": "searching for their own domain names in threat vendor data"
+      },
+      {
+        "value": "将域名下线",
+        "source_quote": "taking them down"
+      }
+    ],
+    "objects": [
+      {
+        "value": "信息或指标",
+        "source_quote": "information/indicators"
+      },
+      {
+        "value": "封闭或开放的威胁情报来源",
+        "source_quote": "closed or open threat intelligence sources"
+      },
+      {
+        "value": "自己的域名",
+        "source_quote": "their own domain names"
+      },
+      {
+        "value": "威胁供应商数据",
+        "source_quote": "threat vendor data"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "避免被扣押或遭到进一步调查",
+        "source_quote": "likely to avoid seizure or further investigation"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "此行为指对行为者自身活动进行侦察，而不是搜索受害者信息。",
+      "source_quote": "it describes threat actors performing reconnaissance on their own activity, not in search of victim information."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:36:03.201408+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

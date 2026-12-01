@@ -1,0 +1,134 @@
+{
+  "technique_id": "T1489",
+  "technique_name": "Service Stop",
+  "card_tier": "base",
+  "official_description": "Adversaries may stop or disable services on a system to render those services unavailable to legitimate users. Stopping critical services or processes can inhibit or stop response to an incident or aid in the adversary's overall objectives to cause damage to the environment.(Citation: Talos Olympic Destroyer 2018)(Citation: Novetta Blockbuster) \n\nAdversaries may accomplish this by disabling individual services of high importance to an organization, such as <code>MSExchangeIS</code>, which will make Exchange content inaccessible.(Citation: Novetta Blockbuster) In some cases, adversaries may stop or disable many or all services to render systems unusable.(Citation: Talos Olympic Destroyer 2018) Services or processes may not allow for modification of their data stores while running. Adversaries may stop services or processes in order to conduct [Data Destruction](https://attack.mitre.org/techniques/T1485) or [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486) on the data stores of services like Exchange and SQL Server, or on virtual machines hosted on ESXi infrastructure.(Citation: SecureWorks WannaCry Analysis)(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)\n\nThreat actors may also disable or stop service in cloud environments. For example, by leveraging the `DisableAPIServiceAccess` API in AWS, a threat actor may prevent the service from creating service-linked roles on new accounts in the AWS Organization.(Citation: Datadog Security Labs Cloud Persistence 2025)(Citation: AWS DisableAWSServiceAccess)",
+  "core_behavior": "Adversaries may stop or disable services on a system to render those services unavailable to legitimate users.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1489 (Service Stop)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may stop or disable services on a system to render those services unavailable to legitimate users.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may stop or disable services on a system to render those services unavailable to legitimate users.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1489 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对系统中的服务进行停止或禁用，使其无法供合法用户使用。也可能停止或禁用服务或进程，以影响事件响应或对其数据存储进行破坏或加密。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "停止或禁用服务",
+        "source_quote": "stop or disable services"
+      },
+      {
+        "value": "禁用组织内重要的单个服务",
+        "source_quote": "disabling individual services of high importance to an organization"
+      },
+      {
+        "value": "停止或禁用许多或所有服务",
+        "source_quote": "stop or disable many or all services"
+      },
+      {
+        "value": "停止服务或进程",
+        "source_quote": "stop services or processes"
+      },
+      {
+        "value": "禁用或停止云环境中的服务",
+        "source_quote": "disable or stop service in cloud environments"
+      },
+      {
+        "value": "利用 AWS 的 DisableAPIServiceAccess API",
+        "source_quote": "leveraging the `DisableAPIServiceAccess` API in AWS"
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统上的服务",
+        "source_quote": "services on a system"
+      },
+      {
+        "value": "重要的单个服务",
+        "source_quote": "individual services of high importance to an organization"
+      },
+      {
+        "value": "服务或进程",
+        "source_quote": "Services or processes"
+      },
+      {
+        "value": "服务的数据存储",
+        "source_quote": "data stores of services like Exchange and SQL Server"
+      },
+      {
+        "value": "托管在 ESXi 基础设施上的虚拟机",
+        "source_quote": "virtual machines hosted on ESXi infrastructure"
+      },
+      {
+        "value": "云环境中的服务",
+        "source_quote": "service in cloud environments"
+      },
+      {
+        "value": "新账户上的服务链接角色",
+        "source_quote": "service-linked roles on new accounts"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "使服务无法供合法用户使用",
+        "source_quote": "to render those services unavailable to legitimate users"
+      },
+      {
+        "value": "抑制或停止对事件的响应",
+        "source_quote": "inhibit or stop response to an incident"
+      },
+      {
+        "value": "协助实现对环境造成损害的总体目标",
+        "source_quote": "aid in the adversary's overall objectives to cause damage to the environment"
+      },
+      {
+        "value": "使系统无法使用",
+        "source_quote": "to render systems unusable"
+      },
+      {
+        "value": "对服务的数据存储或托管在 ESXi 基础设施上的虚拟机进行数据破坏或加密",
+        "source_quote": "in order to conduct [Data Destruction](https://attack.mitre.org/techniques/T1485) or [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486) on the data stores of services like Exchange and SQL Server, or on virtual machines hosted on ESXi infrastructure."
+      },
+      {
+        "value": "阻止服务在 AWS Organization 的新账户上创建服务链接角色",
+        "source_quote": "may prevent the service from creating service-linked roles on new accounts in the AWS Organization."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:01:12.595910+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

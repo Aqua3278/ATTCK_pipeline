@@ -1,0 +1,94 @@
+{
+  "technique_id": "T1543",
+  "technique_name": "Create or Modify System Process",
+  "card_tier": "base",
+  "official_description": "Adversaries may create or modify system-level processes to repeatedly execute malicious payloads as part of persistence. When operating systems boot up, they can start processes that perform background system functions. On Windows and Linux, these system processes are referred to as services.(Citation: TechNet Services) On macOS, launchd processes known as [Launch Daemon](https://attack.mitre.org/techniques/T1543/004) and [Launch Agent](https://attack.mitre.org/techniques/T1543/001) are run to finish system initialization and load user specific parameters.(Citation: AppleDocs Launch Agent Daemons) \n\nAdversaries may install new services, daemons, or agents that can be configured to execute at startup or a repeatable interval in order to establish persistence. Similarly, adversaries may modify existing services, daemons, or agents to achieve the same effect.  \n\nServices, daemons, or agents may be created with administrator privileges but executed under root/SYSTEM privileges. Adversaries may leverage this functionality to create or modify system processes in order to escalate privileges.(Citation: OSX Malware Detection)  ",
+  "core_behavior": "Adversaries may create or modify system-level processes to repeatedly execute malicious payloads as part of persistence.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1543 (Create or Modify System Process)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may create or modify system-level processes to repeatedly execute malicious payloads as part of persistence.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may create or modify system-level processes to repeatedly execute malicious payloads as part of persistence.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1543 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对系统级进程进行创建或修改，使恶意载荷能够重复执行以维持持久性。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "create or modify",
+        "source_quote": "create or modify system-level processes"
+      },
+      {
+        "value": "install",
+        "source_quote": "install new services, daemons, or agents"
+      },
+      {
+        "value": "modify",
+        "source_quote": "modify existing services, daemons, or agents"
+      }
+    ],
+    "objects": [
+      {
+        "value": "system-level processes",
+        "source_quote": "system-level processes"
+      },
+      {
+        "value": "malicious payloads",
+        "source_quote": "malicious payloads"
+      },
+      {
+        "value": "services, daemons, or agents",
+        "source_quote": "services, daemons, or agents"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "repeatedly execute malicious payloads as part of persistence",
+        "source_quote": "to repeatedly execute malicious payloads as part of persistence"
+      },
+      {
+        "value": "establish persistence",
+        "source_quote": "in order to establish persistence"
+      },
+      {
+        "value": "escalate privileges",
+        "source_quote": "in order to escalate privileges"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:08:04.730962+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

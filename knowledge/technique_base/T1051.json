@@ -1,0 +1,99 @@
+{
+  "technique_id": "T1051",
+  "technique_name": "Shared Webroot",
+  "card_tier": "base",
+  "official_description": "**This technique has been deprecated and should no longer be used.**\n\nAdversaries may add malicious content to an internally accessible website through an open network file share that contains the website's webroot or Web content directory (Citation: Microsoft Web Root OCT 2016) (Citation: Apache Server 2018) and then browse to that content with a Web browser to cause the server to execute the malicious content. The malicious content will typically run under the context and permissions of the Web server process, often resulting in local system or administrative privileges, depending on how the Web server is configured.\n\nThis mechanism of shared access and remote execution could be used for lateral movement to the system running the Web server. For example, a Web server running PHP with an open network share could allow an adversary to upload a remote access tool and PHP script to execute the RAT on the system running the Web server when a specific page is visited. (Citation: Webroot PHP 2011)",
+  "core_behavior": "**This technique has been deprecated and should no longer be used.** Adversaries may add malicious content to an internally accessible website through an open network file share that contains the website's webroot or Web content directory and then browse to that content with a Web browser to cause the server to execute the malicious content.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1051 (Shared Webroot)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "**This technique has been deprecated and should no longer be used.** Adversaries may add malicious content to an internally accessible website through an open network file share that contains the website's webroot or Web content directory and then browse to that content with a Web browser to cause the server to execute the malicious content.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "**This technique has been deprecated and should no longer be used.** Adversaries may add malicious content to an internally accessible website through an open network file share that contains the website's webroot or Web content directory and then browse to that content with a Web browser to cause the server to execute the malicious content.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1051 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能通过开放的网络文件共享向内部可访问的网站添加恶意内容，再用浏览器访问该内容，使服务器执行恶意内容。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "添加恶意内容",
+        "source_quote": "add malicious content"
+      },
+      {
+        "value": "用 Web 浏览器访问该内容",
+        "source_quote": "browse to that content with a Web browser"
+      },
+      {
+        "value": "使服务器执行恶意内容",
+        "source_quote": "cause the server to execute the malicious content"
+      }
+    ],
+    "objects": [
+      {
+        "value": "内部可访问的网站",
+        "source_quote": "an internally accessible website"
+      },
+      {
+        "value": "开放的网络文件共享",
+        "source_quote": "an open network file share"
+      },
+      {
+        "value": "网站的 webroot 或 Web 内容目录",
+        "source_quote": "the website's webroot or Web content directory"
+      },
+      {
+        "value": "恶意内容",
+        "source_quote": "malicious content"
+      },
+      {
+        "value": "服务器",
+        "source_quote": "the server"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "用于横向移动到运行 Web 服务器的系统",
+        "source_quote": "could be used for lateral movement to the system running the Web server"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "该技术已弃用，不应继续使用。",
+      "source_quote": "This technique has been deprecated and should no longer be used."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:34:18.356599+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

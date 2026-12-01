@@ -1,0 +1,106 @@
+{
+  "technique_id": "T1584",
+  "technique_name": "Compromise Infrastructure",
+  "card_tier": "base",
+  "official_description": "Adversaries may compromise third-party infrastructure that can be used during targeting. Infrastructure solutions include physical or cloud servers, domains, network devices, and third-party web and DNS services. Instead of buying, leasing, or renting infrastructure an adversary may compromise infrastructure and use it during other phases of the adversary lifecycle.(Citation: Mandiant APT1)(Citation: ICANNDomainNameHijacking)(Citation: Talos DNSpionage Nov 2018)(Citation: FireEye EPS Awakens Part 2) Additionally, adversaries may compromise numerous machines to form a botnet they can leverage.\n\nUse of compromised infrastructure allows adversaries to stage, launch, and execute operations. Compromised infrastructure can help adversary operations blend in with traffic that is seen as normal, such as contact with high reputation or trusted sites. For example, adversaries may leverage compromised infrastructure (potentially also in conjunction with [Digital Certificates](https://attack.mitre.org/techniques/T1588/004)) to further blend in and support staged information gathering and/or [Phishing](https://attack.mitre.org/techniques/T1566) campaigns.(Citation: FireEye DNS Hijack 2019) Adversaries may also compromise numerous machines to support [Proxy](https://attack.mitre.org/techniques/T1090) and/or proxyware services or to form a botnet.(Citation: amnesty_nso_pegasus)(Citation: Sysdig Proxyjacking) Additionally, adversaries may compromise infrastructure residing in close proximity to a target in order to gain [Initial Access](https://attack.mitre.org/tactics/TA0001) via [Wi-Fi Networks](https://attack.mitre.org/techniques/T1669).(Citation: Nearest Neighbor Volexity)\n\nBy using compromised infrastructure, adversaries may enable follow-on malicious operations. Prior to targeting, adversaries may also compromise the infrastructure of other adversaries.(Citation: NSA NCSC Turla OilRig)",
+  "core_behavior": "Adversaries may compromise third-party infrastructure that can be used during targeting.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1584 (Compromise Infrastructure)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may compromise third-party infrastructure that can be used during targeting.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may compromise third-party infrastructure that can be used during targeting.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1584 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能侵害第三方基础设施，并在其他阶段的行动中使用这些基础设施；也可能侵害大量机器以组成可利用的僵尸网络。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "侵害",
+        "source_quote": "Adversaries may compromise third-party infrastructure that can be used during targeting."
+      },
+      {
+        "value": "使用",
+        "source_quote": "use it during other phases of the adversary lifecycle."
+      },
+      {
+        "value": "组成僵尸网络",
+        "source_quote": "compromise numerous machines to form a botnet they can leverage."
+      },
+      {
+        "value": "分阶段开展、发起和执行行动",
+        "source_quote": "stage, launch, and execute operations."
+      },
+      {
+        "value": "融入看起来正常的流量",
+        "source_quote": "blend in with traffic that is seen as normal"
+      }
+    ],
+    "objects": [
+      {
+        "value": "第三方基础设施",
+        "source_quote": "third-party infrastructure"
+      },
+      {
+        "value": "大量机器",
+        "source_quote": "numerous machines"
+      },
+      {
+        "value": "行动",
+        "source_quote": "operations."
+      },
+      {
+        "value": "看起来正常的流量",
+        "source_quote": "traffic that is seen as normal"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "用于其他阶段的对手生命周期",
+        "source_quote": "use it during other phases of the adversary lifecycle."
+      },
+      {
+        "value": "融入被视为正常的流量",
+        "source_quote": "Compromised infrastructure can help adversary operations blend in with traffic that is seen as normal"
+      },
+      {
+        "value": "支持后续恶意行动",
+        "source_quote": "By using compromised infrastructure, adversaries may enable follow-on malicious operations."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:16:58.443610+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

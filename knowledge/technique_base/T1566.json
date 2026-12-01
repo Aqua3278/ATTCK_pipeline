@@ -1,0 +1,103 @@
+{
+  "technique_id": "T1566",
+  "technique_name": "Phishing",
+  "card_tier": "base",
+  "official_description": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing. In spearphishing, a specific individual, company, or industry will be targeted by the adversary. More generally, adversaries can conduct non-targeted phishing, such as in mass malware spam campaigns.\n\nAdversaries may send victims emails containing malicious attachments or links, typically to execute malicious code on victim systems. Phishing may also be conducted via third-party services (like social media platforms) or delivered via calendar invites. Phishing may also involve social engineering techniques, such as posing as a trusted source, as well as evasive techniques such as removing or manipulating emails or metadata/headers from compromised accounts being abused to send messages (e.g., [Email Hiding Rules](https://attack.mitre.org/techniques/T1564/008)).(Citation: Microsoft OAuth Spam 2022)(Citation: Palo Alto Unit 42 VBA Infostealer 2014) Another way to accomplish this is by [Email Spoofing](https://attack.mitre.org/techniques/T1684/002)(Citation: Proofpoint-spoof) the identity of the sender, which can be used to fool both the human recipient as well as automated security tools,(Citation: cyberproof-double-bounce) or by including the intended target as a party to an existing email thread that includes malicious files or links (i.e., \"thread hijacking\").(Citation: phishing-krebs)\n\nVictims may also receive phishing messages that instruct them to call a phone number where they are directed to visit a malicious URL, download malware,(Citation: sygnia Luna Month)(Citation: CISA Remote Monitoring and Management Software) or install adversary-accessible remote management tools onto their computer (i.e., [User Execution](https://attack.mitre.org/techniques/T1204)).(Citation: Unit42 Luna Moth)",
+  "core_behavior": "Adversaries may send phishing messages to gain access to victim systems.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1566 (Phishing)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may send phishing messages to gain access to victim systems.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may send phishing messages to gain access to victim systems.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1566 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者可能发送钓鱼消息以获取对受害者系统的访问权限；所有形式的钓鱼都属于电子传递的社会工程。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "发送钓鱼消息",
+        "source_quote": "Adversaries may send phishing messages"
+      },
+      {
+        "value": "通过第三方服务实施钓鱼",
+        "source_quote": "Phishing may also be conducted via third-party services (like social media platforms)"
+      },
+      {
+        "value": "通过日历邀请传递钓鱼内容",
+        "source_quote": "or delivered via calendar invites"
+      },
+      {
+        "value": "指示受害者拨打电话号码",
+        "source_quote": "Victims may also receive phishing messages that instruct them to call a phone number"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受害者系统",
+        "source_quote": "victim systems"
+      },
+      {
+        "value": "钓鱼消息",
+        "source_quote": "phishing messages"
+      },
+      {
+        "value": "电子邮件",
+        "source_quote": "Adversaries may send victims emails containing malicious attachments or links"
+      },
+      {
+        "value": "恶意附件或链接",
+        "source_quote": "malicious attachments or links"
+      },
+      {
+        "value": "电话号码",
+        "source_quote": "a phone number"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取对受害者系统的访问权限",
+        "source_quote": "to gain access to victim systems"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "所有形式的钓鱼都是电子传递的社会工程。",
+      "source_quote": "All forms of phishing are electronically delivered social engineering."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:13:18.644704+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

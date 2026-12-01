@@ -1,0 +1,118 @@
+{
+  "technique_id": "T1609",
+  "technique_name": "Container Administration Command",
+  "card_tier": "base",
+  "official_description": "Adversaries may abuse a container administration service to execute commands within a container. A container administration service such as the Docker daemon, the Kubernetes API server, or the kubelet may allow remote management of containers within an environment.(Citation: Docker Daemon CLI)(Citation: Kubernetes API)(Citation: Kubernetes Kubelet)\n\nIn Docker, adversaries may specify an entrypoint during container deployment that executes a script or command, or they may use a command such as <code>docker exec</code> to execute a command within a running container.(Citation: Docker Entrypoint)(Citation: Docker Exec) In Kubernetes, if an adversary has sufficient permissions, they may gain remote execution in a container in the cluster via interaction with the Kubernetes API server, the kubelet, or by running a command such as <code>kubectl exec</code>.(Citation: Kubectl Exec Get Shell)",
+  "core_behavior": "Adversaries may abuse a container administration service to execute commands within a container.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1609 (Container Administration Command)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may abuse a container administration service to execute commands within a container.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may abuse a container administration service to execute commands within a container.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1609 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "滥用容器管理服务",
+        "source_quote": "abuse a container administration service"
+      },
+      {
+        "value": "在容器内执行命令",
+        "source_quote": "execute commands within a container"
+      },
+      {
+        "value": "在容器部署期间指定入口点",
+        "source_quote": "specify an entrypoint during container deployment"
+      },
+      {
+        "value": "执行脚本或命令",
+        "source_quote": "executes a script or command"
+      },
+      {
+        "value": "使用命令在运行中的容器内执行命令",
+        "source_quote": "use a command such as <code>docker exec</code> to execute a command within a running container"
+      },
+      {
+        "value": "通过与 Kubernetes API server 或 kubelet 交互获得远程执行能力",
+        "source_quote": "gain remote execution in a container in the cluster via interaction with the Kubernetes API server, the kubelet"
+      },
+      {
+        "value": "运行命令以获得远程执行能力",
+        "source_quote": "by running a command such as <code>kubectl exec</code>"
+      }
+    ],
+    "objects": [
+      {
+        "value": "容器管理服务",
+        "source_quote": "a container administration service"
+      },
+      {
+        "value": "容器内的命令",
+        "source_quote": "commands within a container"
+      },
+      {
+        "value": "容器部署期间指定的入口点",
+        "source_quote": "an entrypoint during container deployment"
+      },
+      {
+        "value": "脚本或命令",
+        "source_quote": "a script or command"
+      },
+      {
+        "value": "运行中的容器",
+        "source_quote": "a running container"
+      },
+      {
+        "value": "集群中的容器",
+        "source_quote": "a container in the cluster"
+      },
+      {
+        "value": "Kubernetes API server 或 kubelet",
+        "source_quote": "the Kubernetes API server, the kubelet"
+      }
+    ],
+    "purpose": []
+  },
+  "definition_constraints": [
+    {
+      "value": "Kubernetes 中的远程执行以对手拥有足够权限为条件。",
+      "source_quote": "In Kubernetes, if an adversary has sufficient permissions"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:23:05.053219+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

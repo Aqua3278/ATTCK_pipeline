@@ -1,0 +1,110 @@
+{
+  "technique_id": "T1027",
+  "technique_name": "Obfuscated Files or Information",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit. This is common behavior that can be used across different platforms and the network to evade defenses. \n\nPayloads may be compressed, archived, or encrypted in order to avoid detection. These payloads may be used during Initial Access or later to mitigate detection. Sometimes a user's action may be required to open and [Deobfuscate/Decode Files or Information](https://attack.mitre.org/techniques/T1140) for [User Execution](https://attack.mitre.org/techniques/T1204). The user may also be required to input a password to open a password protected compressed/encrypted file that was provided by the adversary.(Citation: Volexity PowerDuke November 2016) Adversaries may also use compressed or archived scripts, such as JavaScript. \n\nPortions of files can also be encoded to hide the plain-text strings that would otherwise help defenders with discovery.(Citation: Linux/Cdorked.A We Live Security Analysis) Payloads may also be split into separate, seemingly benign files that only reveal malicious functionality when reassembled.(Citation: Carbon Black Obfuscation Sept 2016)\n\nAdversaries may also abuse [Command Obfuscation](https://attack.mitre.org/techniques/T1027/010) to obscure commands executed from payloads or directly via [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059). Environment variables, aliases, characters, and other platform/language specific semantics can be used to evade signature based detections and application control mechanisms.(Citation: FireEye Obfuscation June 2017)(Citation: FireEye Revoke-Obfuscation July 2017)(Citation: PaloAlto EncodedCommand March 2017) ",
+  "core_behavior": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1027 (Obfuscated Files or Information)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1027 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "加密、编码或以其他方式混淆内容",
+        "source_quote": "encrypting, encoding, or otherwise obfuscating its contents"
+      },
+      {
+        "value": "压缩、归档或加密载荷",
+        "source_quote": "Payloads may be compressed, archived, or encrypted"
+      },
+      {
+        "value": "拆分载荷，并在重新组装时显露其功能",
+        "source_quote": "Payloads may also be split into separate, seemingly benign files that only reveal malicious functionality when reassembled."
+      },
+      {
+        "value": "使用环境变量、别名、字符及特定语义",
+        "source_quote": "Environment variables, aliases, characters, and other platform/language specific semantics can be used"
+      }
+    ],
+    "objects": [
+      {
+        "value": "可执行文件或文件的内容",
+        "source_quote": "an executable or file"
+      },
+      {
+        "value": "载荷",
+        "source_quote": "Payloads"
+      },
+      {
+        "value": "文件的一部分",
+        "source_quote": "Portions of files"
+      },
+      {
+        "value": "从载荷执行或直接执行的命令",
+        "source_quote": "commands executed from payloads or directly via [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059)"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "使可执行文件或文件难以被发现或分析",
+        "source_quote": "make an executable or file difficult to discover or analyze"
+      },
+      {
+        "value": "规避防御",
+        "source_quote": "to evade defenses"
+      },
+      {
+        "value": "避免检测",
+        "source_quote": "in order to avoid detection"
+      },
+      {
+        "value": "隐藏原本可帮助防御者发现内容的明文字符串",
+        "source_quote": "to hide the plain-text strings that would otherwise help defenders with discovery."
+      },
+      {
+        "value": "规避基于特征码的检测和应用程序控制机制",
+        "source_quote": "to evade signature based detections and application control mechanisms."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:29:52.948860+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

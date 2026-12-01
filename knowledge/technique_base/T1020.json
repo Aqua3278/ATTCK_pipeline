@@ -1,0 +1,83 @@
+{
+  "technique_id": "T1020",
+  "technique_name": "Automated Exfiltration",
+  "card_tier": "base",
+  "official_description": "Adversaries may exfiltrate data, such as sensitive documents, through the use of automated processing after being gathered during Collection.(Citation: ESET Gamaredon June 2020) \n\nWhen automated exfiltration is used, other exfiltration techniques likely apply as well to transfer the information out of the network, such as [Exfiltration Over C2 Channel](https://attack.mitre.org/techniques/T1041) and [Exfiltration Over Alternative Protocol](https://attack.mitre.org/techniques/T1048).",
+  "core_behavior": "Adversaries may exfiltrate data, such as sensitive documents, through the use of automated processing after being gathered during Collection.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1020 (Automated Exfiltration)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may exfiltrate data, such as sensitive documents, through the use of automated processing after being gathered during Collection.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may exfiltrate data, such as sensitive documents, through the use of automated processing after being gathered during Collection.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1020 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对在收集过程中获取的数据进行自动化处理并将其外传。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "外传数据",
+        "source_quote": "exfiltrate data"
+      },
+      {
+        "value": "使用自动化处理",
+        "source_quote": "through the use of automated processing"
+      }
+    ],
+    "objects": [
+      {
+        "value": "数据",
+        "source_quote": "data"
+      },
+      {
+        "value": "敏感文档",
+        "source_quote": "sensitive documents"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "将信息传出网络",
+        "source_quote": "to transfer the information out of the network"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "数据是在收集过程中获取之后进行自动化处理的",
+      "source_quote": "after being gathered during Collection"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:21:30.757754+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

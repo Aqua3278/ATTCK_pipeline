@@ -24,11 +24,14 @@ from mapping_lib import (  # noqa: E402
     LLMClient,
     PHASE4,
     ROOT,
+    build_cross_review_user,
     build_judge_user,
     fallback_uncertain,
+    load_cross_review_prompt,
     load_dotenv,
     load_inputs,
     load_judge_system_prompt,
+    load_decision_cards,
     normalize_judgments,
     redact,
 )
@@ -48,12 +51,38 @@ def judge_step(
     cands: list[dict],
     parents: dict,
     judge_system: str,
+    cards: dict | None = None,
+    *,
+    technique_base: dict | None = None,
+    decision_cards: dict | None = None,
+    attach_base: bool = False,
+    general_rules: dict | None = None,
+    cross_review: bool = False,
+    cross_review_system: str | None = None,
 ) -> tuple[list[dict], dict | None, str | None]:
     if not cands:
         return [], None, None
+    special_map = (
+        decision_cards
+        if decision_cards is not None
+        else (cards if cards is not None else load_decision_cards())
+    )
+    base_map = technique_base or {}
     expected = {c["technique_id"] for c in cands}
     try:
-        parsed, meta = llm.chat_json(judge_system, build_judge_user(beh, cands, parents))
+        parsed, meta = llm.chat_json(
+            judge_system,
+            build_judge_user(
+                beh,
+                cands,
+                parents,
+                cards=special_map,
+                technique_base=base_map,
+                decision_cards=special_map,
+                attach_base=attach_base,
+                general_rules=general_rules,
+            ),
+        )
         judged = normalize_judgments(parsed, expected)
     except Exception as e:
         return [], None, redact(str(e))
@@ -61,7 +90,9 @@ def judge_step(
     rows = []
     for c in cands:
         tid = c["technique_id"]
-        j = judged.get(tid) or fallback_uncertain(tid, "LLM response missing this TID; marked uncertain (not retained).")
+        j = judged.get(tid) or fallback_uncertain(
+            tid, "LLM response missing this TID; marked uncertain (not retained)."
+        )
         row = {
             "run_id": beh["run_id"],
             "agent_id": beh.get("agent_id"),
@@ -71,6 +102,7 @@ def judge_step(
             "technique_name": parents[tid]["name"],
             "candidate_source": c.get("candidate_source"),
             "mapping_status": j["mapping_status"],
+            "initial_mapping_status": j["mapping_status"],
             "reason": j["reason"],
             "supporting_evidence": j["supporting_evidence"],
             "contradicting_evidence": j["contradicting_evidence"],
@@ -78,6 +110,13 @@ def judge_step(
             "definition_match": j.get("definition_match"),
             "required_conditions_met": j.get("required_conditions_met"),
             "necessary_conditions_met": j.get("necessary_conditions_met"),
+            "decision_card_conflict_with_official": j.get(
+                "decision_card_conflict_with_official", False
+            ),
+            "technique_base_attached": attach_base and tid in base_map,
+            "decision_card_attached": tid in special_map,
+            "status_changed_by_cross_review": False,
+            "review_note": None,
             "is_deprecated": bool(parents[tid].get("x_mitre_deprecated") or c.get("is_deprecated")),
             "evidence": beh.get("evidence") or c.get("evidence"),
             "vector_score": c.get("vector_score"),
@@ -85,9 +124,60 @@ def judge_step(
             "discovery": "phase3_merged",
         }
         apply_all_judgment_rules(row, beh)
+        # Keep initial status as post-rule independent judgment before optional cross-review.
+        row["initial_mapping_status"] = row["mapping_status"]
         rows.append(row)
-    return rows, meta, None
 
+    if cross_review and rows:
+        sys_prompt = cross_review_system
+        if not sys_prompt:
+            sys_prompt, _ = load_cross_review_prompt()
+        try:
+            parsed_r, meta_r = llm.chat_json(
+                sys_prompt, build_cross_review_user(beh, rows, parents)
+            )
+            if isinstance(meta, dict) and isinstance(meta_r, dict):
+                meta = {
+                    **meta,
+                    "cross_review": meta_r,
+                    "cross_review_summary": (parsed_r or {}).get("cross_review_summary"),
+                }
+            reviewed = normalize_judgments(parsed_r, expected)
+            for row in rows:
+                tid = row["technique_id"]
+                rj = reviewed.get(tid)
+                if not rj:
+                    continue
+                new_status = rj["mapping_status"]
+                changed = new_status != row["initial_mapping_status"]
+                # Prefer model flag when present; otherwise infer.
+                flag = rj.get("status_changed_by_cross_review")
+                if flag is None:
+                    flag = changed
+                row["mapping_status"] = new_status
+                row["reason"] = rj.get("reason") or row["reason"]
+                row["supporting_evidence"] = rj.get("supporting_evidence") or row["supporting_evidence"]
+                row["contradicting_evidence"] = (
+                    rj.get("contradicting_evidence") or row["contradicting_evidence"]
+                )
+                if "alternative_explanation" in rj:
+                    row["alternative_explanation"] = rj.get("alternative_explanation")
+                if rj.get("definition_match") is not None:
+                    row["definition_match"] = rj.get("definition_match")
+                if rj.get("required_conditions_met") is not None:
+                    row["required_conditions_met"] = rj.get("required_conditions_met")
+                    row["necessary_conditions_met"] = rj.get("required_conditions_met")
+                row["status_changed_by_cross_review"] = bool(flag) or changed
+                row["review_note"] = rj.get("review_note")
+                apply_all_judgment_rules(row, beh)
+        except Exception as e:
+            # Keep initial judgments if cross-review fails.
+            if isinstance(meta, dict):
+                meta = {**meta, "cross_review_error": redact(str(e))}
+            else:
+                meta = {"cross_review_error": redact(str(e))}
+
+    return rows, meta, None
 
 def main():
     ap = argparse.ArgumentParser()

@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1696",
+  "technique_name": "Anti-Automation Evasion",
+  "card_tier": "base",
+  "official_description": "Adversaries may employ various means to evade or complete automation checks. Automation checks distinguish human users from bot traffic and prevent bots from reaching the web pages protected by automation checks. For example, a user may be required to solve a CAPTCHA challenge before accessing a form or login page. Traditional CAPTCHAs ask the user to decipher a string of characters, type the characters into a box, and submit the form. reCAPTCHA asks the user to identify images, click a checkbox, or evaluate the user’s behavior from mouse movement and device cookies.(Citation: CAPTCHAS Cloudflare) \n\nAdversaries may pay for a service that forwards the CAPTCHA challenge to a remote human worker. The human service then solves the CAPTCHA on behalf of the bot.(Citation: CAPTCHA Bypass) AI tools, such as CapSolver, can also be used to automatically solve CAPTCHA challenges.(Citation: Capsolver) ",
+  "core_behavior": "Adversaries may employ various means to evade or complete automation checks.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1696 (Anti-Automation Evasion)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may employ various means to evade or complete automation checks.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may employ various means to evade or complete automation checks.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1696 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "规避或完成自动化检查",
+        "source_quote": "to evade or complete automation checks"
+      },
+      {
+        "value": "支付服务费用，将 CAPTCHA 挑战转交给远程人工工作者",
+        "source_quote": "Adversaries may pay for a service that forwards the CAPTCHA challenge to a remote human worker."
+      },
+      {
+        "value": "使用 AI 工具自动解决 CAPTCHA 挑战",
+        "source_quote": "AI tools, such as CapSolver, can also be used to automatically solve CAPTCHA challenges."
+      },
+      {
+        "value": "识别图像、点击复选框或评估用户行为",
+        "source_quote": "reCAPTCHA asks the user to identify images, click a checkbox, or evaluate the user’s behavior from mouse movement and device cookies."
+      }
+    ],
+    "objects": [
+      {
+        "value": "自动化检查",
+        "source_quote": "automation checks"
+      },
+      {
+        "value": "CAPTCHA 挑战",
+        "source_quote": "the CAPTCHA challenge"
+      },
+      {
+        "value": "CAPTCHA 挑战",
+        "source_quote": "CAPTCHA challenges"
+      },
+      {
+        "value": "图像",
+        "source_quote": "images"
+      },
+      {
+        "value": "复选框",
+        "source_quote": "a checkbox"
+      },
+      {
+        "value": "用户行为、鼠标移动和设备 cookies",
+        "source_quote": "the user’s behavior from mouse movement and device cookies"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "规避或完成自动化检查",
+        "source_quote": "to evade or complete automation checks"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:39:53.000448+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

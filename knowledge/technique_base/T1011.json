@@ -1,0 +1,79 @@
+{
+  "technique_id": "T1011",
+  "technique_name": "Exfiltration Over Other Network Medium",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to exfiltrate data over a different network medium than the command and control channel. If the command and control network is a wired Internet connection, the exfiltration may occur, for example, over a WiFi connection, modem, cellular data connection, Bluetooth, or another radio frequency (RF) channel.\n\nAdversaries may choose to do this if they have sufficient access or proximity, and the connection might not be secured or defended as well as the primary Internet-connected channel because it is not routed through the same enterprise network.",
+  "core_behavior": "Adversaries may attempt to exfiltrate data over a different network medium than the command and control channel.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1011 (Exfiltration Over Other Network Medium)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to exfiltrate data over a different network medium than the command and control channel.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to exfiltrate data over a different network medium than the command and control channel.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1011 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能尝试通过不同于命令与控制通道的网络介质外传数据。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "尝试外传",
+        "source_quote": "attempt to exfiltrate data"
+      }
+    ],
+    "objects": [
+      {
+        "value": "数据",
+        "source_quote": "data"
+      },
+      {
+        "value": "不同于命令与控制通道的网络介质",
+        "source_quote": "a different network medium than the command and control channel"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "选择这种方式的原因可能是该连接未像主要互联网连接通道那样受到保护或防御，或未经过同一企业网络路由。",
+        "source_quote": "the connection might not be secured or defended as well as the primary Internet-connected channel because it is not routed through the same enterprise network."
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "对手可能在有足够访问权限或接近条件时选择这种做法。",
+      "source_quote": "Adversaries may choose to do this if they have sufficient access or proximity"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:20:08.989273+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

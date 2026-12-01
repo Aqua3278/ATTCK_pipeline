@@ -1,0 +1,115 @@
+{
+  "technique_id": "T1480",
+  "technique_name": "Execution Guardrails",
+  "card_tier": "base",
+  "official_description": "Adversaries may use execution guardrails to constrain execution or actions based on adversary supplied and environment specific conditions that are expected to be present on the target. Guardrails ensure that a payload only executes against an intended target and reduces collateral damage from an adversary’s campaign.(Citation: FireEye Kevin Mandia Guardrails) Values an adversary can provide about a target system or environment to use as guardrails may include specific network share names, attached physical devices, files, joined Active Directory (AD) domains, and local/external IP addresses.(Citation: FireEye Outlook Dec 2019)\n\nGuardrails can be used to prevent exposure of capabilities in environments that are not intended to be compromised or operated within. This use of guardrails is distinct from typical [Virtualization/Sandbox Evasion](https://attack.mitre.org/techniques/T1497). While use of [Virtualization/Sandbox Evasion](https://attack.mitre.org/techniques/T1497) may involve checking for known sandbox values and continuing with execution only if there is no match, the use of guardrails will involve checking for an expected target-specific value and only continuing with execution if there is such a match.\n\nAdversaries may identify and block certain user-agents to evade defenses and narrow the scope of their attack to victims and platforms on which it will be most effective. A user-agent self-identifies data such as a user's software application, operating system, vendor, and version. Adversaries may check user-agents for operating system identification and then only serve malware for the exploitable software while ignoring all other operating systems.(Citation: Trellix-Qakbot)",
+  "core_behavior": "Adversaries may use execution guardrails to constrain execution or actions based on adversary supplied and environment specific conditions that are expected to be present on the target.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1480 (Execution Guardrails)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may use execution guardrails to constrain execution or actions based on adversary supplied and environment specific conditions that are expected to be present on the target.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may use execution guardrails to constrain execution or actions based on adversary supplied and environment specific conditions that are expected to be present on the target.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1480 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手利用其提供的、针对环境的条件来限制执行或行动；这些条件预期会出现在目标上。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "限制执行或行动",
+        "source_quote": "constrain execution or actions"
+      },
+      {
+        "value": "检查用户代理",
+        "source_quote": "check user-agents"
+      },
+      {
+        "value": "阻止某些用户代理",
+        "source_quote": "identify and block certain user-agents"
+      },
+      {
+        "value": "仅向使用可利用软件的系统提供恶意软件",
+        "source_quote": "only serve malware for the exploitable software"
+      }
+    ],
+    "objects": [
+      {
+        "value": "执行或行动",
+        "source_quote": "execution or actions"
+      },
+      {
+        "value": "目标上的、由对手提供且针对环境的条件",
+        "source_quote": "adversary supplied and environment specific conditions that are expected to be present on the target"
+      },
+      {
+        "value": "用户代理",
+        "source_quote": "user-agents"
+      },
+      {
+        "value": "恶意软件",
+        "source_quote": "malware"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "确保载荷仅针对预期目标执行",
+        "source_quote": "Guardrails ensure that a payload only executes against an intended target"
+      },
+      {
+        "value": "减少对手行动造成的附带损害",
+        "source_quote": "reduces collateral damage from an adversary’s campaign"
+      },
+      {
+        "value": "防止在不打算被攻陷或运行的环境中暴露能力",
+        "source_quote": "prevent exposure of capabilities in environments that are not intended to be compromised or operated within"
+      },
+      {
+        "value": "规避防御并将攻击范围缩小到最有效的受害者和平台",
+        "source_quote": "to evade defenses and narrow the scope of their attack to victims and platforms on which it will be most effective"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "相关条件预期会出现在目标上",
+      "source_quote": "conditions that are expected to be present on the target"
+    },
+    {
+      "value": "使用执行护栏时，只有在匹配预期的目标特定值后才继续执行",
+      "source_quote": "the use of guardrails will involve checking for an expected target-specific value and only continuing with execution if there is such a match."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:59:41.901533+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

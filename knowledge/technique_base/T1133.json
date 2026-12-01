@@ -1,0 +1,123 @@
+{
+  "technique_id": "T1133",
+  "technique_name": "External Remote Services",
+  "card_tier": "base",
+  "official_description": "Adversaries may leverage external-facing remote services to initially access and/or persist within a network. Remote services such as VPNs, Citrix, and other access mechanisms allow users to connect to internal enterprise network resources from external locations. There are often remote service gateways that manage connections and credential authentication for these services. Services such as [Windows Remote Management](https://attack.mitre.org/techniques/T1021/006) and [VNC](https://attack.mitre.org/techniques/T1021/005) can also be used externally.(Citation: MacOS VNC software for Remote Desktop)\n\nAccess to [Valid Accounts](https://attack.mitre.org/techniques/T1078) to use the service is often a requirement, which could be obtained through credential pharming or by obtaining the credentials from users after compromising the enterprise network.(Citation: Volexity Virtual Private Keylogging) Access to remote services may be used as a redundant or persistent access mechanism during an operation.\n\nAccess may also be gained through an exposed service that doesn’t require authentication. In containerized environments, this may include an exposed Docker API, Kubernetes API server, kubelet, or web application such as the Kubernetes dashboard.(Citation: Trend Micro Exposed Docker Server)(Citation: Unit 42 Hildegard Malware)\n\nAdversaries may also establish persistence on network by configuring a Tor hidden service on a compromised system. Adversaries may utilize the tool `ShadowLink` to facilitate the installation and configuration of the Tor hidden service. Tor hidden service is then accessible via the Tor network because `ShadowLink` sets up a .onion address on the compromised system. `ShadowLink` may be used to forward any inbound connections to RDP, allowing the adversaries to have remote access.(Citation: The BadPilot campaign) Adversaries may get `ShadowLink` to persist on a system by masquerading it as an MS Defender application.(Citation: Russian threat actors dig in, prepare to seize on war fatigue)",
+  "core_behavior": "Adversaries may leverage external-facing remote services to initially access and/or persist within a network.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1133 (External Remote Services)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may leverage external-facing remote services to initially access and/or persist within a network.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may leverage external-facing remote services to initially access and/or persist within a network.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1133 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能利用面向外部的远程服务，初始访问网络和/或在网络中保持持久访问。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用面向外部的远程服务",
+        "source_quote": "Adversaries may leverage external-facing remote services"
+      },
+      {
+        "value": "在网络上建立持久性",
+        "source_quote": "Adversaries may also establish persistence on network"
+      },
+      {
+        "value": "配置 Tor 隐藏服务",
+        "source_quote": "configuring a Tor hidden service on a compromised system"
+      },
+      {
+        "value": "使用 ShadowLink 促成 Tor 隐藏服务的安装和配置",
+        "source_quote": "Adversaries may utilize the tool `ShadowLink` to facilitate the installation and configuration of the Tor hidden service."
+      },
+      {
+        "value": "将入站连接转发到 RDP",
+        "source_quote": "`ShadowLink` may be used to forward any inbound connections to RDP"
+      },
+      {
+        "value": "将 ShadowLink 伪装成 MS Defender 应用程序",
+        "source_quote": "Adversaries may get `ShadowLink` to persist on a system by masquerading it as an MS Defender application."
+      }
+    ],
+    "objects": [
+      {
+        "value": "面向外部的远程服务",
+        "source_quote": "external-facing remote services"
+      },
+      {
+        "value": "网络",
+        "source_quote": "within a network"
+      },
+      {
+        "value": "Tor 隐藏服务",
+        "source_quote": "a Tor hidden service"
+      },
+      {
+        "value": "入站连接",
+        "source_quote": "any inbound connections"
+      },
+      {
+        "value": "RDP",
+        "source_quote": "to RDP"
+      },
+      {
+        "value": "MS Defender 应用程序",
+        "source_quote": "an MS Defender application"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "初始访问网络和/或在网络中保持持久访问",
+        "source_quote": "to initially access and/or persist within a network"
+      },
+      {
+        "value": "获得远程访问",
+        "source_quote": "allowing the adversaries to have remote access"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "使用服务通常需要访问有效账户",
+      "source_quote": "Access to [Valid Accounts](https://attack.mitre.org/techniques/T1078) to use the service is often a requirement"
+    },
+    {
+      "value": "也可能通过不要求身份验证的暴露服务获得访问",
+      "source_quote": "Access may also be gained through an exposed service that doesn’t require authentication."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:48:09.229938+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

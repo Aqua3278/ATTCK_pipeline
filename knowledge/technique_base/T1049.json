@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1049",
+  "technique_name": "System Network Connections Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network. \n\nAn adversary who gains access to a system that is part of a cloud-based environment may map out Virtual Private Clouds or Virtual Networks in order to determine what systems and services are connected. The actions performed are likely the same types of discovery techniques depending on the operating system, but the resulting information may include details about the networked cloud environment relevant to the adversary's goals. Cloud providers may have different ways in which their virtual networks operate.(Citation: Amazon AWS VPC Guide)(Citation: Microsoft Azure Virtual Network Overview)(Citation: Google VPC Overview) Similarly, adversaries who gain access to network devices may also perform similar discovery activities to gather information about connected systems and services.\n\nUtilities and commands that acquire this information include [netstat](https://attack.mitre.org/software/S0104), \"net use,\" and \"net session\" with [Net](https://attack.mitre.org/software/S0039). In Mac and Linux, [netstat](https://attack.mitre.org/software/S0104) and <code>lsof</code> can be used to list current connections. <code>who -a</code> and <code>w</code> can be used to show which users are currently logged in, similar to \"net session\". Additionally, built-in features native to network devices and [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) may be used (e.g. <code>show ip sockets</code>, <code>show tcp brief</code>).(Citation: US-CERT-TA18-106A) On ESXi servers, the command `esxi network ip connection list` can be used to list active network connections.(Citation: Sygnia ESXi Ransomware 2025)",
+  "core_behavior": "Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1049 (System Network Connections Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1049 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可通过网络查询，获取其当前访问的受感染系统或远程系统的网络连接列表。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "获取网络连接列表",
+        "source_quote": "get a listing of network connections"
+      },
+      {
+        "value": "通过网络查询信息",
+        "source_quote": "querying for information over the network"
+      },
+      {
+        "value": "绘制虚拟云网络的布局",
+        "source_quote": "map out Virtual Private Clouds or Virtual Networks"
+      },
+      {
+        "value": "收集有关连接的系统和服务的信息",
+        "source_quote": "gather information about connected systems and services"
+      }
+    ],
+    "objects": [
+      {
+        "value": "网络连接",
+        "source_quote": "network connections"
+      },
+      {
+        "value": "Virtual Private Clouds 或 Virtual Networks",
+        "source_quote": "Virtual Private Clouds or Virtual Networks"
+      },
+      {
+        "value": "连接的系统和服务",
+        "source_quote": "connected systems and services"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "确定连接了哪些系统和服务",
+        "source_quote": "in order to determine what systems and services are connected"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "连接列表的对象可以是对手当前访问的受感染系统，也可以是远程系统。",
+      "source_quote": "the compromised system they are currently accessing or from remote systems"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:34:02.626371+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

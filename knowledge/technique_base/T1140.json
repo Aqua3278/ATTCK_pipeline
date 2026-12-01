@@ -1,0 +1,103 @@
+{
+  "technique_id": "T1140",
+  "technique_name": "Deobfuscate/Decode Files or Information",
+  "card_tier": "base",
+  "official_description": "Adversaries may use [Obfuscated Files or Information](https://attack.mitre.org/techniques/T1027) to hide artifacts of an intrusion from analysis. They may require separate mechanisms to decode or deobfuscate that information depending on how they intend to use it. Methods for doing that include built-in functionality of malware or by using utilities present on the system.\n\nOne such example is the use of [certutil](https://attack.mitre.org/software/S0160) to decode a remote access tool portable executable file that has been hidden inside a certificate file.(Citation: Malwarebytes Targeted Attack against Saudi Arabia) Another example is using the Windows <code>copy /b</code> or <code>type</code> command to reassemble binary fragments into a malicious payload.(Citation: Carbon Black Obfuscation Sept 2016)(Citation: Sentinel One Tainted Love 2023)\n\nSometimes a user's action may be required to open it for deobfuscation or decryption as part of [User Execution](https://attack.mitre.org/techniques/T1204). The user may also be required to input a password to open a password protected compressed/encrypted file that was provided by the adversary.(Citation: Volexity PowerDuke November 2016)",
+  "core_behavior": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1140 (Deobfuscate/Decode Files or Information)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1140 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可通过单独机制解码或去混淆信息，所用机制包括恶意软件内置功能或系统上已有的实用程序。有时可能需要用户打开相关内容进行处理，或输入密码打开受密码保护的压缩/加密文件。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "解码或去混淆",
+        "source_quote": "decode or deobfuscate that information"
+      },
+      {
+        "value": "重新组合二进制片段",
+        "source_quote": "reassemble binary fragments into a malicious payload"
+      },
+      {
+        "value": "打开内容以进行去混淆或解密",
+        "source_quote": "open it for deobfuscation or decryption"
+      },
+      {
+        "value": "输入密码以打开文件",
+        "source_quote": "input a password to open a password protected compressed/encrypted file"
+      }
+    ],
+    "objects": [
+      {
+        "value": "信息",
+        "source_quote": "that information"
+      },
+      {
+        "value": "二进制片段",
+        "source_quote": "binary fragments"
+      },
+      {
+        "value": "恶意载荷",
+        "source_quote": "a malicious payload"
+      },
+      {
+        "value": "受密码保护的压缩/加密文件",
+        "source_quote": "a password protected compressed/encrypted file"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "按照预期用途处理信息",
+        "source_quote": "depending on how they intend to use it"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "有时可能需要用户执行打开操作",
+      "source_quote": "Sometimes a user's action may be required to open it for deobfuscation or decryption"
+    },
+    {
+      "value": "打开受密码保护的压缩/加密文件时，可能需要用户输入密码",
+      "source_quote": "The user may also be required to input a password to open a password protected compressed/encrypted file"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:49:42.179314+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

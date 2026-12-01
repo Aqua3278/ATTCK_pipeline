@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1574",
+  "technique_name": "Hijack Execution Flow",
+  "card_tier": "base",
+  "official_description": "Adversaries may execute their own malicious payloads by hijacking the way operating systems run programs. Hijacking execution flow can be for the purposes of persistence, since this hijacked execution may reoccur over time. Adversaries may also use these mechanisms to elevate privileges or evade defenses, such as application control or other restrictions on execution.\n\nThere are many ways an adversary may hijack the flow of execution, including by manipulating how the operating system locates programs to be executed. How the operating system locates libraries to be used by a program can also be intercepted. Locations where the operating system looks for programs/resources, such as file directories and in the case of Windows the Registry, could also be poisoned to include malicious payloads.(Citation: Execution flow hijack attempt)",
+  "core_behavior": "Adversaries may execute their own malicious payloads by hijacking the way operating systems run programs.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1574 (Hijack Execution Flow)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may execute their own malicious payloads by hijacking the way operating systems run programs.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may execute their own malicious payloads by hijacking the way operating systems run programs.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1574 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手通过劫持操作系统运行程序的方式来执行自己的恶意载荷。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "劫持操作系统运行程序的方式",
+        "source_quote": "hijacking the way operating systems run programs"
+      },
+      {
+        "value": "操纵操作系统定位待执行程序的方式",
+        "source_quote": "manipulating how the operating system locates programs to be executed"
+      },
+      {
+        "value": "拦截操作系统定位程序所用库的方式",
+        "source_quote": "How the operating system locates libraries to be used by a program can also be intercepted."
+      },
+      {
+        "value": "污染操作系统查找程序或资源的位置",
+        "source_quote": "Locations where the operating system looks for programs/resources, such as file directories and in the case of Windows the Registry, could also be poisoned"
+      }
+    ],
+    "objects": [
+      {
+        "value": "待执行的程序",
+        "source_quote": "programs to be executed"
+      },
+      {
+        "value": "程序所用的库",
+        "source_quote": "libraries to be used by a program"
+      },
+      {
+        "value": "操作系统查找程序或资源的位置",
+        "source_quote": "Locations where the operating system looks for programs/resources"
+      },
+      {
+        "value": "恶意载荷",
+        "source_quote": "their own malicious payloads"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "持久化",
+        "source_quote": "for the purposes of persistence"
+      },
+      {
+        "value": "提升权限",
+        "source_quote": "to elevate privileges"
+      },
+      {
+        "value": "规避防御",
+        "source_quote": "evade defenses"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:15:41.513424+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

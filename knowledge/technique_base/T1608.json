@@ -1,0 +1,115 @@
+{
+  "technique_id": "T1608",
+  "technique_name": "Stage Capabilities",
+  "card_tier": "base",
+  "official_description": "Adversaries may upload, install, or otherwise set up capabilities that can be used during targeting. To support their operations, an adversary may need to take capabilities they developed ([Develop Capabilities](https://attack.mitre.org/techniques/T1587)) or obtained ([Obtain Capabilities](https://attack.mitre.org/techniques/T1588)) and stage them on infrastructure under their control. These capabilities may be staged on infrastructure that was previously purchased/rented by the adversary ([Acquire Infrastructure](https://attack.mitre.org/techniques/T1583)) or was otherwise compromised by them ([Compromise Infrastructure](https://attack.mitre.org/techniques/T1584)). Capabilities may also be staged on web services, such as GitHub or Pastebin, or on Platform-as-a-Service (PaaS) offerings that enable users to easily provision applications.(Citation: Volexity Ocean Lotus November 2020)(Citation: Dragos Heroku Watering Hole)(Citation: Malwarebytes Heroku Skimmers)(Citation: Netskope GCP Redirection)(Citation: Netskope Cloud Phishing)\n\nStaging of capabilities can aid the adversary in a number of initial access and post-compromise behaviors, including (but not limited to):\n\n* Staging web resources necessary to conduct [Drive-by Compromise](https://attack.mitre.org/techniques/T1189) when a user browses to a site.(Citation: FireEye CFR Watering Hole 2012)(Citation: Gallagher 2015)(Citation: ATT ScanBox)\n* Staging web resources for a link target to be used with spearphishing.(Citation: Malwarebytes Silent Librarian October 2020)(Citation: Proofpoint TA407 September 2019)\n* Uploading malware or tools to a location accessible to a victim network to enable [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105).(Citation: Volexity Ocean Lotus November 2020)\n* Installing a previously acquired SSL/TLS certificate to use to encrypt command and control traffic (ex: [Asymmetric Cryptography](https://attack.mitre.org/techniques/T1573/002) with [Web Protocols](https://attack.mitre.org/techniques/T1071/001)).(Citation: DigiCert Install SSL Cert)",
+  "core_behavior": "Adversaries may upload, install, or otherwise set up capabilities that can be used during targeting.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1608 (Stage Capabilities)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may upload, install, or otherwise set up capabilities that can be used during targeting.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may upload, install, or otherwise set up capabilities that can be used during targeting.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1608 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能上传、安装或以其他方式设置可用于目标定位期间的能力。为支持其行动，对手可能将自行开发或获取的能力部署在其控制的基础设施上。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "上传",
+        "source_quote": "upload"
+      },
+      {
+        "value": "安装",
+        "source_quote": "install"
+      },
+      {
+        "value": "设置",
+        "source_quote": "set up"
+      },
+      {
+        "value": "部署",
+        "source_quote": "stage them on infrastructure under their control"
+      }
+    ],
+    "objects": [
+      {
+        "value": "能力",
+        "source_quote": "capabilities"
+      },
+      {
+        "value": "基础设施",
+        "source_quote": "infrastructure under their control"
+      },
+      {
+        "value": "Web 服务",
+        "source_quote": "web services"
+      },
+      {
+        "value": "应用程序",
+        "source_quote": "applications"
+      },
+      {
+        "value": "Web 资源",
+        "source_quote": "web resources"
+      },
+      {
+        "value": "恶意软件或工具",
+        "source_quote": "malware or tools"
+      },
+      {
+        "value": "SSL/TLS 证书",
+        "source_quote": "SSL/TLS certificate"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "支持其行动",
+        "source_quote": "To support their operations"
+      },
+      {
+        "value": "用于目标定位期间",
+        "source_quote": "can be used during targeting"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "能力部署在对手控制之下的基础设施上",
+      "source_quote": "infrastructure under their control"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:22:41.254808+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

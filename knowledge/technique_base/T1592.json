@@ -1,0 +1,98 @@
+{
+  "technique_id": "T1592",
+  "technique_name": "Gather Victim Host Information",
+  "card_tier": "base",
+  "official_description": "Adversaries may gather information about the victim's hosts that can be used during targeting. Information about hosts may include a variety of details, including administrative data (ex: name, assigned IP, functionality, etc.) as well as specifics regarding its configuration (ex: operating system, language, etc.).\n\nAdversaries may gather this information in various ways, such as direct collection actions via [Active Scanning](https://attack.mitre.org/techniques/T1595) or [Phishing for Information](https://attack.mitre.org/techniques/T1598). Adversaries may also compromise sites then include malicious content designed to collect host information from visitors.(Citation: ATT ScanBox) Information about hosts may also be exposed to adversaries via online or other accessible data sets (ex: [Social Media](https://attack.mitre.org/techniques/T1593/001) or [Search Victim-Owned Websites](https://attack.mitre.org/techniques/T1594)). Gathering this information may reveal opportunities for other forms of reconnaissance (ex: [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593) or [Search Open Technical Databases](https://attack.mitre.org/techniques/T1596)), establishing operational resources (ex: [Develop Capabilities](https://attack.mitre.org/techniques/T1587) or [Obtain Capabilities](https://attack.mitre.org/techniques/T1588)), and/or initial access (ex: [Supply Chain Compromise](https://attack.mitre.org/techniques/T1195) or [External Remote Services](https://attack.mitre.org/techniques/T1133)).\n\nAdversaries may also gather victim host information via User-Agent HTTP headers, which are sent to a server to identify the application, operating system, vendor, and/or version of the requesting user agent. This can be used to inform the adversary’s follow-on action. For example, adversaries may check user agents for the requesting operating system, then only serve malware for target operating systems while ignoring others.(Citation: TrellixQakbot)",
+  "core_behavior": "Adversaries may gather information about the victim's hosts that can be used during targeting.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1592 (Gather Victim Host Information)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may gather information about the victim's hosts that can be used during targeting.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may gather information about the victim's hosts that can be used during targeting.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1592 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "收集信息",
+        "source_quote": "Adversaries may gather information about the victim's hosts"
+      },
+      {
+        "value": "入侵网站并加入用于收集主机信息的恶意内容",
+        "source_quote": "compromise sites then include malicious content designed to collect host information from visitors"
+      },
+      {
+        "value": "检查请求用户代理的操作系统",
+        "source_quote": "adversaries may check user agents for the requesting operating system"
+      },
+      {
+        "value": "仅向目标操作系统提供恶意软件，并忽略其他操作系统",
+        "source_quote": "only serve malware for target operating systems while ignoring others"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受害者的主机",
+        "source_quote": "the victim's hosts"
+      },
+      {
+        "value": "主机信息",
+        "source_quote": "Information about hosts"
+      },
+      {
+        "value": "User-Agent HTTP 标头",
+        "source_quote": "User-Agent HTTP headers"
+      },
+      {
+        "value": "请求用户代理的操作系统",
+        "source_quote": "the requesting operating system"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "用于目标选择",
+        "source_quote": "that can be used during targeting"
+      },
+      {
+        "value": "为对手的后续行动提供信息",
+        "source_quote": "This can be used to inform the adversary’s follow-on action."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:19:20.522989+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

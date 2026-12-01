@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1529",
+  "technique_name": "System Shutdown/Reboot",
+  "card_tier": "base",
+  "official_description": "Adversaries may shutdown/reboot systems to interrupt access to, or aid in the destruction of, those systems. Operating systems may contain commands to initiate a shutdown/reboot of a machine or network device. In some cases, these commands may also be used to initiate a shutdown/reboot of a remote computer or network device via [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) (e.g. <code>reload</code>).(Citation: Microsoft Shutdown Oct 2017)(Citation: alert_TA18_106A) They may also include shutdown/reboot of a virtual machine via hypervisor / cloud consoles or command line tools.\n\nShutting down or rebooting systems may disrupt access to computer resources for legitimate users while also impeding incident response/recovery.\n\nAdversaries may also use Windows API functions, such as `InitializeSystemShutdownExW` or `ExitWindowsEx`, to force a system to shut down or reboot.(Citation: CrowdStrike Blog)(Citation: Unit42 Agrius 2023) Alternatively, the `NtRaiseHardError`or `ZwRaiseHardError` Windows API functions with the `ResponseOption` parameter set to `OptionShutdownSystem` may deliver a “blue screen of death” (BSOD) to a system.(Citation: SonicWall)(Citation: NtRaiseHardError)(Citation: NotMe-BSOD) In order to leverage these API functions, an adversary may need to acquire `SeShutdownPrivilege` (e.g., via [Access Token Manipulation](https://attack.mitre.org/techniques/T1134)).(Citation: Unit42 Agrius 2023)\n In some cases, the system may not be able to boot again. \n\nAdversaries may attempt to shutdown/reboot a system after impacting it in other ways, such as [Disk Structure Wipe](https://attack.mitre.org/techniques/T1561/002) or [Inhibit System Recovery](https://attack.mitre.org/techniques/T1490), to hasten the intended effects on system availability.(Citation: Talos Nyetya June 2017)(Citation: Talos Olympic Destroyer 2018)",
+  "core_behavior": "Adversaries may shutdown/reboot systems to interrupt access to, or aid in the destruction of, those systems.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1529 (System Shutdown/Reboot)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may shutdown/reboot systems to interrupt access to, or aid in the destruction of, those systems.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may shutdown/reboot systems to interrupt access to, or aid in the destruction of, those systems.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1529 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能关闭或重启系统，也可能使用 Windows API 强制系统关闭或重启。此类行为可中断对系统的访问，或帮助破坏系统。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "关闭或重启系统",
+        "source_quote": "shutdown/reboot systems"
+      },
+      {
+        "value": "启动机器或网络设备的关闭或重启",
+        "source_quote": "initiate a shutdown/reboot of a machine or network device"
+      },
+      {
+        "value": "使用 Windows API 函数强制系统关闭或重启",
+        "source_quote": "use Windows API functions, such as `InitializeSystemShutdownExW` or `ExitWindowsEx`, to force a system to shut down or reboot."
+      },
+      {
+        "value": "向系统触发蓝屏",
+        "source_quote": "may deliver a “blue screen of death” (BSOD) to a system."
+      }
+    ],
+    "objects": [
+      {
+        "value": "systems",
+        "source_quote": "shutdown/reboot systems"
+      },
+      {
+        "value": "a machine or network device",
+        "source_quote": "a machine or network device"
+      },
+      {
+        "value": "a remote computer or network device",
+        "source_quote": "a remote computer or network device"
+      },
+      {
+        "value": "a virtual machine",
+        "source_quote": "a virtual machine"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "中断访问或帮助破坏系统",
+        "source_quote": "to interrupt access to, or aid in the destruction of, those systems."
+      },
+      {
+        "value": "干扰合法用户访问计算机资源并妨碍事件响应或恢复",
+        "source_quote": "disrupt access to computer resources for legitimate users while also impeding incident response/recovery."
+      },
+      {
+        "value": "加速对系统可用性的预期影响",
+        "source_quote": "to hasten the intended effects on system availability."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:05:12.985848+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

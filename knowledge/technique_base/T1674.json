@@ -1,0 +1,134 @@
+{
+  "technique_id": "T1674",
+  "technique_name": "Input Injection",
+  "card_tier": "base",
+  "official_description": "Adversaries may simulate keystrokes on a victim’s computer by various means to perform any type of action on behalf of the user, such as launching the command interpreter using keyboard shortcuts,  typing an inline script to be executed, or interacting directly with a GUI-based application.  These actions can be preprogrammed into adversary tooling or executed through physical devices such as Human Interface Devices (HIDs).\n\nFor example, adversaries have used tooling that monitors the Windows message loop to detect when a user visits bank-specific URLs. If detected, the tool then simulates keystrokes to open the developer console or select the address bar, pastes malicious JavaScript from the clipboard, and executes it - enabling manipulation of content within the browser, such as replacing bank account numbers during transactions.(Citation: BleepingComputer BackSwap)(Citation: welivesecurity BackSwap)\n\nAdversaries have also used malicious USB devices to emulate keystrokes that launch PowerShell, leading to the download and execution of malware from adversary-controlled servers.(Citation: BleepingComputer USB)",
+  "core_behavior": "Adversaries may simulate keystrokes on a victim’s computer by various means to perform any type of action on behalf of the user, such as launching the command interpreter using keyboard shortcuts, typing an inline script to be executed, or interacting directly with a GUI-based application.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1674 (Input Injection)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may simulate keystrokes on a victim’s computer by various means to perform any type of action on behalf of the user, such as launching the command interpreter using keyboard shortcuts, typing an inline script to be executed, or interacting directly with a GUI-based application.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may simulate keystrokes on a victim’s computer by various means to perform any type of action on behalf of the user, such as launching the command interpreter using keyboard shortcuts, typing an inline script to be executed, or interacting directly with a GUI-based application.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1674 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可通过多种方式模拟受害者计算机上的按键，代表用户执行操作；这些操作可预先编入对手工具，或通过物理设备执行。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "模拟按键",
+        "source_quote": "simulate keystrokes"
+      },
+      {
+        "value": "监视 Windows 消息循环",
+        "source_quote": "monitors the Windows message loop"
+      },
+      {
+        "value": "检测用户是否访问特定银行的网址",
+        "source_quote": "detect when a user visits bank-specific URLs"
+      },
+      {
+        "value": "打开开发者控制台或选择地址栏",
+        "source_quote": "simulates keystrokes to open the developer console or select the address bar"
+      },
+      {
+        "value": "从剪贴板粘贴恶意 JavaScript",
+        "source_quote": "pastes malicious JavaScript from the clipboard"
+      },
+      {
+        "value": "执行恶意 JavaScript",
+        "source_quote": "executes it"
+      },
+      {
+        "value": "模拟按键以启动 PowerShell",
+        "source_quote": "emulate keystrokes that launch PowerShell"
+      },
+      {
+        "value": "下载并执行恶意软件",
+        "source_quote": "the download and execution of malware from adversary-controlled servers"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受害者的计算机",
+        "source_quote": "a victim’s computer"
+      },
+      {
+        "value": "Windows 消息循环",
+        "source_quote": "the Windows message loop"
+      },
+      {
+        "value": "特定银行的网址",
+        "source_quote": "bank-specific URLs"
+      },
+      {
+        "value": "开发者控制台",
+        "source_quote": "the developer console"
+      },
+      {
+        "value": "地址栏",
+        "source_quote": "the address bar"
+      },
+      {
+        "value": "剪贴板中的恶意 JavaScript",
+        "source_quote": "malicious JavaScript from the clipboard"
+      },
+      {
+        "value": "PowerShell",
+        "source_quote": "PowerShell"
+      },
+      {
+        "value": "恶意软件",
+        "source_quote": "malware"
+      },
+      {
+        "value": "对手控制的服务器",
+        "source_quote": "adversary-controlled servers"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "代表用户执行任何类型的操作",
+        "source_quote": "to perform any type of action on behalf of the user"
+      },
+      {
+        "value": "实现浏览器内容操纵",
+        "source_quote": "enabling manipulation of content within the browser"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:34:04.953267+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

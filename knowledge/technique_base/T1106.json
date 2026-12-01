@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1106",
+  "technique_name": "Native API",
+  "card_tier": "base",
+  "official_description": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors. Native APIs provide a controlled means of calling low-level OS services within the kernel, such as those involving hardware/devices, memory, and processes.(Citation: NT API Windows)(Citation: Linux Kernel API) These native APIs are leveraged by the OS during system boot (when other system components are not yet initialized) as well as carrying out tasks and requests during routine operations.\n\nAdversaries may abuse these OS API functions as a means of executing behaviors. Similar to [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059), the native API and its hierarchy of interfaces provide mechanisms to interact with and utilize various components of a victimized system.\n\nNative API functions (such as <code>NtCreateProcess</code>) may be directed invoked via system calls / syscalls, but these features are also often exposed to user-mode applications via interfaces and libraries.(Citation: OutFlank System Calls)(Citation: CyberBit System Calls)(Citation: MDSec System Calls) For example, functions such as the Windows API <code>CreateProcess()</code> or GNU <code>fork()</code> will allow programs and scripts to start other processes.(Citation: Microsoft CreateProcess)(Citation: GNU Fork) This may allow API callers to execute a binary, run a CLI command, load modules, etc. as thousands of similar API functions exist for various system operations.(Citation: Microsoft Win32)(Citation: LIBC)(Citation: GLIBC)\n\nHigher level software frameworks, such as Microsoft .NET and macOS Cocoa, are also available to interact with native APIs. These frameworks typically provide language wrappers/abstractions to API functionalities and are designed for ease-of-use/portability of code.(Citation: Microsoft NET)(Citation: Apple Core Services)(Citation: MACOS Cocoa)(Citation: macOS Foundation)\n\nAdversaries may use assembly to directly or in-directly invoke syscalls in an attempt to subvert defensive sensors and detection signatures such as user mode API-hooks.(Citation: Redops Syscalls) Adversaries may also attempt to tamper with sensors and defensive tools associated with API monitoring, such as unhooking monitored functions via [Disable or Modify Tools](https://attack.mitre.org/techniques/T1685).",
+  "core_behavior": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1106 (Native API)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1106 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可与原生操作系统 API 交互，以执行行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "与原生操作系统 API 交互",
+        "source_quote": "interact with the native OS application programming interface (API)"
+      },
+      {
+        "value": "滥用操作系统 API 函数来执行行为",
+        "source_quote": "abuse these OS API functions as a means of executing behaviors"
+      },
+      {
+        "value": "使用汇编直接或间接调用系统调用",
+        "source_quote": "use assembly to directly or in-directly invoke syscalls"
+      },
+      {
+        "value": "篡改与 API 监控相关的传感器和防御工具",
+        "source_quote": "tamper with sensors and defensive tools associated with API monitoring"
+      },
+      {
+        "value": "解除受监控函数的挂钩",
+        "source_quote": "unhooking monitored functions"
+      }
+    ],
+    "objects": [
+      {
+        "value": "原生操作系统应用程序编程接口（API）",
+        "source_quote": "the native OS application programming interface (API)"
+      },
+      {
+        "value": "操作系统 API 函数",
+        "source_quote": "these OS API functions"
+      },
+      {
+        "value": "系统调用",
+        "source_quote": "syscalls"
+      },
+      {
+        "value": "与 API 监控相关的传感器和防御工具",
+        "source_quote": "sensors and defensive tools associated with API monitoring"
+      },
+      {
+        "value": "受监控函数",
+        "source_quote": "monitored functions"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "试图规避防御传感器和检测特征",
+        "source_quote": "in an attempt to subvert defensive sensors and detection signatures"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:43:18.464156+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "technique_id": "T1526",
+  "technique_name": "Cloud Service Discovery",
+  "card_tier": "base",
+  "official_description": "An adversary may attempt to enumerate the cloud services running on a system after gaining access. These methods can differ from platform-as-a-service (PaaS), to infrastructure-as-a-service (IaaS), or software-as-a-service (SaaS). Many services exist throughout the various cloud providers and can include Continuous Integration and Continuous Delivery (CI/CD), Lambda Functions, Entra ID, etc. They may also include security services, such as AWS GuardDuty and Microsoft Defender for Cloud, and logging services, such as AWS CloudTrail and Google Cloud Audit Logs.\n\nAdversaries may attempt to discover information about the services enabled throughout the environment. Azure tools and APIs, such as the Microsoft Graph API and Azure Resource Manager API, can enumerate resources and services, including applications, management groups, resources and policy definitions, and their relationships that are accessible by an identity.(Citation: Azure - Resource Manager API)(Citation: Azure AD Graph API)\n\nFor example, Stormspotter is an open source tool for enumerating and constructing a graph for Azure resources and services, and Pacu is an open source AWS exploitation framework that supports several methods for discovering cloud services.(Citation: Azure - Stormspotter)(Citation: GitHub Pacu)\n\nAdversaries may use the information gained to shape follow-on behaviors, such as targeting data or credentials from enumerated services or evading identified defenses through [Disable or Modify Tools](https://attack.mitre.org/techniques/T1685) or [Disable or Modify Cloud Log](https://attack.mitre.org/techniques/T1685/002).",
+  "core_behavior": "An adversary may attempt to enumerate the cloud services running on a system after gaining access.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1526 (Cloud Service Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "An adversary may attempt to enumerate the cloud services running on a system after gaining access.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "An adversary may attempt to enumerate the cloud services running on a system after gaining access.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1526 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "获得访问权限后，对手可能尝试枚举系统上运行的云服务。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "枚举",
+        "source_quote": "enumerate the cloud services running on a system"
+      },
+      {
+        "value": "发现有关环境中已启用服务的信息",
+        "source_quote": "discover information about the services enabled throughout the environment"
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统上运行的云服务",
+        "source_quote": "the cloud services running on a system"
+      },
+      {
+        "value": "环境中已启用的服务",
+        "source_quote": "the services enabled throughout the environment"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "塑造后续行为，例如针对已枚举服务中的数据或凭据，或规避已识别的防御措施",
+        "source_quote": "use the information gained to shape follow-on behaviors, such as targeting data or credentials from enumerated services or evading identified defenses"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "枚举系统上运行的云服务发生在获得访问权限之后",
+      "source_quote": "after gaining access"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:04:33.097861+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

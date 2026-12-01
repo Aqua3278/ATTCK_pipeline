@@ -1,0 +1,99 @@
+{
+  "technique_id": "T1546",
+  "technique_name": "Event Triggered Execution",
+  "card_tier": "base",
+  "official_description": "Adversaries may establish persistence and/or elevate privileges using system mechanisms that trigger execution based on specific events. Various operating systems have means to monitor and subscribe to events such as logons or other user activity such as running specific applications/binaries. Cloud environments may also support various functions and services that monitor and can be invoked in response to specific cloud events.(Citation: Backdooring an AWS account)(Citation: Varonis Power Automate Data Exfiltration)(Citation: Microsoft DART Case Report 001)\n\nAdversaries may abuse these mechanisms as a means of maintaining persistent access to a victim via repeatedly executing malicious code. After gaining access to a victim system, adversaries may create/modify event triggers to point to malicious content that will be executed whenever the event trigger is invoked.(Citation: FireEye WMI 2015)(Citation: Malware Persistence on OS X)(Citation: amnesia malware)\n\nSince the execution can be proxied by an account with higher permissions, such as SYSTEM or service accounts, an adversary may be able to abuse these triggered execution mechanisms to escalate their privileges. ",
+  "core_behavior": "Adversaries may establish persistence and/or elevate privileges using system mechanisms that trigger execution based on specific events.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1546 (Event Triggered Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may establish persistence and/or elevate privileges using system mechanisms that trigger execution based on specific events.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may establish persistence and/or elevate privileges using system mechanisms that trigger execution based on specific events.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1546 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可利用基于特定事件触发执行的系统机制建立持久化或提升权限；也可创建或修改事件触发器，使其在触发时执行恶意内容。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "建立持久化",
+        "source_quote": "establish persistence"
+      },
+      {
+        "value": "提升权限",
+        "source_quote": "elevate privileges"
+      },
+      {
+        "value": "创建或修改事件触发器",
+        "source_quote": "create/modify event triggers"
+      },
+      {
+        "value": "执行恶意代码",
+        "source_quote": "repeatedly executing malicious code"
+      }
+    ],
+    "objects": [
+      {
+        "value": "system mechanisms",
+        "source_quote": "system mechanisms that trigger execution based on specific events"
+      },
+      {
+        "value": "specific events",
+        "source_quote": "specific events"
+      },
+      {
+        "value": "event triggers",
+        "source_quote": "event triggers"
+      },
+      {
+        "value": "malicious content",
+        "source_quote": "malicious content"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "维持对受害者的持久访问",
+        "source_quote": "as a means of maintaining persistent access to a victim"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "执行由特定事件触发",
+      "source_quote": "trigger execution based on specific events"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:08:26.548773+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

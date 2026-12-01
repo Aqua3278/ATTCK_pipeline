@@ -1,0 +1,111 @@
+{
+  "technique_id": "T1125",
+  "technique_name": "Video Capture",
+  "card_tier": "base",
+  "official_description": "An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering information. Images may also be captured from devices or applications, potentially in specified intervals, in lieu of video files.\n\nMalware or scripts may be used to interact with the devices through an available API provided by the operating system or an application to capture video or images. Video or image files may be written to disk and exfiltrated later. This technique differs from [Screen Capture](https://attack.mitre.org/techniques/T1113) due to use of specific devices or applications for video recording rather than capturing the victim's screen.\n\nIn macOS, there are a few different malware samples that record the user's webcam such as FruitFly and Proton. (Citation: objective-see 2017 review)",
+  "core_behavior": "An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering information.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1125 (Video Capture)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering information.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering information.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1125 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可利用计算机外围设备或应用捕获视频以收集信息，也可捕获图像，可能按指定间隔进行，以替代视频文件。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用外围设备或应用捕获视频录制",
+        "source_quote": "leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings"
+      },
+      {
+        "value": "捕获图像",
+        "source_quote": "Images may also be captured"
+      },
+      {
+        "value": "通过操作系统或应用提供的 API 与设备交互以捕获视频或图像",
+        "source_quote": "interact with the devices through an available API provided by the operating system or an application to capture video or images"
+      },
+      {
+        "value": "将视频或图像文件写入磁盘",
+        "source_quote": "Video or image files may be written to disk"
+      },
+      {
+        "value": "稍后外传视频或图像文件",
+        "source_quote": "exfiltrated later"
+      }
+    ],
+    "objects": [
+      {
+        "value": "计算机外围设备",
+        "source_quote": "a computer's peripheral devices (e.g., integrated cameras or webcams)"
+      },
+      {
+        "value": "应用",
+        "source_quote": "applications (e.g., video call services)"
+      },
+      {
+        "value": "视频录制",
+        "source_quote": "video recordings"
+      },
+      {
+        "value": "图像",
+        "source_quote": "Images"
+      },
+      {
+        "value": "设备",
+        "source_quote": "the devices"
+      },
+      {
+        "value": "视频或图像文件",
+        "source_quote": "Video or image files"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "收集信息",
+        "source_quote": "for the purpose of gathering information"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "此行为使用特定设备或应用进行视频录制，而不是捕获受害者的屏幕。",
+      "source_quote": "This technique differs from [Screen Capture](https://attack.mitre.org/techniques/T1113) due to use of specific devices or applications for video recording rather than capturing the victim's screen."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:46:52.588691+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

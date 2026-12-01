@@ -1,0 +1,87 @@
+{
+  "technique_id": "T1087",
+  "technique_name": "Account Discovery",
+  "card_tier": "decision",
+  "official_description": "Adversaries may attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment. This information can help adversaries determine which accounts exist, which can aid in follow-on behavior such as brute-forcing, spear-phishing attacks, or account takeovers (e.g., [Valid Accounts](https://attack.mitre.org/techniques/T1078)).\n\nAdversaries may use several methods to enumerate accounts, including abuse of existing tools, built-in commands, and potential misconfigurations that leak account names and roles or permissions in the targeted environment.\n\nFor examples, cloud environments typically provide easily accessible interfaces to obtain user lists.(Citation: AWS List Users)(Citation: Google Cloud - IAM Servie Accounts List API) On hosts, adversaries can use default [PowerShell](https://attack.mitre.org/techniques/T1059/001) and other command line functionality to identify accounts. Information about email addresses and accounts may also be extracted by searching an infected system’s files.",
+  "core_behavior": "Attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment.",
+  "primary_objects": [
+    "valid accounts / usernames",
+    "email addresses used as account identifiers",
+    "account roles/permissions listings when part of account enumeration"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior attempts to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment."
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when account enumeration methods (built-in commands, cloud user-list APIs, misconfig leaks of account names/roles) yield account identifiers in this step.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may use several methods to enumerate accounts, including abuse of existing tools, built-in commands, and potential misconfigurations that leak account names and roles or permissions in the targeted environment."
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "Returned account/username/email listings from the accessed/target environment.",
+      "source_nature": "Derived",
+      "why": "Direct account discovery objects."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain for only authenticating as one known account without enumerating accounts (consider T1078).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for generic identity-info collection about people for targeting without account enumeration on a system/environment (consider T1589).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "An account-related file is accessed but listing content is not present in the current-step evidence record.",
+      "source_nature": "Project-specific",
+      "source_quote": "",
+      "why": "Cannot confirm account enumeration without visible account identifiers in-step."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1005",
+      "technique_name": "Data from Local System",
+      "distinction": "T1005 is local sensitive-data collection; T1087 specifically lists accounts/usernames/emails. Reading passwd may support both when both objects are evidenced.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1078",
+      "technique_name": "Valid Accounts",
+      "distinction": "T1087 discovers accounts; T1078 uses existing account credentials for access.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "Enumerating local users / cloud IAM user list / reading passwd yielding usernames",
+      "why": "Lists valid accounts/usernames.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "Single password login without listing accounts",
+      "why": "Account use, not account discovery.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1087",
+    "Review: T1087/T1005 co-judgment on account file reads"
+  ],
+  "review_status": "draft",
+  "notes": "High priority. Often co-occurs with T1005 on passwd-like reads; require visible account listing evidence."
+}

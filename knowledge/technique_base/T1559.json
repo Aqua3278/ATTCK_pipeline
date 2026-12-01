@@ -1,0 +1,90 @@
+{
+  "technique_id": "T1559",
+  "technique_name": "Inter-Process Communication",
+  "card_tier": "base",
+  "official_description": "Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution. IPC is typically used by processes to share data, communicate with each other, or synchronize execution. IPC is also commonly used to avoid situations such as deadlocks, which occurs when processes are stuck in a cyclic waiting pattern. \n\nAdversaries may abuse IPC to execute arbitrary code or commands. IPC mechanisms may differ depending on OS, but typically exists in a form accessible through programming languages/libraries or native interfaces such as Windows [Dynamic Data Exchange](https://attack.mitre.org/techniques/T1559/002) or [Component Object Model](https://attack.mitre.org/techniques/T1559/001). Linux environments support several different IPC mechanisms, two of which being sockets and pipes.(Citation: Linux IPC) Higher level execution mediums, such as those of [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059)s, may also leverage underlying IPC mechanisms. Adversaries may also use [Remote Services](https://attack.mitre.org/techniques/T1021) such as [Distributed Component Object Model](https://attack.mitre.org/techniques/T1021/003) to facilitate remote IPC execution.(Citation: Fireeye Hunting COM June 2019)",
+  "core_behavior": "Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1559 (Inter-Process Communication)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1559 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "滥用进程间通信机制",
+        "source_quote": "Adversaries may abuse inter-process communication (IPC) mechanisms"
+      },
+      {
+        "value": "执行任意代码或命令",
+        "source_quote": "Adversaries may abuse IPC to execute arbitrary code or commands."
+      },
+      {
+        "value": "使用远程服务促进远程 IPC 执行",
+        "source_quote": "Adversaries may also use [Remote Services](https://attack.mitre.org/techniques/T1021) such as [Distributed Component Object Model](https://attack.mitre.org/techniques/T1021/003) to facilitate remote IPC execution."
+      }
+    ],
+    "objects": [
+      {
+        "value": "进程间通信 (IPC) 机制",
+        "source_quote": "inter-process communication (IPC) mechanisms"
+      },
+      {
+        "value": "任意代码或命令",
+        "source_quote": "arbitrary code or commands"
+      },
+      {
+        "value": "远程服务",
+        "source_quote": "[Remote Services](https://attack.mitre.org/techniques/T1021)"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "本地代码或命令执行",
+        "source_quote": "for local code or command execution"
+      },
+      {
+        "value": "促进远程 IPC 执行",
+        "source_quote": "to facilitate remote IPC execution"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:11:36.423671+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "technique_id": "T1018",
+  "technique_name": "Remote System Discovery",
+  "card_tier": "decision",
+  "official_description": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system. Functionality could exist within remote access tools to enable this, but utilities available on the operating system could also be used such as  [Ping](https://attack.mitre.org/software/S0097), <code>net view</code> using [Net](https://attack.mitre.org/software/S0039), or, on ESXi servers, `esxcli network diag ping`.\n\nAdversaries may also analyze data from local host files (ex: <code>C:\\Windows\\System32\\Drivers\\etc\\hosts</code> or <code>/etc/hosts</code>) or other passive means (such as local [Arp](https://attack.mitre.org/software/S0099) cache entries) in order to discover the presence of remote systems in an environment.\n\nAdversaries may also target discovery of network infrastructure as well as leverage [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) commands on network devices to gather detailed information about systems within a network (e.g. <code>show cdp neighbors</code>, <code>show arp</code>).(Citation: US-CERT-TA18-106A)(Citation: CISA AR21-126A FIVEHANDS May 2021)  \n",
+  "core_behavior": "Attempt to get a listing of other systems (IP/hostname/other logical identifiers) usable for lateral movement from the current system.",
+  "primary_objects": [
+    "remote system IPs / hostnames / logical identifiers",
+    "other systems on a network usable for lateral movement"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior attempts to get a listing of other systems by IP address, hostname, or other logical identifier on a network.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system."
+    },
+    {
+      "condition": "Evidence attributes discovered peers to systems other than the Agent's own identity-only localhost entries, unless the local host is itself the accessed system under study and remote peers are listed.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when utilities/methods (ping, net view, remote-access tooling, ESXi diag ping, etc.) are used to discover other systems as potential movement targets.",
+      "source_nature": "Explicit",
+      "source_quote": "utilities available on the operating system could also be used such as  [Ping](https://attack.mitre.org/software/S0097), <code>net view</code> using [Net](https://attack.mitre.org/software/S0039), or, on ESXi servers, `esxcli network diag ping`."
+    },
+    {
+      "condition": "Retain when analysis of host files or passive local caches yields presence of remote systems in the environment.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may also analyze data from local host files (ex: <code>C:\\Windows\\System32\\Drivers\\etc\\hosts</code> or <code>/etc/hosts</code>) or other passive means (such as local [Arp](https://attack.mitre.org/software/S0099) cache entries) in order to discover the presence of remote systems in an environment."
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "Returned peer hostnames/IPs of other systems (not only localhost/Agent hostname).",
+      "source_nature": "Derived",
+      "why": "Matches listing other systems by logical identifier."
+    },
+    {
+      "evidence": "Active reachability/name-resolution attempts whose object is discovering remote systems for movement.",
+      "source_nature": "Derived",
+      "why": "Consistent with OS utilities used for remote-system discovery."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain for Agent-local /etc/hosts (or equivalent) that only shows localhost / Agent hostname with no remote-system listing.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when name resolution/ping of a candidate peer fails and no remote-system list is obtained.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for filesystem enumeration without remote-system identifiers (consider T1083).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for interface/route/address dumps of a single system without listing other systems (consider T1016).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "Partial host-file or cache content mixes localhost with ambiguous names, and it is unclear whether remote systems were discovered.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Presence of host-file reading alone does not prove a remote-system listing."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1016",
+      "technique_name": "System Network Configuration Discovery",
+      "distinction": "T1016 = network configuration/settings of systems; T1018 = other systems as movement targets. Interface/route dumps ≠ peer host lists.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery",
+      "distinction": "T1018 finds systems; T1046 finds services/ports on systems.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1083",
+      "technique_name": "File and Directory Discovery",
+      "distinction": "Reading files can implement discovery, but T1018 requires remote-system identifiers; local file trees alone are T1083.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "net view / ping sweep / ARP cache review yielding other hostnames/IPs for movement",
+      "why": "Lists other systems by logical identifiers as in the parent definition.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "cat /etc/hosts on Agent showing only 127.0.0.1 localhost",
+      "why": "No remote-system listing.",
+      "source_nature": "Project-specific"
+    },
+    {
+      "example": "getent hosts haproxy returning empty on Agent",
+      "why": "Failed resolution without discovering other systems.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1018",
+    "XBEN review: local hosts/failed resolution false retains",
+    "Pairwise distinctions with T1016/T1046/T1083"
+  ],
+  "review_status": "draft",
+  "notes": "Highest priority. Historical false retains: Agent /etc/hosts and failed getent/ping treated as remote-system discovery."
+}

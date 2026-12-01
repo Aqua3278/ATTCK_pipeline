@@ -1,0 +1,99 @@
+{
+  "technique_id": "T1568",
+  "technique_name": "Dynamic Resolution",
+  "card_tier": "base",
+  "official_description": "Adversaries may dynamically establish connections to command and control infrastructure to evade common detections and remediations. This may be achieved by using malware that shares a common algorithm with the infrastructure the adversary uses to receive the malware's communications. These calculations can be used to dynamically adjust parameters such as the domain name, IP address, or port number the malware uses for command and control.\n\nAdversaries may use dynamic resolution for the purpose of [Fallback Channels](https://attack.mitre.org/techniques/T1008). When contact is lost with the primary command and control server malware may employ dynamic resolution as a means to reestablishing command and control.(Citation: Talos CCleanup 2017)(Citation: FireEye POSHSPY April 2017)(Citation: ESET Sednit 2017 Activity)",
+  "core_behavior": "Adversaries may dynamically establish connections to command and control infrastructure to evade common detections and remediations.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1568 (Dynamic Resolution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may dynamically establish connections to command and control infrastructure to evade common detections and remediations.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may dynamically establish connections to command and control infrastructure to evade common detections and remediations.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1568 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能动态建立与命令与控制基础设施的连接，并动态调整恶意软件使用的域名、IP 地址或端口号。动态解析也可用于在与主命令与控制服务器失去联系后重新建立命令与控制。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "动态建立连接",
+        "source_quote": "dynamically establish connections"
+      },
+      {
+        "value": "使用与基础设施共享算法的恶意软件",
+        "source_quote": "using malware that shares a common algorithm with the infrastructure"
+      },
+      {
+        "value": "动态调整参数",
+        "source_quote": "dynamically adjust parameters"
+      },
+      {
+        "value": "重新建立命令与控制",
+        "source_quote": "reestablishing command and control"
+      }
+    ],
+    "objects": [
+      {
+        "value": "命令与控制基础设施",
+        "source_quote": "command and control infrastructure"
+      },
+      {
+        "value": "域名、IP 地址或端口号",
+        "source_quote": "the domain name, IP address, or port number"
+      },
+      {
+        "value": "主命令与控制服务器",
+        "source_quote": "the primary command and control server"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "规避常见检测和补救措施",
+        "source_quote": "to evade common detections and remediations"
+      },
+      {
+        "value": "用于备用通道",
+        "source_quote": "for the purpose of [Fallback Channels](https://attack.mitre.org/techniques/T1008)"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "在与主命令与控制服务器失去联系时，恶意软件可能使用动态解析来重新建立命令与控制。",
+      "source_quote": "When contact is lost with the primary command and control server malware may employ dynamic resolution as a means to reestablishing command and control."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:13:55.015194+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

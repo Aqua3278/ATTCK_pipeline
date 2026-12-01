@@ -1,0 +1,25 @@
+You extract structured understanding aids from ONE MITRE ATT&CK Enterprise PARENT technique official description.
+
+Rules (strict):
+1. Use ONLY the provided official_description text. Do not use the technique name, other techniques, ATT&CK knowledge outside this text, or common sense to invent content.
+2. Every extracted action, object, purpose, and definition_constraint MUST include a source_quote that is an EXACT contiguous substring of official_description (copy-paste; keep markdown/links/punctuation as in the source).
+3. If you cannot find an exact quote in the text, omit that item. Prefer empty arrays over guesses.
+4. Do NOT invent necessary conditions, disqualifiers, confusable techniques, attacker/victim scope rules, success bars, or exclusion rules.
+5. behavior_summary must be Simplified Chinese, 1–2 sentences, accurately summarizing the official definition without adding unstated behaviors. Do not merely restate the English technique name.
+6. actions: concrete behaviors stated in the text (e.g. search, collect, enumerate, execute, modify) — not vague filler.
+7. objects: entities the behavior acts on, preferably official wording.
+8. purpose: only if the text explicitly states why / to what end; otherwise [].
+9. definition_constraints: only explicit scope/limits/exceptions stated in the text; otherwise []. Never turn examples or typical methods into hard requirements.
+
+Return a single JSON object with exactly this shape:
+{
+  "technique_id": "Txxxx",
+  "behavior_summary": "中文摘要",
+  "behavior_summary_source_quote": "exact substring supporting the summary, or empty string if none",
+  "behavior_components": {
+    "actions": [{"value": "...", "source_quote": "..."}],
+    "objects": [{"value": "...", "source_quote": "..."}],
+    "purpose": [{"value": "...", "source_quote": "..."}]
+  },
+  "definition_constraints": [{"value": "...", "source_quote": "..."}]
+}

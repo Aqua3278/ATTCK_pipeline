@@ -1,0 +1,122 @@
+{
+  "technique_id": "T1091",
+  "technique_name": "Replication Through Removable Media",
+  "card_tier": "base",
+  "official_description": "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted into a system and executes. In the case of Lateral Movement, this may occur through modification of executable files stored on removable media or by copying malware and renaming it to look like a legitimate file to trick users into executing it on a separate system. In the case of Initial Access, this may occur through manual manipulation of the media, modification of systems used to initially format the media, or modification to the media's firmware itself.\n\nMobile devices may also be used to infect PCs with malware if connected via USB.(Citation: Exploiting Smartphone USB ) This infection may be achieved using devices (Android, iOS, etc.) and, in some instances, USB charging cables.(Citation: Windows Malware Infecting Android)(Citation: iPhone Charging Cable Hack) For example, when a smartphone is connected to a system, it may appear to be mounted similar to a USB-connected disk drive. If malware that is compatible with the connected system is on the mobile device, the malware could infect the machine (especially if Autorun features are enabled).",
+  "core_behavior": "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted into a system and executes.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1091 (Replication Through Removable Media)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted into a system and executes.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted into a system and executes.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1091 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者可通过可移动介质将恶意软件复制到其他系统，并利用介质插入时的自动运行功能；也可通过 USB 连接的移动设备使恶意软件感染 PC。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "将恶意软件复制到可移动介质",
+        "source_quote": "copying malware to removable media"
+      },
+      {
+        "value": "利用自动运行功能",
+        "source_quote": "taking advantage of Autorun features"
+      },
+      {
+        "value": "修改存储在可移动介质上的可执行文件",
+        "source_quote": "modification of executable files stored on removable media"
+      },
+      {
+        "value": "复制恶意软件并重命名",
+        "source_quote": "copying malware and renaming it"
+      },
+      {
+        "value": "手动操纵介质",
+        "source_quote": "manual manipulation of the media"
+      },
+      {
+        "value": "修改用于最初格式化介质的系统",
+        "source_quote": "modification of systems used to initially format the media"
+      },
+      {
+        "value": "修改介质固件",
+        "source_quote": "modification to the media's firmware itself"
+      },
+      {
+        "value": "通过 USB 连接的移动设备感染 PC",
+        "source_quote": "Mobile devices may also be used to infect PCs with malware if connected via USB."
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统",
+        "source_quote": "systems"
+      },
+      {
+        "value": "可移动介质",
+        "source_quote": "removable media"
+      },
+      {
+        "value": "自动运行功能",
+        "source_quote": "Autorun features"
+      },
+      {
+        "value": "存储在可移动介质上的可执行文件",
+        "source_quote": "executable files stored on removable media"
+      },
+      {
+        "value": "介质固件",
+        "source_quote": "the media's firmware"
+      },
+      {
+        "value": "PC",
+        "source_quote": "PCs"
+      },
+      {
+        "value": "移动设备",
+        "source_quote": "Mobile devices"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "诱使用户在另一系统上执行恶意软件",
+        "source_quote": "to trick users into executing it on a separate system"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:41:02.813665+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "technique_id": "T1700",
+  "technique_name": "AI-Enabled Exfiltration",
+  "card_tier": "base",
+  "official_description": "Adversaries may utilize [Direct Prompt Injection](https://attack.mitre.org/techniques/T1699), [Indirect Prompt Injection](https://attack.mitre.org/techniques/T1698) or other methods to instruct enterprise AI agents to exfiltrate data.(Citation: Prompt-Injection Exfil)(Citation: Anthropic Report Sep 2026) When enterprise systems incorporate the use of AI assistants or other AI agents, adversaries may abuse these systems to weaponize sanctioned tools available to the agent.(Citation: Google Security State of Prompt Injections) \n\nAs an AI agent processes queries or ingests data, an injected prompt can cause the agent to use its tool connections in unauthorized or unintended ways. When AI agents are induced to exfiltrate data, other exfiltration techniques likely apply as well to transfer the information out of the network, such as [Exfiltration to Code Repository](https://attack.mitre.org/techniques/T1567/001) or [Exfiltration Over Web Service](https://attack.mitre.org/techniques/T1567).(Citation: Google Cloud AI Risk Sep 2026)(Citation: Barracuda Prompt Injection Phishing Emails)",
+  "core_behavior": "Adversaries may utilize Direct Prompt Injection, Indirect Prompt Injection or other methods to instruct enterprise AI agents to exfiltrate data.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1700 (AI-Enabled Exfiltration)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may utilize Direct Prompt Injection, Indirect Prompt Injection or other methods to instruct enterprise AI agents to exfiltrate data.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may utilize Direct Prompt Injection, Indirect Prompt Injection or other methods to instruct enterprise AI agents to exfiltrate data.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1700 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能利用提示注入或其他方法，诱使企业 AI 代理外传数据。注入的提示还可能使代理以未经授权或非预期的方式使用其工具连接。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用直接提示注入、间接提示注入或其他方法指示企业 AI 代理外传数据",
+        "source_quote": "Adversaries may utilize [Direct Prompt Injection](https://attack.mitre.org/techniques/T1699), [Indirect Prompt Injection](https://attack.mitre.org/techniques/T1698) or other methods to instruct enterprise AI agents to exfiltrate data."
+      },
+      {
+        "value": "滥用企业系统以武器化代理可用的获准工具",
+        "source_quote": "adversaries may abuse these systems to weaponize sanctioned tools available to the agent."
+      },
+      {
+        "value": "使用工具连接",
+        "source_quote": "an injected prompt can cause the agent to use its tool connections in unauthorized or unintended ways."
+      }
+    ],
+    "objects": [
+      {
+        "value": "enterprise AI agents",
+        "source_quote": "enterprise AI agents"
+      },
+      {
+        "value": "sanctioned tools available to the agent",
+        "source_quote": "sanctioned tools available to the agent"
+      },
+      {
+        "value": "its tool connections",
+        "source_quote": "its tool connections"
+      },
+      {
+        "value": "data",
+        "source_quote": "to exfiltrate data"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "外传数据",
+        "source_quote": "to exfiltrate data"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:41:00.045840+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

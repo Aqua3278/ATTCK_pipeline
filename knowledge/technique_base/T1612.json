@@ -1,0 +1,114 @@
+{
+  "technique_id": "T1612",
+  "technique_name": "Build Image on Host",
+  "card_tier": "base",
+  "official_description": "Adversaries may build a container image directly on a host to bypass defenses that monitor for the retrieval of malicious images from a public registry. A remote <code>build</code> request may be sent to the Docker API that includes a Dockerfile that pulls a vanilla base image, such as alpine, from a public or local registry and then builds a custom image upon it.(Citation: Docker Build Image)\n\nAn adversary may take advantage of that <code>build</code> API to build a custom image on the host that includes malware downloaded from their C2 server, and then they may utilize [Deploy Container](https://attack.mitre.org/techniques/T1610) using that custom image.(Citation: Aqua Build Images on Hosts)(Citation: Aqua Security Cloud Native Threat Report June 2021) If the base image is pulled from a public registry, defenses will likely not detect the image as malicious since it’s a vanilla image. If the base image already resides in a local registry, the pull may be considered even less suspicious since the image is already in the environment. ",
+  "core_behavior": "Adversaries may build a container image directly on a host to bypass defenses that monitor for the retrieval of malicious images from a public registry.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1612 (Build Image on Host)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may build a container image directly on a host to bypass defenses that monitor for the retrieval of malicious images from a public registry.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may build a container image directly on a host to bypass defenses that monitor for the retrieval of malicious images from a public registry.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1612 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可在主机上构建容器镜像，并在自定义镜像中加入从 C2 服务器下载的恶意软件。这样做可绕过监控从公共注册表检索恶意镜像的防御。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "在主机上构建容器镜像",
+        "source_quote": "build a container image directly on a host"
+      },
+      {
+        "value": "向 Docker API 发送远程 build 请求",
+        "source_quote": "A remote <code>build</code> request may be sent to the Docker API"
+      },
+      {
+        "value": "拉取基础镜像并据此构建自定义镜像",
+        "source_quote": "pulls a vanilla base image, such as alpine, from a public or local registry and then builds a custom image upon it."
+      },
+      {
+        "value": "将从 C2 服务器下载的恶意软件包含在自定义镜像中",
+        "source_quote": "build a custom image on the host that includes malware downloaded from their C2 server"
+      },
+      {
+        "value": "使用该自定义镜像部署容器",
+        "source_quote": "they may utilize [Deploy Container](https://attack.mitre.org/techniques/T1610) using that custom image."
+      }
+    ],
+    "objects": [
+      {
+        "value": "容器镜像",
+        "source_quote": "a container image"
+      },
+      {
+        "value": "主机",
+        "source_quote": "on a host"
+      },
+      {
+        "value": "Docker API",
+        "source_quote": "the Docker API"
+      },
+      {
+        "value": "Dockerfile",
+        "source_quote": "a Dockerfile"
+      },
+      {
+        "value": "基础镜像",
+        "source_quote": "a vanilla base image"
+      },
+      {
+        "value": "公共或本地注册表",
+        "source_quote": "from a public or local registry"
+      },
+      {
+        "value": "恶意软件",
+        "source_quote": "malware downloaded from their C2 server"
+      },
+      {
+        "value": "自定义镜像",
+        "source_quote": "a custom image"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "绕过监控从公共注册表检索恶意镜像的防御",
+        "source_quote": "to bypass defenses that monitor for the retrieval of malicious images from a public registry."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:24:10.502496+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

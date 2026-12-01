@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1080",
+  "technique_name": "Taint Shared Content",
+  "card_tier": "base",
+  "official_description": "\nAdversaries may deliver payloads to remote systems by adding content to shared storage locations, such as network drives or internal code repositories. Content stored on network drives or in other shared locations may be tainted by adding malicious programs, scripts, or exploit code to otherwise valid files. Once a user opens the shared tainted content, the malicious portion can be executed to run the adversary's code on a remote system. Adversaries may use tainted shared content to move laterally.\n\nA directory share pivot is a variation on this technique that uses several other techniques to propagate malware when users access a shared network directory. It uses [Shortcut Modification](https://attack.mitre.org/techniques/T1547/009) of directory .LNK files that use [Masquerading](https://attack.mitre.org/techniques/T1036) to look like the real directories, which are hidden through [Hidden Files and Directories](https://attack.mitre.org/techniques/T1564/001). The malicious .LNK-based directories have an embedded command that executes the hidden malware file in the directory and then opens the real intended directory so that the user's expected action still occurs. When used with frequently used network directories, the technique may result in frequent reinfections and broad access to systems and potentially to new and higher privileged accounts. (Citation: Retwin Directory Share Pivot)\n\nAdversaries may also compromise shared network directories through binary infections by appending or prepending its code to the healthy binary on the shared network directory. The malware may modify the original entry point (OEP) of the healthy binary to ensure that it is executed before the legitimate code. The infection could continue to spread via the newly infected file when it is executed by a remote system. These infections may target both binary and non-binary formats that end with extensions including, but not limited to, .EXE, .DLL, .SCR, .BAT, and/or .VBS.",
+  "core_behavior": "Adversaries may deliver payloads to remote systems by adding content to shared storage locations, such as network drives or internal code repositories.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1080 (Taint Shared Content)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may deliver payloads to remote systems by adding content to shared storage locations, such as network drives or internal code repositories.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may deliver payloads to remote systems by adding content to shared storage locations, such as network drives or internal code repositories.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1080 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手通过向共享存储位置添加恶意内容，使用户打开这些内容时可在远程系统上执行对手代码。对手还可通过感染共享目录中的文件传播恶意代码。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "向共享存储位置添加内容以投递载荷",
+        "source_quote": "deliver payloads to remote systems by adding content to shared storage locations"
+      },
+      {
+        "value": "向有效文件添加恶意程序、脚本或利用代码",
+        "source_quote": "tainted by adding malicious programs, scripts, or exploit code to otherwise valid files"
+      },
+      {
+        "value": "感染共享网络目录中的二进制文件",
+        "source_quote": "compromise shared network directories through binary infections"
+      },
+      {
+        "value": "将代码附加到或前置到共享网络目录中的健康二进制文件",
+        "source_quote": "appending or prepending its code to the healthy binary on the shared network directory"
+      },
+      {
+        "value": "修改健康二进制文件的原始入口点",
+        "source_quote": "modify the original entry point (OEP) of the healthy binary"
+      }
+    ],
+    "objects": [
+      {
+        "value": "共享存储位置，例如网络驱动器或内部代码仓库",
+        "source_quote": "shared storage locations, such as network drives or internal code repositories"
+      },
+      {
+        "value": "有效文件",
+        "source_quote": "otherwise valid files"
+      },
+      {
+        "value": "共享网络目录中的健康二进制文件",
+        "source_quote": "the healthy binary on the shared network directory"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "在远程系统上运行对手的代码",
+        "source_quote": "run the adversary's code on a remote system"
+      },
+      {
+        "value": "横向移动",
+        "source_quote": "move laterally"
+      },
+      {
+        "value": "确保恶意代码在合法代码之前执行",
+        "source_quote": "to ensure that it is executed before the legitimate code"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:39:29.197694+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

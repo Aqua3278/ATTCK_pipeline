@@ -1,0 +1,130 @@
+{
+  "technique_id": "T1211",
+  "technique_name": "Exploitation for Stealth",
+  "card_tier": "base",
+  "official_description": "Adversaries may exploit vulnerabilities to evade detection by hiding activity, suppressing logging, or operating within trusted or unmonitored components. \n\nAdversaries may exploit a system or application vulnerability to avoid detection while maintaining access within an environment. Exploitation occurs when an adversary leverages a programming flaw to execute code in a manner that minimizes visibility or blends in with legitimate activity. \n\nRather than directly disabling defenses, adversaries may use exploitation to circumvent monitoring and logging mechanisms. This can include abusing vulnerabilities in logging pipelines, security tools, or cloud infrastructure to evade audit trails, suppress alerts, or operate without generating telemetry. \n\nAdversaries may identify these opportunities through prior reconnaissance or by performing discovery of security controls after initial access. In some cases, vulnerabilities in SaaS or public cloud environments may be exploited to evade logging, obscure activity, or deploy infrastructure that remains hidden from standard monitoring tools.(Citation: Bypassing CloudTrail in AWS Service Catalog)(Citation: GhostToken GCP flaw)",
+  "core_behavior": "Adversaries may exploit vulnerabilities to evade detection by hiding activity, suppressing logging, or operating within trusted or unmonitored components.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1211 (Exploitation for Stealth)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may exploit vulnerabilities to evade detection by hiding activity, suppressing logging, or operating within trusted or unmonitored components.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may exploit vulnerabilities to evade detection by hiding activity, suppressing logging, or operating within trusted or unmonitored components.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1211 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能利用系统或应用程序漏洞，在维持环境内访问的同时规避检测；也可能借此绕过监控与日志机制，隐藏活动或抑制告警。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用漏洞",
+        "source_quote": "Adversaries may exploit vulnerabilities"
+      },
+      {
+        "value": "隐藏活动",
+        "source_quote": "hiding activity"
+      },
+      {
+        "value": "抑制日志记录",
+        "source_quote": "suppressing logging"
+      },
+      {
+        "value": "在可信或未受监控的组件中运行",
+        "source_quote": "operating within trusted or unmonitored components"
+      },
+      {
+        "value": "利用编程缺陷执行代码",
+        "source_quote": "leverages a programming flaw to execute code"
+      },
+      {
+        "value": "绕过监控和日志机制",
+        "source_quote": "circumvent monitoring and logging mechanisms"
+      },
+      {
+        "value": "滥用漏洞",
+        "source_quote": "abusing vulnerabilities in logging pipelines, security tools, or cloud infrastructure"
+      },
+      {
+        "value": "识别这些机会",
+        "source_quote": "Adversaries may identify these opportunities"
+      }
+    ],
+    "objects": [
+      {
+        "value": "system or application vulnerability",
+        "source_quote": "a system or application vulnerability"
+      },
+      {
+        "value": "programming flaw",
+        "source_quote": "a programming flaw"
+      },
+      {
+        "value": "monitoring and logging mechanisms",
+        "source_quote": "monitoring and logging mechanisms"
+      },
+      {
+        "value": "logging pipelines, security tools, or cloud infrastructure",
+        "source_quote": "logging pipelines, security tools, or cloud infrastructure"
+      },
+      {
+        "value": "security controls",
+        "source_quote": "security controls"
+      },
+      {
+        "value": "vulnerabilities in SaaS or public cloud environments",
+        "source_quote": "vulnerabilities in SaaS or public cloud environments"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "规避检测",
+        "source_quote": "to evade detection"
+      },
+      {
+        "value": "在环境内维持访问",
+        "source_quote": "while maintaining access within an environment"
+      },
+      {
+        "value": "最大限度降低可见性或融入合法活动",
+        "source_quote": "minimizes visibility or blends in with legitimate activity"
+      },
+      {
+        "value": "规避审计轨迹、抑制告警或在不生成遥测数据的情况下运行",
+        "source_quote": "to evade audit trails, suppress alerts, or operate without generating telemetry"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:56:04.826284+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

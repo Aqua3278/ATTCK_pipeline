@@ -1,0 +1,138 @@
+{
+  "technique_id": "T1611",
+  "technique_name": "Escape to Host",
+  "card_tier": "base",
+  "official_description": "Adversaries may break out of a container or virtualized environment to gain access to the underlying host. This can allow an adversary access to other containerized or virtualized resources from the host level or to the host itself. In principle, containerized / virtualized resources should provide a clear separation of application functionality and be isolated from the host environment.(Citation: Docker Overview)\n\nThere are multiple ways an adversary may escape from a container to a host environment. Examples include creating a container configured to mount the host’s filesystem using the bind parameter, which allows the adversary to drop payloads and execute control utilities such as cron on the host; utilizing a privileged container to run commands or load a malicious kernel module on the underlying host; or abusing system calls such as `unshare` and `keyctl` to escalate privileges and steal secrets.(Citation: Docker Bind Mounts)(Citation: Trend Micro Privileged Container)(Citation: Intezer Doki July 20)(Citation: Container Escape)(Citation: Crowdstrike Kubernetes Container Escape)(Citation: Keyctl-unmask)\n\nAdditionally, an adversary may be able to exploit a compromised container with a mounted container management socket, such as `docker.sock`, to break out of the container via a [Container Administration Command](https://attack.mitre.org/techniques/T1609).(Citation: Container Escape) Adversaries may also escape via [Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068), such as exploiting vulnerabilities in global symbolic links in order to access the root directory of a host machine.(Citation: Windows Server Containers Are Open)\n\nIn ESXi environments, an adversary may exploit a vulnerability in order to escape from a virtual machine into the hypervisor.(Citation: Broadcom VMSA-2025-004)\n\nGaining access to the host may provide the adversary with the opportunity to achieve follow-on objectives, such as establishing persistence, moving laterally within the environment, accessing other containers or virtual machines running on the host, or setting up a command and control channel on the host.",
+  "core_behavior": "Adversaries may break out of a container or virtualized environment to gain access to the underlying host.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1611 (Escape to Host)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may break out of a container or virtualized environment to gain access to the underlying host.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may break out of a container or virtualized environment to gain access to the underlying host.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1611 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能从容器或虚拟化环境中脱离，以访问底层主机；这也可能使其从主机层访问其他容器化或虚拟化资源。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "从容器或虚拟化环境中脱离",
+        "source_quote": "break out of a container or virtualized environment"
+      },
+      {
+        "value": "创建配置为挂载主机文件系统的容器",
+        "source_quote": "creating a container configured to mount the host’s filesystem using the bind parameter"
+      },
+      {
+        "value": "投放载荷",
+        "source_quote": "drop payloads"
+      },
+      {
+        "value": "执行控制实用程序",
+        "source_quote": "execute control utilities such as cron on the host"
+      },
+      {
+        "value": "运行命令或加载恶意内核模块",
+        "source_quote": "run commands or load a malicious kernel module on the underlying host"
+      },
+      {
+        "value": "利用系统调用",
+        "source_quote": "abusing system calls such as `unshare` and `keyctl`"
+      },
+      {
+        "value": "提升权限并窃取秘密",
+        "source_quote": "escalate privileges and steal secrets"
+      },
+      {
+        "value": "利用已攻陷且挂载容器管理套接字的容器脱离容器",
+        "source_quote": "exploit a compromised container with a mounted container management socket, such as `docker.sock`, to break out of the container"
+      },
+      {
+        "value": "利用漏洞从虚拟机逃逸到虚拟机监控程序",
+        "source_quote": "exploit a vulnerability in order to escape from a virtual machine into the hypervisor"
+      }
+    ],
+    "objects": [
+      {
+        "value": "底层主机",
+        "source_quote": "the underlying host"
+      },
+      {
+        "value": "其他容器化或虚拟化资源",
+        "source_quote": "other containerized or virtualized resources"
+      },
+      {
+        "value": "主机的文件系统",
+        "source_quote": "the host’s filesystem"
+      },
+      {
+        "value": "控制实用程序，例如主机上的 cron",
+        "source_quote": "control utilities such as cron on the host"
+      },
+      {
+        "value": "恶意内核模块",
+        "source_quote": "a malicious kernel module on the underlying host"
+      },
+      {
+        "value": "秘密",
+        "source_quote": "secrets"
+      },
+      {
+        "value": "容器管理套接字",
+        "source_quote": "a mounted container management socket, such as `docker.sock`"
+      },
+      {
+        "value": "虚拟机监控程序",
+        "source_quote": "the hypervisor"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取对底层主机的访问",
+        "source_quote": "to gain access to the underlying host"
+      },
+      {
+        "value": "从主机层访问其他容器化或虚拟化资源，或访问主机本身",
+        "source_quote": "access to other containerized or virtualized resources from the host level or to the host itself"
+      },
+      {
+        "value": "实现后续目标，例如建立持久化、在环境中横向移动、访问主机上运行的其他容器或虚拟机，或在主机上设置命令与控制通道",
+        "source_quote": "Gaining access to the host may provide the adversary with the opportunity to achieve follow-on objectives, such as establishing persistence, moving laterally within the environment, accessing other containers or virtual machines running on the host, or setting up a command and control channel on the host."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:23:49.366735+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

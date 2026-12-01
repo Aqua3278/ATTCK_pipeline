@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1071",
+  "technique_name": "Application Layer Protocol",
+  "card_tier": "base",
+  "official_description": "Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. \n\nAdversaries may utilize many different protocols, including those used for web browsing, transferring files, electronic mail, DNS, or publishing/subscribing. For connections that occur internally within an enclave (such as those between a proxy or pivot node and other nodes), commonly used protocols are SMB, SSH, or RDP.(Citation: Mandiant APT29 Eye Spy Email Nov 22) ",
+  "core_behavior": "Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1071 (Application Layer Protocol)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1071 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能使用 OSI 应用层协议进行通信，并将发往远程系统的命令及其结果嵌入客户端与服务器之间的协议流量中。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "使用 OSI 应用层协议进行通信",
+        "source_quote": "Adversaries may communicate using OSI application layer protocols"
+      },
+      {
+        "value": "将命令及其结果嵌入协议流量",
+        "source_quote": "Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server."
+      },
+      {
+        "value": "使用多种不同协议",
+        "source_quote": "Adversaries may utilize many different protocols"
+      }
+    ],
+    "objects": [
+      {
+        "value": "OSI 应用层协议",
+        "source_quote": "OSI application layer protocols"
+      },
+      {
+        "value": "发往远程系统的命令及其结果",
+        "source_quote": "Commands to the remote system, and often the results of those commands"
+      },
+      {
+        "value": "客户端与服务器之间的协议流量",
+        "source_quote": "the protocol traffic between the client and server"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "通过融入现有流量来避免检测或网络过滤",
+        "source_quote": "to avoid detection/network filtering by blending in with existing traffic"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:38:05.401377+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

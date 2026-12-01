@@ -1,0 +1,99 @@
+{
+  "technique_id": "T1014",
+  "technique_name": "Rootkit",
+  "card_tier": "base",
+  "official_description": "Adversaries may use rootkits to hide the presence of programs, files, network connections, services, drivers, and other system components. Rootkits are programs that hide the existence of malware by intercepting/hooking and modifying operating system API calls that supply system information. (Citation: Symantec Windows Rootkits) \n\nRootkits or rootkit enabling functionality may reside at the user or kernel level in the operating system or lower, to include a hypervisor or [System Firmware](https://attack.mitre.org/techniques/T1542/001). (Citation: Wikipedia Rootkit) Rootkits have been seen for Windows, Linux, and Mac OS X systems. (Citation: CrowdStrike Linux Rootkit) (Citation: BlackHat Mac OSX Rootkit)\n\nRootkits that reside or modify boot sectors are known as [Bootkit](https://attack.mitre.org/techniques/T1542/003)s and specifically target the boot process of the operating system.",
+  "core_behavior": "Adversaries may use rootkits to hide the presence of programs, files, network connections, services, drivers, and other system components.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1014 (Rootkit)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may use rootkits to hide the presence of programs, files, network connections, services, drivers, and other system components.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may use rootkits to hide the presence of programs, files, network connections, services, drivers, and other system components.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1014 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者可能使用 rootkit 隐藏程序、文件、网络连接、服务、驱动程序及其他系统组件的存在。Rootkit 通过拦截或挂钩并修改提供系统信息的操作系统 API 调用来隐藏恶意软件的存在。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "隐藏",
+        "source_quote": "hide the presence of programs, files, network connections, services, drivers, and other system components"
+      },
+      {
+        "value": "拦截或挂钩",
+        "source_quote": "intercepting/hooking"
+      },
+      {
+        "value": "修改",
+        "source_quote": "modifying operating system API calls that supply system information"
+      }
+    ],
+    "objects": [
+      {
+        "value": "程序、文件、网络连接、服务、驱动程序及其他系统组件",
+        "source_quote": "programs, files, network connections, services, drivers, and other system components"
+      },
+      {
+        "value": "提供系统信息的操作系统 API 调用",
+        "source_quote": "operating system API calls that supply system information"
+      },
+      {
+        "value": "恶意软件",
+        "source_quote": "the existence of malware"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "隐藏程序、文件、网络连接、服务、驱动程序及其他系统组件的存在",
+        "source_quote": "to hide the presence of programs, files, network connections, services, drivers, and other system components"
+      },
+      {
+        "value": "隐藏恶意软件的存在",
+        "source_quote": "hide the existence of malware"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "Rootkit 或启用 rootkit 的功能可能位于操作系统的用户级、内核级或更低层级，包括虚拟机监控程序或系统固件。",
+      "source_quote": "Rootkits or rootkit enabling functionality may reside at the user or kernel level in the operating system or lower, to include a hypervisor or [System Firmware](https://attack.mitre.org/techniques/T1542/001)."
+    },
+    {
+      "value": "驻留在或修改引导扇区的 rootkit 称为 Bootkit，并专门针对操作系统的引导过程。",
+      "source_quote": "Rootkits that reside or modify boot sectors are known as [Bootkit](https://attack.mitre.org/techniques/T1542/003)s and specifically target the boot process of the operating system."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:20:46.034872+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

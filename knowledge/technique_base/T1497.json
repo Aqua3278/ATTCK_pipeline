@@ -1,0 +1,162 @@
+{
+  "technique_id": "T1497",
+  "technique_name": "Virtualization/Sandbox Evasion",
+  "card_tier": "base",
+  "official_description": "Adversaries may employ various means to detect and avoid virtualization and analysis environments. This may include changing behaviors based on the results of checks for the presence of artifacts indicative of a virtual machine environment (VME) or sandbox. If the adversary detects a VME, they may alter their malware to disengage from the victim or conceal the core functions of the implant. They may also search for VME artifacts before dropping secondary or additional payloads. Adversaries may use the information learned from [Virtualization/Sandbox Evasion](https://attack.mitre.org/techniques/T1497) during automated discovery to shape follow-on behaviors.(Citation: Deloitte Environment Awareness)\n\nAdversaries may use several methods to accomplish [Virtualization/Sandbox Evasion](https://attack.mitre.org/techniques/T1497) such as checking for security monitoring tools (e.g., Sysinternals, Wireshark, etc.) or other system artifacts associated with analysis or virtualization. Adversaries may also check for legitimate user activity to help determine if it is in an analysis environment. Additional methods include use of sleep timers or loops within malware code to avoid operating within a temporary sandbox.(Citation: Unit 42 Pirpi July 2015)\n\n",
+  "core_behavior": "Adversaries may employ various means to detect and avoid virtualization and analysis environments.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1497 (Virtualization/Sandbox Evasion)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may employ various means to detect and avoid virtualization and analysis environments.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may employ various means to detect and avoid virtualization and analysis environments.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1497 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手采用多种方式检测并避开虚拟化和分析环境，并可能根据检查结果改变行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "检测并避开虚拟化和分析环境",
+        "source_quote": "detect and avoid virtualization and analysis environments"
+      },
+      {
+        "value": "根据检查结果改变行为",
+        "source_quote": "changing behaviors based on the results of checks"
+      },
+      {
+        "value": "检查是否存在环境指示性伪迹",
+        "source_quote": "checks for the presence of artifacts indicative of a virtual machine environment (VME) or sandbox"
+      },
+      {
+        "value": "改变恶意软件，使其脱离受害者或隐藏植入程序的核心功能",
+        "source_quote": "they may alter their malware to disengage from the victim or conceal the core functions of the implant"
+      },
+      {
+        "value": "搜索虚拟机环境伪迹",
+        "source_quote": "search for VME artifacts"
+      },
+      {
+        "value": "丢弃次级或额外载荷",
+        "source_quote": "dropping secondary or additional payloads"
+      },
+      {
+        "value": "在自动化发现期间利用所学信息塑造后续行为",
+        "source_quote": "use the information learned from [Virtualization/Sandbox Evasion](https://attack.mitre.org/techniques/T1497) during automated discovery to shape follow-on behaviors."
+      },
+      {
+        "value": "检查安全监控工具",
+        "source_quote": "checking for security monitoring tools (e.g., Sysinternals, Wireshark, etc.)"
+      },
+      {
+        "value": "检查与分析或虚拟化相关的其他系统伪迹",
+        "source_quote": "check for legitimate user activity"
+      },
+      {
+        "value": "检查合法用户活动",
+        "source_quote": "Adversaries may also check for legitimate user activity"
+      },
+      {
+        "value": "在恶意软件代码中使用睡眠计时器或循环",
+        "source_quote": "use of sleep timers or loops within malware code"
+      }
+    ],
+    "objects": [
+      {
+        "value": "虚拟化和分析环境",
+        "source_quote": "virtualization and analysis environments"
+      },
+      {
+        "value": "虚拟机环境（VME）或沙箱的指示性伪迹",
+        "source_quote": "artifacts indicative of a virtual machine environment (VME) or sandbox"
+      },
+      {
+        "value": "恶意软件",
+        "source_quote": "alter their malware"
+      },
+      {
+        "value": "受害者",
+        "source_quote": "disengage from the victim"
+      },
+      {
+        "value": "植入程序的核心功能",
+        "source_quote": "the core functions of the implant"
+      },
+      {
+        "value": "VME 伪迹",
+        "source_quote": "search for VME artifacts"
+      },
+      {
+        "value": "次级或额外载荷",
+        "source_quote": "secondary or additional payloads"
+      },
+      {
+        "value": "安全监控工具",
+        "source_quote": "security monitoring tools"
+      },
+      {
+        "value": "与分析或虚拟化相关的其他系统伪迹",
+        "source_quote": "other system artifacts associated with analysis or virtualization"
+      },
+      {
+        "value": "合法用户活动",
+        "source_quote": "legitimate user activity"
+      },
+      {
+        "value": "恶意软件代码中的睡眠计时器或循环",
+        "source_quote": "sleep timers or loops within malware code"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "使恶意软件脱离受害者或隐藏植入程序的核心功能",
+        "source_quote": "to disengage from the victim or conceal the core functions of the implant"
+      },
+      {
+        "value": "帮助判断是否处于分析环境",
+        "source_quote": "to help determine if it is in an analysis environment"
+      },
+      {
+        "value": "避免在临时沙箱中运行",
+        "source_quote": "to avoid operating within a temporary sandbox"
+      },
+      {
+        "value": "塑造后续行为",
+        "source_quote": "to shape follow-on behaviors."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:02:50.336359+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

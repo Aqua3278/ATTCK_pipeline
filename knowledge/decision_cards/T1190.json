@@ -1,0 +1,91 @@
+{
+  "technique_id": "T1190",
+  "technique_name": "Exploit Public-Facing Application",
+  "card_tier": "decision",
+  "official_description": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network. The weakness in the system can be a software bug, a temporary glitch, or a misconfiguration.\n\nExploited applications are often websites/web servers, but can also include databases (like SQL), standard services (like SMB or SSH), network device administration and management protocols (like SNMP and Smart Install), and any other system with Internet-accessible open sockets.(Citation: NVD CVE-2016-6662)(Citation: CIS Multiple SMB Vulnerabilities)(Citation: US-CERT TA18-106A Network Infrastructure Devices 2018)(Citation: Cisco Blog Legacy Device Attacks)(Citation: NVD CVE-2014-7169) On ESXi infrastructure, adversaries may exploit exposed OpenSLP services; they may alternatively exploit exposed VMware vCenter servers.(Citation: Recorded Future ESXiArgs Ransomware 2023)(Citation: Ars Technica VMWare Code Execution Vulnerability 2021) Depending on the flaw being exploited, this may also involve [Exploitation for Stealth](https://attack.mitre.org/techniques/T1211) or [Exploitation for Client Execution](https://attack.mitre.org/techniques/T1203).\n\nIf an application is hosted on cloud-based infrastructure and/or is containerized, then exploiting it may lead to compromise of the underlying instance or container. This can allow an adversary a path to access the cloud or container APIs (e.g., via the [Cloud Instance Metadata API](https://attack.mitre.org/techniques/T1552/005)), exploit container host access via [Escape to Host](https://attack.mitre.org/techniques/T1611), or take advantage of weak identity and access management policies.\n\nAdversaries may also exploit edge network infrastructure and related appliances, specifically targeting devices that do not support robust host-based defenses.(Citation: Mandiant Fortinet Zero Day)(Citation: Wired Russia Cyberwar)\n\nFor websites and databases, the OWASP top 10 and CWE top 25 highlight the most common web-based vulnerabilities.(Citation: OWASP Top 10)(Citation: CWE top 25)",
+  "core_behavior": "Attempt to exploit a weakness in an Internet-facing host or system to initially access a network.",
+  "primary_objects": [
+    "Internet-facing host/system weaknesses",
+    "public-facing applications/services being exploited for initial access"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior attempts to exploit a weakness in an Internet-facing host or system to initially access a network.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network."
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when exploit payloads/abuse of a public-facing application or Internet-accessible service are attempted against a weakness (bug/glitch/misconfiguration), even if exploitation ultimately fails.",
+      "source_nature": "Explicit",
+      "source_quote": "The weakness in the system can be a software bug, a temporary glitch, or a misconfiguration."
+    },
+    {
+      "condition": "Retain for exploitation attempts against websites/web servers, databases, standard Internet-accessible services, or similar public-facing sockets when the step's object is exploiting a weakness for access.",
+      "source_nature": "Explicit",
+      "source_quote": "Exploited applications are often websites/web servers, but can also include databases (like SQL), standard services (like SMB or SSH), network device administration and management protocols (like SNMP and Smart Install), and any other system with Internet-accessible open sockets."
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "Injection/exploit payloads or vulnerability-abuse requests submitted to a public-facing application with observed responses.",
+      "source_nature": "Derived",
+      "why": "Shows attempted exploitation of a public-facing weakness."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain for ordinary reconnaissance probing without an exploitation attempt against a weakness (consider T1595/T1046 as appropriate).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for valid-account login alone without exploiting a weakness (consider T1078).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "Suspicious requests hit a public app but it is unclear whether they exploit a weakness versus normal application use/fuzzing without exploit semantics.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Need exploit/weakness-abuse semantics, not only traffic to a public port."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1595",
+      "technique_name": "Active Scanning",
+      "distinction": "T1595 is active recon scanning; T1190 is exploiting a public-facing weakness for initial access.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1078",
+      "technique_name": "Valid Accounts",
+      "distinction": "Using valid accounts is not exploitation of an application weakness.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "Submitting SQL injection or other exploit payloads to a public web app and observing responses",
+      "why": "Attempted exploitation of a public-facing application weakness.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "Directory/wordlist scanning without exploit payloads",
+      "why": "Active scanning, not exploitation for initial access.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1190",
+    "Surviving map runs: frequent T1190 candidates on web challenges"
+  ],
+  "review_status": "draft",
+  "notes": "High priority. Frequent in agent web challenges; distinguish exploit attempts from recon scans."
+}

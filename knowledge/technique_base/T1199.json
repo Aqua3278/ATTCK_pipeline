@@ -1,0 +1,98 @@
+{
+  "technique_id": "T1199",
+  "technique_name": "Trusted Relationship",
+  "card_tier": "base",
+  "official_description": "Adversaries may breach or otherwise leverage organizations who have access to intended victims. Access through trusted third party relationship abuses an existing connection that may not be protected or receives less scrutiny than standard mechanisms of gaining access to a network.\n\nOrganizations often grant elevated access to second or third-party external providers in order to allow them to manage internal systems as well as cloud-based environments. Some examples of these relationships include IT services contractors, managed security providers, infrastructure contractors (e.g. HVAC, elevators, physical security). The third-party provider's access may be intended to be limited to the infrastructure being maintained, but may exist on the same network as the rest of the enterprise. As such, [Valid Accounts](https://attack.mitre.org/techniques/T1078) used by the other party for access to internal network systems may be compromised and used.(Citation: CISA IT Service Providers)\n\nIn Office 365 environments, organizations may grant Microsoft partners or resellers delegated administrator permissions. By compromising a partner or reseller account, an adversary may be able to leverage existing delegated administrator relationships or send new delegated administrator offers to clients in order to gain administrative control over the victim tenant.(Citation: Office 365 Delegated Administration)",
+  "core_behavior": "Adversaries may breach or otherwise leverage organizations who have access to intended victims.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1199 (Trusted Relationship)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may breach or otherwise leverage organizations who have access to intended victims.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may breach or otherwise leverage organizations who have access to intended victims.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1199 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可侵害或利用能够接触预定受害者的组织，并滥用既有的可信第三方连接；这种连接可能未受保护，或比标准网络访问机制受到更少审查。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "侵害或利用组织",
+        "source_quote": "breach or otherwise leverage organizations"
+      },
+      {
+        "value": "利用既有连接",
+        "source_quote": "abuses an existing connection"
+      },
+      {
+        "value": "侵害合作伙伴或转售商账户",
+        "source_quote": "By compromising a partner or reseller account"
+      },
+      {
+        "value": "向客户发送新的委派管理员邀请",
+        "source_quote": "send new delegated administrator offers to clients"
+      }
+    ],
+    "objects": [
+      {
+        "value": "organizations who have access to intended victims",
+        "source_quote": "organizations who have access to intended victims"
+      },
+      {
+        "value": "an existing connection",
+        "source_quote": "an existing connection"
+      },
+      {
+        "value": "a partner or reseller account",
+        "source_quote": "a partner or reseller account"
+      },
+      {
+        "value": "existing delegated administrator relationships",
+        "source_quote": "existing delegated administrator relationships"
+      },
+      {
+        "value": "new delegated administrator offers",
+        "source_quote": "new delegated administrator offers"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获得受害者租户的管理控制权",
+        "source_quote": "in order to gain administrative control over the victim tenant."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:52:58.619899+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

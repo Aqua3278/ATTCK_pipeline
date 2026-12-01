@@ -1,0 +1,119 @@
+{
+  "technique_id": "T1078",
+  "technique_name": "Valid Accounts",
+  "card_tier": "base",
+  "official_description": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Compromised credentials may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access, network devices, and remote desktop.(Citation: volexity_0day_sophos_FW) Compromised credentials may also grant an adversary increased privilege to specific systems or access to restricted areas of the network. Adversaries may choose not to use malware or tools in conjunction with the legitimate access those credentials provide to make it harder to detect their presence.\n\nIn some cases, adversaries may abuse inactive accounts: for example, those belonging to individuals who are no longer part of an organization. Using these accounts may allow the adversary to evade detection, as the original account user will not be present to identify any anomalous activity taking place on their account.(Citation: CISA MFA PrintNightmare)\n\nThe overlap of permissions for local, domain, and cloud accounts across a network of systems is of concern because the adversary may be able to pivot across accounts and systems to reach a high level of access (i.e., domain or enterprise administrator) to bypass access controls set within the enterprise.(Citation: TechNet Credential Theft)",
+  "core_behavior": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1078 (Valid Accounts)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1078 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能获取并滥用现有账户的凭据，以获得初始访问、持久化、权限提升或防御规避。被窃取的凭据还可用于绕过资源访问控制，并访问远程系统和外部可用服务。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "获取并滥用凭据",
+        "source_quote": "obtain and abuse credentials"
+      },
+      {
+        "value": "使用被窃取的凭据绕过访问控制",
+        "source_quote": "Compromised credentials may be used to bypass access controls"
+      },
+      {
+        "value": "滥用非活动账户",
+        "source_quote": "abuse inactive accounts"
+      },
+      {
+        "value": "在账户和系统之间横向转移",
+        "source_quote": "pivot across accounts and systems"
+      }
+    ],
+    "objects": [
+      {
+        "value": "现有账户的凭据",
+        "source_quote": "credentials of existing accounts"
+      },
+      {
+        "value": "网络中系统上的各种资源",
+        "source_quote": "various resources on systems within the network"
+      },
+      {
+        "value": "远程系统和外部可用服务",
+        "source_quote": "remote systems and externally available services"
+      },
+      {
+        "value": "非活动账户",
+        "source_quote": "inactive accounts"
+      },
+      {
+        "value": "账户和系统",
+        "source_quote": "accounts and systems"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获得初始访问、持久化、权限提升或防御规避",
+        "source_quote": "as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion"
+      },
+      {
+        "value": "绕过网络中系统资源上的访问控制",
+        "source_quote": "to bypass access controls placed on various resources on systems within the network"
+      },
+      {
+        "value": "实现对远程系统和外部可用服务的持久访问",
+        "source_quote": "for persistent access to remote systems and externally available services"
+      },
+      {
+        "value": "规避检测",
+        "source_quote": "evade detection"
+      },
+      {
+        "value": "达到较高访问级别以绕过企业内部设置的访问控制",
+        "source_quote": "to reach a high level of access (i.e., domain or enterprise administrator) to bypass access controls set within the enterprise"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "在某些情况下，对手可能滥用非活动账户。",
+      "source_quote": "In some cases, adversaries may abuse inactive accounts"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:39:07.092416+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

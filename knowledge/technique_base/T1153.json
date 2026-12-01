@@ -1,0 +1,99 @@
+{
+  "technique_id": "T1153",
+  "technique_name": "Source",
+  "card_tier": "base",
+  "official_description": "**This technique has been deprecated and should no longer be used.**\n\nThe <code>source</code> command loads functions into the current shell or executes files in the current context. This built-in command can be run in two different ways <code>source /path/to/filename [arguments]</code> or <code>.**This technique has been deprecated and should no longer be used.** /path/to/filename [arguments]</code>. Take note of the space after the \".\". Without a space, a new shell is created that runs the program instead of running the program within the current context. This is often used to make certain features or functions available to a shell or to update a specific shell's environment.(Citation: Source Manual)\n\nAdversaries can abuse this functionality to execute programs. The file executed with this technique does not need to be marked executable beforehand.",
+  "core_behavior": "**This technique has been deprecated and should no longer be used.** The source command loads functions into the current shell or executes files in the current context.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1153 (Source)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "**This technique has been deprecated and should no longer be used.** The source command loads functions into the current shell or executes files in the current context.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "**This technique has been deprecated and should no longer be used.** The source command loads functions into the current shell or executes files in the current context.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1153 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "将函数加载到当前 shell",
+        "source_quote": "loads functions into the current shell"
+      },
+      {
+        "value": "在当前上下文中执行文件",
+        "source_quote": "executes files in the current context"
+      },
+      {
+        "value": "执行程序",
+        "source_quote": "execute programs"
+      }
+    ],
+    "objects": [
+      {
+        "value": "函数",
+        "source_quote": "functions"
+      },
+      {
+        "value": "文件",
+        "source_quote": "files in the current context"
+      },
+      {
+        "value": "程序",
+        "source_quote": "programs"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "使某些功能或函数可供 shell 使用，或更新特定 shell 的环境",
+        "source_quote": "make certain features or functions available to a shell or to update a specific shell's environment"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "被执行的文件无需预先标记为可执行。",
+      "source_quote": "The file executed with this technique does not need to be marked executable beforehand."
+    },
+    {
+      "value": "点号形式需要在“.”后留一个空格；没有空格时会创建一个新 shell 来运行程序，而不是在当前上下文中运行。",
+      "source_quote": "Take note of the space after the \".\". Without a space, a new shell is created that runs the program instead of running the program within the current context."
+    },
+    {
+      "value": "该技术已弃用，不应再使用。",
+      "source_quote": "This technique has been deprecated and should no longer be used."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:50:15.602346+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

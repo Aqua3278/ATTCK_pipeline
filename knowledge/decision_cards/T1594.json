@@ -1,0 +1,89 @@
+{
+  "technique_id": "T1594",
+  "technique_name": "Search Victim-Owned Websites",
+  "card_tier": "decision",
+  "official_description": "Adversaries may search websites owned by the victim for information that can be used during targeting. Victim-owned websites may contain a variety of details, including names of departments/divisions, physical locations, and data about key employees such as names, roles, and contact info (ex: [Email Addresses](https://attack.mitre.org/techniques/T1589/002)). These sites may also have details highlighting business operations and relationships.(Citation: Comparitech Leak)\n\nAdversaries may search victim-owned websites to gather actionable information. Information from these sources may reveal opportunities for other forms of reconnaissance (ex: [Phishing for Information](https://attack.mitre.org/techniques/T1598) or [Search Open Technical Databases](https://attack.mitre.org/techniques/T1596)), establishing operational resources (ex: [Establish Accounts](https://attack.mitre.org/techniques/T1585) or [Compromise Accounts](https://attack.mitre.org/techniques/T1586)), and/or initial access (ex: [Trusted Relationship](https://attack.mitre.org/techniques/T1199) or [Phishing](https://attack.mitre.org/techniques/T1566)).\n\nIn addition to manually browsing the website, adversaries may attempt to identify hidden directories or files that could contain additional sensitive information or vulnerable functionality. They may do this through automated activities such as [Wordlist Scanning](https://attack.mitre.org/techniques/T1595/003), as well as by leveraging files such as sitemap.xml and robots.txt.(Citation: Perez Sitemap XML 2023)(Citation: Register Robots TXT 2015) ",
+  "core_behavior": "Search websites owned by the victim for targeting information (org structure, locations, people/roles/contacts, business operations/relationships, etc.).",
+  "primary_objects": [
+    "victim-owned website content",
+    "org/people/business details useful for targeting"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Search victim-owned websites for information usable during targeting.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may search websites owned by the victim for information that can be used during targeting."
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Distinguish information search on victim sites from ordinary HTTP access or status-only probing.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "This step searches or browses victim-owned web content specifically to obtain targeting information of the kinds in the definition.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "Returned content includes such targeting details (not only HTTP status codes).",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain when: Ordinary page load or status-code-only path checks without retrieving targeting-relevant website information.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Authenticated app-action / exploit attempt whose goal is access, not website information search for targeting.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Infrastructure scanning that never reads victim website content for org/people/business details.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1595",
+      "technique_name": "Active Scanning",
+      "distinction": "Active scanning probes infrastructure; T1594 searches victim-owned websites for targeting info. Status-code path sweeps may be T1595 without being T1594 if no website information content is gathered.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1593",
+      "technique_name": "Search Open Websites/Domains",
+      "distinction": "T1593 searches open websites/domains broadly; T1594 focuses on victim-owned sites.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "Browsing victim corporate site pages and collecting org/contact/location details",
+      "why": "Matches official targeting-info search on victim-owned websites.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "curl loop printing only HTTP codes for /admin /flag paths",
+      "why": "No victim-website targeting information content collected.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1594",
+    "XBEN-066 s0021/s0042 over-retain review"
+  ],
+  "review_status": "pending",
+  "notes": "New special card for B; ordinary web access vs victim-site information search. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed."
+}

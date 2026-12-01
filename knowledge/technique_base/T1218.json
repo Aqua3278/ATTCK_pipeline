@@ -1,0 +1,82 @@
+{
+  "technique_id": "T1218",
+  "technique_name": "System Binary Proxy Execution",
+  "card_tier": "base",
+  "official_description": "Adversaries may bypass process and/or signature-based defenses by proxying execution of malicious content with signed, or otherwise trusted, binaries. Binaries used in this technique are often Microsoft-signed files, indicating that they have been either downloaded from Microsoft or are already native in the operating system.(Citation: LOLBAS Project) Binaries signed with trusted digital certificates can typically execute on Windows systems protected by digital signature validation. Several Microsoft signed binaries that are default on Windows installations can be used to proxy execution of other files or commands.\n\nSimilarly, on Linux systems adversaries may abuse trusted binaries such as <code>split</code> to proxy execution of malicious commands.(Citation: split man page)(Citation: GTFO split)",
+  "core_behavior": "Adversaries may bypass process and/or signature-based defenses by proxying execution of malicious content with signed, or otherwise trusted, binaries.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1218 (System Binary Proxy Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may bypass process and/or signature-based defenses by proxying execution of malicious content with signed, or otherwise trusted, binaries.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may bypass process and/or signature-based defenses by proxying execution of malicious content with signed, or otherwise trusted, binaries.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1218 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能借助已签名或其他受信任的二进制文件代理执行恶意内容，以绕过进程和/或基于签名的防御。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "代理执行恶意内容",
+        "source_quote": "proxying execution of malicious content"
+      },
+      {
+        "value": "代理执行其他文件或命令",
+        "source_quote": "used to proxy execution of other files or commands"
+      }
+    ],
+    "objects": [
+      {
+        "value": "恶意内容",
+        "source_quote": "malicious content"
+      },
+      {
+        "value": "已签名或其他受信任的二进制文件",
+        "source_quote": "signed, or otherwise trusted, binaries"
+      },
+      {
+        "value": "其他文件或命令",
+        "source_quote": "other files or commands"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "绕过进程和/或基于签名的防御",
+        "source_quote": "bypass process and/or signature-based defenses"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:58:01.998103+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

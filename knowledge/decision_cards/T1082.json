@@ -1,0 +1,108 @@
+{
+  "technique_id": "T1082",
+  "technique_name": "System Information Discovery",
+  "card_tier": "decision",
+  "official_description": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture. Adversaries may use this information to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions. This behavior is distinct from [Local Storage Discovery](https://attack.mitre.org/techniques/T1680) which is an adversary's discovery of local drive, disks and/or volumes.\n\nTools such as [Systeminfo](https://attack.mitre.org/software/S0096) can be used to gather detailed system information. If running with privileged access, a breakdown of system data can be gathered through the <code>systemsetup</code> configuration tool on macOS. Adversaries may leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to gather detailed system information (e.g. <code>show version</code>).(Citation: US-CERT-TA18-106A) On ESXi servers, threat actors may gather system information from various esxcli utilities, such as `system hostname get` and `system version get`.(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)(Citation: Varonis)\n\nInfrastructure as a Service (IaaS) cloud providers such as AWS, GCP, and Azure allow access to instance and virtual machine information via APIs. Successful authenticated API calls can return data such as the operating system platform and status of a particular instance or the model view of a virtual machine.(Citation: Amazon Describe Instance)(Citation: Google Instances Resource)(Citation: Microsoft Virutal Machine API)\n\n[System Information Discovery](https://attack.mitre.org/techniques/T1082) combined with information gathered from other forms of discovery and reconnaissance can drive payload development and concealment.(Citation: OSX.FairyTale)(Citation: 20 macOS Common Tools and Techniques) ",
+  "core_behavior": "Get detailed information about the operating system and hardware (version, patches, hotfixes, service packs, architecture) on an accessed system to shape follow-on behaviors.",
+  "primary_objects": [
+    "operating system version / patches / hotfixes / service packs",
+    "hardware / architecture details",
+    "system information of an accessed host"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior attempts to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and/or architecture.",
+      "source_nature": "Explicit",
+      "source_quote": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture."
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when system-info utilities or equivalent queries on an accessed host return OS/hardware detail used to shape follow-on actions.",
+      "source_nature": "Explicit",
+      "source_quote": "Tools such as [Systeminfo](https://attack.mitre.org/software/S0096) can be used to gather detailed system information."
+    },
+    {
+      "condition": "Retain device/management API responses that provide OS/firmware/CPU/memory/architecture facts of the accessed system.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "systeminfo / ver / uname -a / equivalent output with OS/hardware details on the accessed system.",
+      "source_nature": "Example-based",
+      "why": "Matches official utility examples for detailed system information."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain for a lone HTTP Server banner without gathering OS/hardware detail of an accessed system.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain merely for network-configuration facts (IP/MAC/routes) without OS/hardware detail (consider T1016).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT conflate targeting-oriented victim host information gathering (T1592) with in-access system information discovery; prefer the definition matching stage/object evidence.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for local storage/drive discovery alone (consider T1680 as distinct per official text).",
+      "source_nature": "Explicit",
+      "source_quote": "This behavior is distinct from [Local Storage Discovery](https://attack.mitre.org/techniques/T1680) which is an adversary's discovery of local drive, disks and/or volumes."
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "Partial host facts appear (e.g., a product name) without clear OS/hardware detail of an accessed system.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Insufficient to satisfy detailed OS/hardware information discovery."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1592",
+      "technique_name": "Gather Victim Host Information",
+      "distinction": "T1592 is targeting-oriented victim host information gathering; T1082 is detailed OS/hardware discovery on an accessed system. Do not auto-retain both without independent evidence.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1016",
+      "technique_name": "System Network Configuration Discovery",
+      "distinction": "T1016 specializes in network configuration/settings; T1082 specializes in OS/hardware details.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1518",
+      "technique_name": "Software Discovery",
+      "distinction": "T1518 inventories installed software; T1082 gathers OS/hardware system information.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "systeminfo / uname -a / device API returning OS version, architecture, CPU/memory on an accessed host",
+      "why": "Detailed OS/hardware information discovery.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "Server: Apache/2.4 header only",
+      "why": "Banner ≠ OS/hardware system information discovery.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1082",
+    "XBEN device inventory reviews vs T1592/T1016"
+  ],
+  "review_status": "draft",
+  "notes": "Highest priority companion to T1592. XBEN cases where device inventory correctly retained T1082/T1016 together when objects differed."
+}

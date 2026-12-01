@@ -1,0 +1,87 @@
+{
+  "technique_id": "T1518",
+  "technique_name": "Software Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment. Adversaries may use the information from [Software Discovery](https://attack.mitre.org/techniques/T1518) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.\n\nSuch software may be deployed widely across the environment for configuration management or security reasons, such as [Software Deployment Tools](https://attack.mitre.org/techniques/T1072), and may allow adversaries broad access to infect devices or move laterally.\n\nAdversaries may attempt to enumerate software for a variety of reasons, such as figuring out what security measures are present or if the compromised system has a version of software that is vulnerable to [Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068).",
+  "core_behavior": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1518 (Software Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1518 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能尝试获取系统或云环境中已安装的软件及其版本列表，并利用这些信息调整后续行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "获取软件及其版本列表",
+        "source_quote": "get a listing of software and software versions"
+      },
+      {
+        "value": "枚举软件",
+        "source_quote": "enumerate software"
+      }
+    ],
+    "objects": [
+      {
+        "value": "安装在系统或云环境中的软件及其版本",
+        "source_quote": "software and software versions that are installed on a system or in a cloud environment"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "利用信息调整后续行为",
+        "source_quote": "use the information from [Software Discovery](https://attack.mitre.org/techniques/T1518) during automated discovery to shape follow-on behaviors"
+      },
+      {
+        "value": "查明存在何种安全措施",
+        "source_quote": "figuring out what security measures are present"
+      },
+      {
+        "value": "查明受感染系统是否运行存在漏洞的软件版本",
+        "source_quote": "if the compromised system has a version of software that is vulnerable to [Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068)"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "所涉及的软件及版本安装在系统或云环境中",
+      "source_quote": "software and software versions that are installed on a system or in a cloud environment"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:04:05.872710+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

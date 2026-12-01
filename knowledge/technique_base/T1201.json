@@ -1,0 +1,83 @@
+{
+  "technique_id": "T1201",
+  "technique_name": "Password Policy Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment. Password policies are a way to enforce complex passwords that are difficult to guess or crack through [Brute Force](https://attack.mitre.org/techniques/T1110). This information may help the adversary to create a list of common passwords and launch dictionary and/or brute force attacks which adheres to the policy (e.g. if the minimum password length should be 8, then not trying passwords such as 'pass123'; not checking for more than 3-4 passwords per account if the lockout is set to 6 as to not lock out accounts).\n\nPassword policies can be set and discovered on Windows, Linux, and macOS systems via various command shell utilities such as <code>net accounts (/domain)</code>, <code>Get-ADDefaultDomainPasswordPolicy</code>, <code>chage -l <username></code>, <code>cat /etc/pam.d/common-password</code>, and <code>pwpolicy getaccountpolicies</code> (Citation: Superuser Linux Password Policies) (Citation: Jamf User Password Policies). Adversaries may also leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to discover password policy information (e.g. <code>show aaa</code>, <code>show aaa common-criteria policy all</code>).(Citation: US-CERT-TA18-106A)\n\nPassword policies can be discovered in cloud environments using available APIs such as <code>GetAccountPasswordPolicy</code> in AWS (Citation: AWS GetPasswordPolicy).",
+  "core_behavior": "Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1201 (Password Policy Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1201 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "尝试访问详细信息",
+        "source_quote": "attempt to access detailed information"
+      },
+      {
+        "value": "发现密码策略信息",
+        "source_quote": "discover password policy information"
+      }
+    ],
+    "objects": [
+      {
+        "value": "企业网络或云环境中使用的密码策略",
+        "source_quote": "the password policy used within an enterprise network or cloud environment"
+      },
+      {
+        "value": "密码策略信息",
+        "source_quote": "password policy information"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "创建常见密码列表，并发起符合该策略的字典和/或暴力破解攻击",
+        "source_quote": "This information may help the adversary to create a list of common passwords and launch dictionary and/or brute force attacks which adheres to the policy"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "所述密码策略用于企业网络或云环境",
+      "source_quote": "used within an enterprise network or cloud environment"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:53:35.619588+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

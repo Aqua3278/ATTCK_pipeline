@@ -1,0 +1,123 @@
+{
+  "technique_id": "T1221",
+  "technique_name": "Template Injection",
+  "card_tier": "base",
+  "official_description": "Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts. For example, Microsoft’s Office Open XML (OOXML) specification defines an XML-based format for Office documents (.docx, xlsx, .pptx) to replace older binary formats (.doc, .xls, .ppt). OOXML files are packed together ZIP archives compromised of various XML files, referred to as parts, containing properties that collectively define how a document is rendered.(Citation: Microsoft Open XML July 2017)\n\nProperties within parts may reference shared public resources accessed via online URLs. For example, template properties may reference a file, serving as a pre-formatted document blueprint, that is fetched when the document is loaded.\n\nAdversaries may abuse these templates to initially conceal malicious code to be executed via user documents. Template references injected into a document may enable malicious payloads to be fetched and executed when the document is loaded.(Citation: SANS Brian Wiltse Template Injection) These documents can be delivered via other techniques such as [Phishing](https://attack.mitre.org/techniques/T1566) and/or [Taint Shared Content](https://attack.mitre.org/techniques/T1080) and may evade static detections since no typical indicators (VBA macro, script, etc.) are present until after the malicious payload is fetched.(Citation: Redxorblue Remote Template Injection) Examples have been seen in the wild where template injection was used to load malicious code containing an exploit.(Citation: MalwareBytes Template Injection OCT 2017)\n\nAdversaries may also modify the <code>*\\template</code> control word within an .rtf file to similarly conceal then download malicious code. This legitimate control word value is intended to be a file destination of a template file resource that is retrieved and loaded when an .rtf file is opened. However, adversaries may alter the bytes of an existing .rtf file to insert a template control word field to include a URL resource of a malicious payload.(Citation: Proofpoint RTF Injection)(Citation: Ciberseguridad Decoding malicious RTF files)\n\nThis technique may also enable [Forced Authentication](https://attack.mitre.org/techniques/T1187) by injecting a SMB/HTTPS (or other credential prompting) URL and triggering an authentication attempt.(Citation: Anomali Template Injection MAR 2018)(Citation: Talos Template Injection July 2017)(Citation: ryhanson phishery SEPT 2016)",
+  "core_behavior": "Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1221 (Template Injection)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1221 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对用户文档模板中的引用进行创建或修改，以隐藏恶意代码或促使身份验证尝试。模板引用也可能使文档在加载时获取并执行恶意载荷。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "创建或修改引用",
+        "source_quote": "create or modify references"
+      },
+      {
+        "value": "注入模板引用",
+        "source_quote": "Template references injected into a document"
+      },
+      {
+        "value": "修改 .rtf 文件中的控制字",
+        "source_quote": "modify the <code>*\\template</code> control word within an .rtf file"
+      },
+      {
+        "value": "更改现有 .rtf 文件的字节以插入模板控制字字段",
+        "source_quote": "alter the bytes of an existing .rtf file to insert a template control word field"
+      },
+      {
+        "value": "获取并执行恶意载荷",
+        "source_quote": "malicious payloads to be fetched and executed when the document is loaded"
+      },
+      {
+        "value": "触发身份验证尝试",
+        "source_quote": "triggering an authentication attempt"
+      }
+    ],
+    "objects": [
+      {
+        "value": "用户文档模板中的引用",
+        "source_quote": "references in user document templates"
+      },
+      {
+        "value": "文档中的模板引用",
+        "source_quote": "Template references injected into a document"
+      },
+      {
+        "value": ".rtf 文件中的 <code>*\\template</code> 控制字",
+        "source_quote": "the <code>*\\template</code> control word within an .rtf file"
+      },
+      {
+        "value": "恶意载荷",
+        "source_quote": "malicious payload"
+      },
+      {
+        "value": "SMB/HTTPS（或其他提示凭据的）URL",
+        "source_quote": "a SMB/HTTPS (or other credential prompting) URL"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "隐藏恶意代码",
+        "source_quote": "to conceal malicious code"
+      },
+      {
+        "value": "促使身份验证尝试",
+        "source_quote": "force authentication attempts"
+      },
+      {
+        "value": "使恶意代码能够通过用户文档执行",
+        "source_quote": "to initially conceal malicious code to be executed via user documents"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "此处描述的控制字修改方式适用于 .rtf 文件。",
+      "source_quote": "modify the <code>*\\template</code> control word within an .rtf file"
+    },
+    {
+      "value": "该控制字值用于指定模板文件资源的目标位置；该资源会在打开 .rtf 文件时被检索并加载。",
+      "source_quote": "This legitimate control word value is intended to be a file destination of a template file resource that is retrieved and loaded when an .rtf file is opened."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:59:01.201168+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "technique_id": "T1053",
+  "technique_name": "Scheduled Task/Job",
+  "card_tier": "base",
+  "official_description": "Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code. Utilities exist within all major operating systems to schedule programs or scripts to be executed at a specified date and time. A task can also be scheduled on a remote system, provided the proper authentication is met (ex: RPC and file and printer sharing in Windows environments). Scheduling a task on a remote system typically may require being a member of an admin or otherwise privileged group on the remote system.(Citation: TechNet Task Scheduler Security)\n\nAdversaries may use task scheduling to execute programs at system startup or on a scheduled basis for persistence. These mechanisms can also be abused to run a process under the context of a specified account (such as one with elevated permissions/privileges). Similar to [System Binary Proxy Execution](https://attack.mitre.org/techniques/T1218), adversaries have also abused task scheduling to potentially mask one-time execution under a trusted system process.(Citation: ProofPoint Serpent)",
+  "core_behavior": "Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1053 (Scheduled Task/Job)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1053 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可滥用任务调度，在系统启动或计划时间执行程序，或以指定账户的上下文运行进程；也可能借此掩饰在可信系统进程下的一次性执行。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "滥用任务调度功能",
+        "source_quote": "abuse task scheduling functionality"
+      },
+      {
+        "value": "将程序或脚本安排在指定日期和时间执行",
+        "source_quote": "schedule programs or scripts to be executed at a specified date and time"
+      },
+      {
+        "value": "安排任务在系统启动或计划时间执行程序",
+        "source_quote": "use task scheduling to execute programs at system startup or on a scheduled basis"
+      },
+      {
+        "value": "在指定账户的上下文中运行进程",
+        "source_quote": "run a process under the context of a specified account"
+      },
+      {
+        "value": "可能掩饰在可信系统进程下的一次性执行",
+        "source_quote": "potentially mask one-time execution under a trusted system process"
+      }
+    ],
+    "objects": [
+      {
+        "value": "任务调度功能",
+        "source_quote": "task scheduling functionality"
+      },
+      {
+        "value": "程序或脚本",
+        "source_quote": "programs or scripts"
+      },
+      {
+        "value": "任务",
+        "source_quote": "A task"
+      },
+      {
+        "value": "进程",
+        "source_quote": "a process"
+      },
+      {
+        "value": "指定账户",
+        "source_quote": "a specified account"
+      },
+      {
+        "value": "可信系统进程",
+        "source_quote": "a trusted system process"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "促进恶意代码的初始或重复执行",
+        "source_quote": "to facilitate initial or recurring execution of malicious code"
+      },
+      {
+        "value": "实现持久化",
+        "source_quote": "for persistence"
+      },
+      {
+        "value": "可能掩饰一次性执行",
+        "source_quote": "potentially mask one-time execution"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "在远程系统上安排任务，以满足适当的身份验证为前提。",
+      "source_quote": "A task can also be scheduled on a remote system, provided the proper authentication is met"
+    },
+    {
+      "value": "在远程系统上安排任务通常可能需要成为该系统管理员组或其他特权组的成员。",
+      "source_quote": "Scheduling a task on a remote system typically may require being a member of an admin or otherwise privileged group on the remote system."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:35:00.374952+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

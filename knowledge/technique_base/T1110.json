@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1110",
+  "technique_name": "Brute Force",
+  "card_tier": "base",
+  "official_description": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.(Citation: TrendMicro Pawn Storm Dec 2020) Without knowledge of the password for an account or set of accounts, an adversary may systematically guess the password using a repetitive or iterative mechanism.(Citation: Dragos Crashoverride 2018) Brute forcing passwords can take place via interaction with a service that will check the validity of those credentials or offline against previously acquired credential data, such as password hashes.\n\nBrute forcing credentials may take place at various points during a breach. For example, adversaries may attempt to brute force access to [Valid Accounts](https://attack.mitre.org/techniques/T1078) within a victim environment leveraging knowledge gathered from other post-compromise behaviors such as [OS Credential Dumping](https://attack.mitre.org/techniques/T1003), [Account Discovery](https://attack.mitre.org/techniques/T1087), or [Password Policy Discovery](https://attack.mitre.org/techniques/T1201). Adversaries may also combine brute forcing activity with behaviors such as [External Remote Services](https://attack.mitre.org/techniques/T1133) as part of Initial Access. \n\nIf an adversary guesses the correct password but fails to login to a compromised account due to location-based conditional access policies, they may change their infrastructure until they match the victim’s location and therefore bypass those policies.(Citation: ReliaQuest Health Care Social Engineering Campaign 2024)",
+  "core_behavior": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1110 (Brute Force)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1110 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者可在账户密码未知或获得密码哈希时，以重复或迭代的方式系统猜测密码。此类尝试可通过与验证凭据有效性的服务交互，或针对先前获取的凭据数据离线进行。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "系统猜测密码",
+        "source_quote": "systematically guess the password using a repetitive or iterative mechanism"
+      },
+      {
+        "value": "与验证凭据有效性的服务交互",
+        "source_quote": "interaction with a service that will check the validity of those credentials"
+      }
+    ],
+    "objects": [
+      {
+        "value": "账户",
+        "source_quote": "accounts"
+      },
+      {
+        "value": "密码",
+        "source_quote": "the password"
+      },
+      {
+        "value": "先前获取的凭据数据",
+        "source_quote": "previously acquired credential data"
+      },
+      {
+        "value": "密码哈希",
+        "source_quote": "password hashes"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取账户访问权限",
+        "source_quote": "to gain access to accounts"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "描述的密码猜测针对账户或账户集合的密码未知这一情形。",
+      "source_quote": "Without knowledge of the password for an account or set of accounts"
+    },
+    {
+      "value": "暴力尝试可以针对先前获取的凭据数据离线进行。",
+      "source_quote": "offline against previously acquired credential data"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:43:58.940154+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "technique_id": "T1535",
+  "technique_name": "Unused/Unsupported Cloud Regions",
+  "card_tier": "base",
+  "official_description": "Adversaries may create cloud instances in unused geographic service regions in order to evade detection. Access is usually obtained through compromising accounts used to manage cloud infrastructure.\n\nCloud service providers often provide infrastructure throughout the world in order to improve performance, provide redundancy, and allow customers to meet compliance requirements. Oftentimes, a customer will only use a subset of the available regions and may not actively monitor other regions. If an adversary creates resources in an unused region, they may be able to operate undetected.\n\nA variation on this behavior takes advantage of differences in functionality across cloud regions. An adversary could utilize regions which do not support advanced detection services in order to avoid detection of their activity.\n\nAn example of adversary use of unused AWS regions is to mine cryptocurrency through [Resource Hijacking](https://attack.mitre.org/techniques/T1496), which can cost organizations substantial amounts of money over time depending on the processing power used.(Citation: CloudSploit - Unused AWS Regions)",
+  "core_behavior": "Adversaries may create cloud instances in unused geographic service regions in order to evade detection.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1535 (Unused/Unsupported Cloud Regions)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may create cloud instances in unused geographic service regions in order to evade detection.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may create cloud instances in unused geographic service regions in order to evade detection.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1535 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能在未使用的地理服务区域创建云实例，以逃避检测。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "创建云实例",
+        "source_quote": "create cloud instances"
+      },
+      {
+        "value": "创建资源",
+        "source_quote": "creates resources"
+      },
+      {
+        "value": "利用不支持高级检测服务的区域",
+        "source_quote": "utilize regions which do not support advanced detection services"
+      },
+      {
+        "value": "通过破坏用于管理云基础设施的账户来获取访问权限",
+        "source_quote": "compromising accounts used to manage cloud infrastructure"
+      }
+    ],
+    "objects": [
+      {
+        "value": "云实例",
+        "source_quote": "cloud instances"
+      },
+      {
+        "value": "未使用的地理服务区域",
+        "source_quote": "unused geographic service regions"
+      },
+      {
+        "value": "资源",
+        "source_quote": "resources"
+      },
+      {
+        "value": "用于管理云基础设施的账户",
+        "source_quote": "accounts used to manage cloud infrastructure"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "逃避检测",
+        "source_quote": "in order to evade detection"
+      },
+      {
+        "value": "避免检测其活动",
+        "source_quote": "in order to avoid detection of their activity"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:06:36.840191+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

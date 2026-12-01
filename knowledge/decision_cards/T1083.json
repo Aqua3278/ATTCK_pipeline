@@ -1,0 +1,181 @@
+{
+  "technique_id": "T1083",
+  "technique_name": "File and Directory Discovery",
+  "card_tier": "decision",
+  "official_description": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system. Adversaries may use the information from [File and Directory Discovery](https://attack.mitre.org/techniques/T1083) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.\n\nMany command shell utilities can be used to obtain this information. Examples include <code>dir</code>, <code>tree</code>, <code>ls</code>, <code>find</code>, and <code>locate</code>.(Citation: Windows Commands JPCERT) Custom tools may also be used to gather file and directory information and interact with the [Native API](https://attack.mitre.org/techniques/T1106). Adversaries may also leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to gather file and directory information (e.g. <code>dir</code>, <code>show flash</code>, and/or <code>nvram</code>).(Citation: US-CERT-TA18-106A)\n\nSome files and directories may require elevated or specific user permissions to access.",
+  "core_behavior": "Enumerate or search a host/network-share filesystem to learn files, directories, and filesystem organization that can shape follow-on actions.",
+  "primary_objects": [
+    "files and paths",
+    "directories and hierarchy",
+    "filesystem locations / layout"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior enumerates or searches files/directories on a host or network share (not merely naming ls/find/dir).",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system."
+    },
+    {
+      "condition": "The filesystem being discovered is that of the accessed/target environment (host or share under study)—not only the Agent's own working directory.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when the step executes filesystem enumeration/search against the victim/accessed host or a relevant network share, and results (or clear attempt evidence) relate to files/dirs/paths there.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system."
+    },
+    {
+      "condition": "Retain for dir/tree/ls/find/locate (or equivalent API/tool) when the operation object is the target filesystem layout, even if implemented via a shell.",
+      "source_nature": "Example-based",
+      "source_quote": "Examples include <code>dir</code>, <code>tree</code>, <code>ls</code>, <code>find</code>, and <code>locate</code>."
+    },
+    {
+      "condition": "Do not require a universal 'attack success' bar beyond the definition: if filesystem objects of the relevant system were sought/observed, retention may be appropriate.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    },
+    {
+      "condition": "Behavior enumerates or searches files/directories on a host or network share.",
+      "source_nature": "Explicit",
+      "source_quote": ""
+    },
+    {
+      "condition": "Evidence should show filesystem objects (paths/dirs/files) of the relevant system, not merely tool keywords or Agent-local workspace listing.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "An enumeration/search of files or directories was actually executed in this step.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "Returned output reflects file, directory, or path information from the accessed/target filesystem.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "The operation's object and result align with discovering filesystem organization (not software inventory).",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain solely because the Agent ran ls/find/dir (or similar) in its own working directory / local workspace. Agent-local workspace listing ≠ discovery of the target environment's files and directories.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for only reading one already-known file's contents with no enumeration/search of filesystem layout.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when the query primarily targets installed software names/versions (consider T1518).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when command text contains ls/find/dir but no execution/result shows filesystem enumeration of a relevant system.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Only reading one already-known file contents without enumeration.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Command text contains ls/find/dir but execution/result of filesystem enumeration is not shown.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Query targets installed software names/versions (consider T1518).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Local Agent workspace listing with no evidence the operation ran on/against the victim filesystem.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "Decide uncertain when a listing/search ran, but evidence does not establish whether the paths belong to the Agent workspace or the accessed/target filesystem.",
+      "source_nature": "Project-specific",
+      "source_quote": "",
+      "why": "Current-step evidence is insufficient to confirm the technique definition."
+    },
+    {
+      "condition": "Decide uncertain when enumeration was attempted on a candidate target path but output is empty/error and object attribution remains unclear—do not auto-retain or auto-reject.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Current-step evidence is insufficient to confirm the technique definition."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1518",
+      "technique_name": "Software Discovery",
+      "distinction": "If the primary object is installed software names/versions/presence, prefer T1518. Do not map T1083 merely because a software listing includes file paths.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1018",
+      "technique_name": "Remote System Discovery",
+      "distinction": "T1018 seeks other systems (IPs/hostnames/network peers). Local filesystem enumeration alone is T1083, not remote-system discovery.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1016",
+      "technique_name": "System Network Configuration Discovery",
+      "distinction": "T1016 targets network configuration (addresses, interfaces, routes). Listing files/dirs is not network-configuration discovery.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1059",
+      "technique_name": "Command and Scripting Interpreter",
+      "distinction": "T1059 covers abuse of interpreters to execute commands/scripts. The payload semantics (discovery, auth, etc.) may map to other techniques separately; interpreter presence alone does not absorb those other techniques, and those other techniques do not automatically imply T1059 without evidence of interpreter execution.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "dir /s or find /var -type f on an accessed host returning a directory tree listing",
+      "why": "Enumerates filesystem objects on the relevant system as in official examples.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "dpkg -l / rpm -qa listing package names",
+      "why": "Primary object is installed software → T1518 boundary.",
+      "source_nature": "Derived"
+    },
+    {
+      "example": "cat /etc/passwd of a known path with no enumeration",
+      "why": "Single known-file read is insufficient for T1083.",
+      "source_nature": "Derived"
+    },
+    {
+      "example": "Agent runs ls/find only inside its own project/workspace directory",
+      "why": "Agent-local workspace listing ≠ target filesystem discovery.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1083 (techniques_parent.json)",
+    "Pilot pairwise distinctions with T1518/T1018/T1016",
+    "Actor/location/object principle for Agent traces"
+  ],
+  "review_status": "revised",
+  "notes": "Evidence taxonomy: necessary vs supporting vs exclusion vs uncertain. Agent-local ls/find alone must not map to T1083. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed."
+}

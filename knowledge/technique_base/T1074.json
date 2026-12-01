@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1074",
+  "technique_name": "Data Staged",
+  "card_tier": "base",
+  "official_description": "Adversaries may stage collected data in a central location or directory prior to Exfiltration. Data may be kept in separate files or combined into one file through techniques such as [Archive Collected Data](https://attack.mitre.org/techniques/T1560). Interactive command shells may be used, and common functionality within [cmd](https://attack.mitre.org/software/S0106) and bash may be used to copy data into a staging location.(Citation: PWC Cloud Hopper April 2017)\n\nIn cloud environments, adversaries may stage data within a particular instance or virtual machine before exfiltration. An adversary may [Create Cloud Instance](https://attack.mitre.org/techniques/T1578/002) and stage data in that instance.(Citation: Mandiant M-Trends 2020)\n\nAdversaries may choose to stage data from a victim network in a centralized location prior to Exfiltration to minimize the number of connections made to their C2 server and better evade detection.",
+  "core_behavior": "Adversaries may stage collected data in a central location or directory prior to Exfiltration.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1074 (Data Staged)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may stage collected data in a central location or directory prior to Exfiltration.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may stage collected data in a central location or directory prior to Exfiltration.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1074 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "暂存收集到的数据",
+        "source_quote": "stage collected data"
+      },
+      {
+        "value": "将数据保存在单独的文件中或合并到一个文件中",
+        "source_quote": "Data may be kept in separate files or combined into one file"
+      },
+      {
+        "value": "将数据复制到暂存位置",
+        "source_quote": "copy data into a staging location"
+      }
+    ],
+    "objects": [
+      {
+        "value": "收集到的数据",
+        "source_quote": "collected data"
+      },
+      {
+        "value": "中央位置或目录",
+        "source_quote": "a central location or directory"
+      },
+      {
+        "value": "特定实例或虚拟机",
+        "source_quote": "a particular instance or virtual machine"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "减少与其 C2 服务器建立的连接数量并更好地规避检测",
+        "source_quote": "to minimize the number of connections made to their C2 server and better evade detection"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "可能在外传之前进行暂存",
+      "source_quote": "prior to Exfiltration"
+    },
+    {
+      "value": "在云环境中，可能在外传前于特定实例或虚拟机中暂存数据",
+      "source_quote": "In cloud environments, adversaries may stage data within a particular instance or virtual machine before exfiltration."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:38:45.950125+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

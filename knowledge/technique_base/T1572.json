@@ -1,0 +1,115 @@
+{
+  "technique_id": "T1572",
+  "technique_name": "Protocol Tunneling",
+  "card_tier": "base",
+  "official_description": "Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems. Tunneling involves explicitly encapsulating a protocol within another. This behavior may conceal malicious traffic by blending in with existing traffic and/or provide an outer layer of encryption (similar to a VPN). Tunneling could also enable routing of network packets that would otherwise not reach their intended destination, such as SMB, RDP, or other traffic that would be filtered by network appliances or not routed over the Internet. \n\nThere are various means to encapsulate a protocol within another protocol. For example, adversaries may perform SSH tunneling (also known as SSH port forwarding), which involves forwarding arbitrary data over an encrypted SSH tunnel.(Citation: SSH Tunneling)(Citation: Sygnia Abyss Locker 2025) \n\n[Protocol Tunneling](https://attack.mitre.org/techniques/T1572) may also be abused by adversaries during [Dynamic Resolution](https://attack.mitre.org/techniques/T1568). Known as DNS over HTTPS (DoH), queries to resolve C2 infrastructure may be encapsulated within encrypted HTTPS packets.(Citation: BleepingComp Godlua JUL19) \n\nAdversaries may also leverage [Protocol Tunneling](https://attack.mitre.org/techniques/T1572) in conjunction with [Proxy](https://attack.mitre.org/techniques/T1090) and/or [Protocol or Service Impersonation](https://attack.mitre.org/techniques/T1001/003) to further conceal C2 communications and infrastructure. ",
+  "core_behavior": "Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1572 (Protocol Tunneling)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1572 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手将网络通信封装在另一种协议中，以规避检测或网络过滤，或访问原本无法到达的系统。此行为也可能通过混入现有流量来隐藏恶意流量，或使原本无法到达目的地的网络数据包能够路由到达。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "隧道传输网络通信",
+        "source_quote": "tunnel network communications"
+      },
+      {
+        "value": "将一种协议封装在另一种协议中",
+        "source_quote": "explicitly encapsulating a protocol within another"
+      },
+      {
+        "value": "转发任意数据",
+        "source_quote": "forwarding arbitrary data over an encrypted SSH tunnel"
+      },
+      {
+        "value": "路由网络数据包",
+        "source_quote": "routing of network packets"
+      }
+    ],
+    "objects": [
+      {
+        "value": "网络通信",
+        "source_quote": "network communications"
+      },
+      {
+        "value": "协议",
+        "source_quote": "a protocol within another"
+      },
+      {
+        "value": "网络数据包",
+        "source_quote": "network packets"
+      },
+      {
+        "value": "C2 infrastructure 的解析查询",
+        "source_quote": "queries to resolve C2 infrastructure"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "规避检测或网络过滤",
+        "source_quote": "to avoid detection/network filtering"
+      },
+      {
+        "value": "访问原本无法到达的系统",
+        "source_quote": "enable access to otherwise unreachable systems"
+      },
+      {
+        "value": "通过混入现有流量隐藏恶意流量",
+        "source_quote": "conceal malicious traffic by blending in with existing traffic"
+      },
+      {
+        "value": "使原本无法到达预期目的地的数据包能够路由到达",
+        "source_quote": "enable routing of network packets that would otherwise not reach their intended destination"
+      },
+      {
+        "value": "进一步隐藏 C2 通信和基础设施",
+        "source_quote": "to further conceal C2 communications and infrastructure"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "隧道传输涉及明确地将一种协议封装在另一种协议中。",
+      "source_quote": "Tunneling involves explicitly encapsulating a protocol within another."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:15:09.275495+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

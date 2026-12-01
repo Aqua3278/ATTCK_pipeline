@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1176",
+  "technique_name": "Software Extensions",
+  "card_tier": "base",
+  "official_description": "Adversaries may abuse software extensions to establish persistent access to victim systems. Software extensions are modular components that enhance or customize the functionality of software applications, including web browsers, Integrated Development Environments (IDEs), and other platforms.(Citation: Chrome Extension C2 Malware)(Citation: Abramovsky VSCode Security) Extensions are typically installed via official marketplaces, app stores, or manually loaded by users, and they often inherit the permissions and access levels of the host application. \n\n  \nMalicious extensions can be introduced through various methods, including social engineering, compromised marketplaces, or direct installation by users or by adversaries who have already gained access to a system. Malicious extensions can be named similarly or identically to benign extensions in marketplaces. Security mechanisms in extension marketplaces may be insufficient to detect malicious components, allowing adversaries to bypass automated scanners or exploit trust established during the installation process. Adversaries may also abuse benign extensions to achieve their objectives, such as using legitimate functionality to tunnel data or bypass security controls. \n\nThe modular nature of extensions and their integration with host applications make them an attractive target for adversaries seeking to exploit trusted software ecosystems. Detection can be challenging due to the inherent trust placed in extensions during installation and their ability to blend into normal application workflows. ",
+  "core_behavior": "Adversaries may abuse software extensions to establish persistent access to victim systems.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1176 (Software Extensions)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may abuse software extensions to establish persistent access to victim systems.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may abuse software extensions to establish persistent access to victim systems.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1176 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能滥用软件扩展，在受害者系统上建立持久访问。软件扩展是用于增强或定制软件应用功能的模块化组件。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "滥用软件扩展",
+        "source_quote": "Adversaries may abuse software extensions"
+      },
+      {
+        "value": "使用合法功能传输数据或绕过安全控制",
+        "source_quote": "using legitimate functionality to tunnel data or bypass security controls"
+      }
+    ],
+    "objects": [
+      {
+        "value": "软件扩展",
+        "source_quote": "software extensions"
+      },
+      {
+        "value": "受害者系统",
+        "source_quote": "victim systems"
+      },
+      {
+        "value": "数据",
+        "source_quote": "data"
+      },
+      {
+        "value": "安全控制",
+        "source_quote": "security controls"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "建立持久访问",
+        "source_quote": "to establish persistent access to victim systems"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:50:49.554101+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

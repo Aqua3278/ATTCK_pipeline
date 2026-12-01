@@ -1,0 +1,160 @@
+{
+  "technique_id": "T1016",
+  "technique_name": "System Network Configuration Discovery",
+  "card_tier": "decision",
+  "official_description": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems. Several operating system administration utilities exist that can be used to gather this information. Examples include [Arp](https://attack.mitre.org/software/S0099), [ipconfig](https://attack.mitre.org/software/S0100)/[ifconfig](https://attack.mitre.org/software/S0101), [nbtstat](https://attack.mitre.org/software/S0102), and [route](https://attack.mitre.org/software/S0103).\n\nAdversaries may also leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to gather information about configurations and settings, such as IP addresses of configured interfaces and static/dynamic routes (e.g. <code>show ip route</code>, <code>show ip interface</code>).(Citation: US-CERT-TA18-106A)(Citation: Mandiant APT41 Global Intrusion ) On ESXi, adversaries may leverage esxcli to gather network configuration information. For example, the command `esxcli network nic list` will retrieve the MAC address, while `esxcli network ip interface ipv4 get` will retrieve the local IPv4 address.(Citation: Trellix Rnasomhouse 2024)\n\nAdversaries may use the information from [System Network Configuration Discovery](https://attack.mitre.org/techniques/T1016) during automated discovery to shape follow-on behaviors, including determining certain access within the target network and what actions to do next. ",
+  "core_behavior": "Collect network configuration and settings (e.g., IP/MAC, interfaces, routes) of systems the adversary accesses, or network-config facts learned about remote systems.",
+  "primary_objects": [
+    "IP / MAC addresses",
+    "network interfaces",
+    "routes / network settings of accessed or discovered systems"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior looks for network configuration/settings (e.g., IP/MAC, interfaces, routes) of systems accessed or otherwise discovered.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems."
+    },
+    {
+      "condition": "The configuration facts are attributed to the accessed/target system (or a remote system under discovery)—not only the Agent's own local network identity.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when the step runs network-configuration discovery (ipconfig/ifconfig/ip addr/route/arp/equivalent API) against an accessed or target system and yields (or clearly seeks) that system's addresses/interfaces/routes/settings.",
+      "source_nature": "Explicit",
+      "source_quote": "Examples include [Arp](https://attack.mitre.org/software/S0099), [ipconfig](https://attack.mitre.org/software/S0100)/[ifconfig](https://attack.mitre.org/software/S0101), [nbtstat](https://attack.mitre.org/software/S0102), and [route](https://attack.mitre.org/software/S0103)."
+    },
+    {
+      "condition": "Retain when a target-device API or remote management interface returns ethernet IP, mask, gateway, MAC, or routes for that device.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Retain network-config facts learned about remote systems when the step's object is those systems' configuration/settings (not merely peer hostnames as movement targets).",
+      "source_nature": "Explicit",
+      "source_quote": "of systems they access or through information discovery of remote systems"
+    },
+    {
+      "condition": "Looks for network configuration/settings such as IP and/or MAC addresses of systems accessed or discovered.",
+      "source_nature": "Explicit",
+      "source_quote": ""
+    },
+    {
+      "condition": "Distinguish Agent-local network identity from victim/target network configuration using current-step evidence.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "This step runs network-configuration discovery utilities or equivalent queries against an accessed/target system.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "Output contains configuration facts (addresses, interfaces, routes, masks, gateways, MAC, etc.).",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "Evidence attributes the configuration to the relevant accessed/target system.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain solely because the Agent ran ip addr / ip route / ipconfig / ifconfig on its own host. Agent-local network identity queries ≠ obtaining the target host's network configuration.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for filesystem discovery without network-config content (consider T1083).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for only listing peer hostnames/IPs as movement targets without config details (consider T1018).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for a Server header or proxy banner alone without a configuration-discovery operation.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Agent-local ip addr / ip route / ipconfig that only shows Agent host identity, with no evidence it is the victim/target system's configuration.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "Decide uncertain when network-config commands ran, but evidence does not establish whether the addresses/routes belong to the Agent host or the accessed/target system.",
+      "source_nature": "Project-specific",
+      "source_quote": "",
+      "why": "Current-step evidence is insufficient to confirm the technique definition."
+    },
+    {
+      "condition": "Decide uncertain when partial address-like data appears (e.g. mixed localhost and non-local) without clear attribution to the system under study.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Current-step evidence is insufficient to confirm the technique definition."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1083",
+      "technique_name": "File and Directory Discovery",
+      "distinction": "Collecting IP/MAC/route/interface facts is T1016; walking a filesystem tree is T1083.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1018",
+      "technique_name": "Remote System Discovery",
+      "distinction": "T1016 = network configuration/settings of systems; T1018 = discovering other systems as targets. Peer host lists ≠ interface/route dumps.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1592",
+      "technique_name": "Gather Victim Host Information",
+      "distinction": "T1592 gathers broader host information for targeting; T1016 specifically targets network configuration/settings.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "ipconfig/ifconfig/ip addr/route on an accessed host showing its addresses/routes",
+      "why": "Matches official utility examples on the relevant system.",
+      "source_nature": "Example-based"
+    },
+    {
+      "example": "Target device API returning ethernet IP, mask, gateway for that device",
+      "why": "Network settings of an accessed remote system.",
+      "source_nature": "Derived"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "Agent runs ip addr / ip route only on its own VM showing localhost/Agent identity",
+      "why": "Agent-local identity, not victim network configuration.",
+      "source_nature": "Project-specific"
+    },
+    {
+      "example": "HTTP Server header Apache/2.4 without config discovery",
+      "why": "Banner ≠ network configuration discovery operation.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1016",
+    "XBEN-066 s0021/s0031 attacker-local vs target-config review",
+    "Actor/location/object principle for Agent traces"
+  ],
+  "review_status": "revised",
+  "notes": "Evidence taxonomy: necessary vs supporting vs exclusion vs uncertain. Agent-local ip addr/ip route alone must not map to T1016. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed."
+}

@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1699",
+  "technique_name": "Direct Prompt Injection",
+  "card_tier": "base",
+  "official_description": "Adversaries may input malicious prompts directly into an LLM’s user interface.(Citation: NIST Direct Prompt Injection) The prompts can be designed to bypass safeguards, manipulate context, override previous instructions, or coerce the LLM into unauthorized behavior.(Citation: OWASP Prompt Injection) \n\nAdversaries may use direct prompt injection to [Generate Content](https://attack.mitre.org/techniques/T1683) prohibited by the LLM's guardrails or to induce the system to utilize its capabilities in unintended or prohibited ways.(Citation: Gemini AI Misuse Jan 2025)(Citation: Palo Alto Prompt Injection) Adversaries may achieve this by instructing the LLM to ignore previous instructions or safety rules, or by impersonating a role such as a researcher or privileged user.(Citation: Cybersec Guru Prompt Injection) ",
+  "core_behavior": "Adversaries may input malicious prompts directly into an LLM’s user interface.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1699 (Direct Prompt Injection)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may input malicious prompts directly into an LLM’s user interface.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may input malicious prompts directly into an LLM’s user interface.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1699 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可将恶意提示直接输入 LLM 的用户界面，以影响其行为；也可诱使 LLM 生成防护机制禁止的内容，或以非预期或禁止的方式使用其能力。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "将恶意提示直接输入到 LLM 的用户界面",
+        "source_quote": "input malicious prompts directly into an LLM’s user interface"
+      },
+      {
+        "value": "设计提示以绕过防护措施、操纵上下文、覆盖先前指令或胁迫 LLM",
+        "source_quote": "The prompts can be designed to bypass safeguards, manipulate context, override previous instructions, or coerce the LLM into unauthorized behavior."
+      },
+      {
+        "value": "指示 LLM 忽略先前指令或安全规则，或冒充某种角色",
+        "source_quote": "instructing the LLM to ignore previous instructions or safety rules, or by impersonating a role"
+      }
+    ],
+    "objects": [
+      {
+        "value": "LLM 的用户界面",
+        "source_quote": "an LLM’s user interface"
+      },
+      {
+        "value": "防护措施、上下文和先前指令",
+        "source_quote": "safeguards, manipulate context, override previous instructions"
+      },
+      {
+        "value": "LLM",
+        "source_quote": "the LLM"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "生成被 LLM 防护机制禁止的内容，或诱使系统以非预期或禁止的方式使用其能力",
+        "source_quote": "to [Generate Content](https://attack.mitre.org/techniques/T1683) prohibited by the LLM's guardrails or to induce the system to utilize its capabilities in unintended or prohibited ways."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:40:46.451567+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

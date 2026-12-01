@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1530",
+  "technique_name": "Data from Cloud Storage",
+  "card_tier": "base",
+  "official_description": "Adversaries may access data from cloud storage.\n\nMany IaaS providers offer solutions for online data object storage such as Amazon S3, Azure Storage, and Google Cloud Storage. Similarly, SaaS enterprise platforms such as Office 365 and Google Workspace provide cloud-based document storage to users through services such as OneDrive and Google Drive, while SaaS application providers such as Slack, Confluence, Salesforce, and Dropbox may provide cloud storage solutions as a peripheral or primary use case of their platform. \n\nIn some cases, as with IaaS-based cloud storage, there exists no overarching application (such as SQL or Elasticsearch) with which to interact with the stored objects: instead, data from these solutions is retrieved directly though the [Cloud API](https://attack.mitre.org/techniques/T1059/009). In SaaS applications, adversaries may be able to collect this data directly from APIs or backend cloud storage objects, rather than through their front-end application or interface (i.e., [Data from Information Repositories](https://attack.mitre.org/techniques/T1213)). \n\nAdversaries may collect sensitive data from these cloud storage solutions. Providers typically offer security guides to help end users configure systems, though misconfigurations are a common problem.(Citation: Amazon S3 Security, 2019)(Citation: Microsoft Azure Storage Security, 2019)(Citation: Google Cloud Storage Best Practices, 2019) There have been numerous incidents where cloud storage has been improperly secured, typically by unintentionally allowing public access to unauthenticated users, overly-broad access by all users, or even access for any anonymous person outside the control of the Identity Access Management system without even needing basic user permissions.\n\nThis open access may expose various types of sensitive data, such as credit cards, personally identifiable information, or medical records.(Citation: Trend Micro S3 Exposed PII, 2017)(Citation: Wired Magecart S3 Buckets, 2019)(Citation: HIPAA Journal S3 Breach, 2017)(Citation: Rclone-mega-extortion_05_2021)\n\nAdversaries may also obtain then abuse leaked credentials from source repositories, logs, or other means as a way to gain access to cloud storage objects.",
+  "core_behavior": "Adversaries may access data from cloud storage.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1530 (Data from Cloud Storage)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may access data from cloud storage.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may access data from cloud storage.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1530 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能访问云存储中的数据。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "访问",
+        "source_quote": "Adversaries may access data from cloud storage."
+      },
+      {
+        "value": "检索",
+        "source_quote": "data from these solutions is retrieved directly though the [Cloud API](https://attack.mitre.org/techniques/T1059/009)."
+      },
+      {
+        "value": "收集",
+        "source_quote": "Adversaries may collect sensitive data from these cloud storage solutions."
+      },
+      {
+        "value": "获取",
+        "source_quote": "Adversaries may also obtain then abuse leaked credentials"
+      },
+      {
+        "value": "滥用",
+        "source_quote": "obtain then abuse leaked credentials"
+      }
+    ],
+    "objects": [
+      {
+        "value": "云存储中的数据",
+        "source_quote": "data from cloud storage"
+      },
+      {
+        "value": "存储对象",
+        "source_quote": "the stored objects"
+      },
+      {
+        "value": "敏感数据",
+        "source_quote": "sensitive data from these cloud storage solutions"
+      },
+      {
+        "value": "泄露的凭据",
+        "source_quote": "leaked credentials"
+      },
+      {
+        "value": "云存储对象",
+        "source_quote": "cloud storage objects"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "作为获取云存储对象访问权限的一种方式",
+        "source_quote": "as a way to gain access to cloud storage objects."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:05:32.050467+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

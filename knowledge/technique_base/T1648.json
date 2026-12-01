@@ -1,0 +1,118 @@
+{
+  "technique_id": "T1648",
+  "technique_name": "Serverless Execution",
+  "card_tier": "base",
+  "official_description": "Adversaries may abuse serverless computing, integration, and automation services to execute arbitrary code in cloud environments. Many cloud providers offer a variety of serverless resources, including compute engines, application integration services, and web servers. \n\nAdversaries may abuse these resources in various ways as a means of executing arbitrary commands. For example, adversaries may use serverless functions to execute malicious code, such as crypto-mining malware (i.e. [Resource Hijacking](https://attack.mitre.org/techniques/T1496)).(Citation: Cado Security Denonia) Adversaries may also create functions that enable further compromise of the cloud environment. For example, an adversary may use the `IAM:PassRole` permission in AWS or the `iam.serviceAccounts.actAs` permission in Google Cloud to add [Additional Cloud Roles](https://attack.mitre.org/techniques/T1098/003) to a serverless cloud function, which may then be able to perform actions the original user cannot.(Citation: Rhino Security Labs AWS Privilege Escalation)(Citation: Rhingo Security Labs GCP Privilege Escalation)\n\nServerless functions can also be invoked in response to cloud events (i.e. [Event Triggered Execution](https://attack.mitre.org/techniques/T1546)), potentially enabling persistent execution over time. For example, in AWS environments, an adversary may create a Lambda function that automatically adds [Additional Cloud Credentials](https://attack.mitre.org/techniques/T1098/001) to a user and a corresponding CloudWatch events rule that invokes that function whenever a new user is created.(Citation: Backdooring an AWS account) This is also possible in many cloud-based office application suites. For example, in Microsoft 365 environments, an adversary may create a Power Automate workflow that forwards all emails a user receives or creates anonymous sharing links whenever a user is granted access to a document in SharePoint.(Citation: Varonis Power Automate Data Exfiltration)(Citation: Microsoft DART Case Report 001) In Google Workspace environments, they may instead create an Apps Script that exfiltrates a user's data when they open a file.(Citation: Cloud Hack Tricks GWS Apps Script)(Citation: OWN-CERT Google App Script 2024)",
+  "core_behavior": "Adversaries may abuse serverless computing, integration, and automation services to execute arbitrary code in cloud environments.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1648 (Serverless Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may abuse serverless computing, integration, and automation services to execute arbitrary code in cloud environments.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may abuse serverless computing, integration, and automation services to execute arbitrary code in cloud environments.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1648 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可滥用无服务器计算、集成和自动化服务，在云环境中执行任意代码。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "滥用无服务器资源",
+        "source_quote": "Adversaries may abuse these resources in various ways"
+      },
+      {
+        "value": "使用无服务器函数执行恶意代码",
+        "source_quote": "adversaries may use serverless functions to execute malicious code"
+      },
+      {
+        "value": "创建能够进一步危害云环境的函数",
+        "source_quote": "Adversaries may also create functions that enable further compromise of the cloud environment."
+      },
+      {
+        "value": "创建会响应云事件而被调用的函数",
+        "source_quote": "Serverless functions can also be invoked in response to cloud events"
+      },
+      {
+        "value": "创建自动向用户添加额外云凭证的 Lambda 函数",
+        "source_quote": "an adversary may create a Lambda function that automatically adds [Additional Cloud Credentials](https://attack.mitre.org/techniques/T1098/001) to a user"
+      },
+      {
+        "value": "创建在用户获得 SharePoint 文档访问权限时转发其所有邮件的 Power Automate 工作流",
+        "source_quote": "an adversary may create a Power Automate workflow that forwards all emails a user receives"
+      },
+      {
+        "value": "创建在用户打开文件时外传其数据的 Apps Script",
+        "source_quote": "create an Apps Script that exfiltrates a user's data when they open a file."
+      }
+    ],
+    "objects": [
+      {
+        "value": "无服务器计算、集成和自动化服务",
+        "source_quote": "serverless computing, integration, and automation services"
+      },
+      {
+        "value": "任意代码",
+        "source_quote": "arbitrary code"
+      },
+      {
+        "value": "无服务器资源",
+        "source_quote": "these resources"
+      },
+      {
+        "value": "无服务器函数",
+        "source_quote": "serverless functions"
+      },
+      {
+        "value": "云事件",
+        "source_quote": "cloud events"
+      },
+      {
+        "value": "用户的数据",
+        "source_quote": "a user's data"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "作为执行任意命令的手段",
+        "source_quote": "as a means of executing arbitrary commands."
+      },
+      {
+        "value": "可能使执行随时间持续",
+        "source_quote": "potentially enabling persistent execution over time."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:27:13.165543+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

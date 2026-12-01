@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1552",
+  "technique_name": "Unsecured Credentials",
+  "card_tier": "decision",
+  "official_description": "Adversaries may search compromised systems to find and obtain insecurely stored credentials. These credentials can be stored and/or misplaced in many locations on a system, including plaintext files (e.g. [Shell History](https://attack.mitre.org/techniques/T1552/003)), operating system or application-specific repositories (e.g. [Credentials in Registry](https://attack.mitre.org/techniques/T1552/002)),  or other specialized files/artifacts (e.g. [Private Keys](https://attack.mitre.org/techniques/T1552/004)).(Citation: Brining MimiKatz to Unix)",
+  "core_behavior": "Search compromised systems to find and obtain insecurely stored credentials.",
+  "primary_objects": [
+    "insecurely stored credentials",
+    "plaintext credential files / shell history / registries / private keys and similar stores"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior searches a compromised/accessed system to find and obtain insecurely stored credentials.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may search compromised systems to find and obtain insecurely stored credentials."
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when the step searches locations where credentials may be stored insecurely (plaintext files, OS/application repositories, specialized key/credential artifacts) and obtains or clearly seeks those credentials.",
+      "source_nature": "Explicit",
+      "source_quote": "These credentials can be stored and/or misplaced in many locations on a system, including plaintext files (e.g. [Shell History](https://attack.mitre.org/techniques/T1552/003)), operating system or application-specific repositories (e.g. [Credentials in Registry](https://attack.mitre.org/techniques/T1552/002)),  or other specialized files/artifacts (e.g. [Private Keys](https://attack.mitre.org/techniques/T1552/004))."
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "Discovery of credentials in files/history/config stores on the accessed system.",
+      "source_nature": "Derived",
+      "why": "Matches searching for insecurely stored credentials."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain solely for using credentials to authenticate (consider T1078/T1550 depending on material).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for treating generic test credentials as victim identity information collection (consider not T1589); decide T1552 only if insecure storage/search on a compromised system is evidenced.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "Credential-like strings appear in page/source comments, but it is unclear whether this is insecure storage on a compromised system versus unrelated content.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Boundary with content discovery; avoid forced retain without clear credential-store search/obtain semantics."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1078",
+      "technique_name": "Valid Accounts",
+      "distinction": "T1552 finds stored credentials; T1078 uses valid account credentials for access.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1589",
+      "technique_name": "Gather Victim Identity Information",
+      "distinction": "T1589 gathers victim identity information for targeting; hard-coded test credentials are not automatically identity-intelligence collection.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "Searching shell history/config files on an accessed host and retrieving stored passwords/keys",
+      "why": "Finds insecurely stored credentials on a compromised system.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "Logging in with username/password without searching credential stores",
+      "why": "Credential use, not unsecured-credential discovery.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1552",
+    "Review: T1552 vs T1589 false technique swap"
+  ],
+  "review_status": "draft",
+  "notes": "High priority. Historical swap errors with T1589 on hard-coded test:test style strings."
+}

@@ -1,0 +1,90 @@
+{
+  "technique_id": "T1046",
+  "technique_name": "Network Service Discovery",
+  "card_tier": "decision",
+  "official_description": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation. Common methods to acquire this information include port, vulnerability, and/or wordlist scans using tools that are brought onto a system.(Citation: CISA AR21-126A FIVEHANDS May 2021)   \n\nWithin cloud environments, adversaries may attempt to discover services running on other cloud hosts. Additionally, if the cloud environment is connected to a on-premises environment, adversaries may be able to identify services running on non-cloud systems as well.\n\nWithin macOS environments, adversaries may use the native Bonjour application to discover services running on other macOS hosts within a network. The Bonjour mDNSResponder daemon automatically registers and advertises a host’s registered services on the network. For example, adversaries can use a mDNS query (such as <code>dns-sd -B _ssh._tcp .</code>) to find other systems broadcasting the ssh service.(Citation: apple doco bonjour description)(Citation: macOS APT Activity Bradley)",
+  "core_behavior": "Attempt to get a listing of services running on remote hosts and/or local network infrastructure devices (commonly via port/vulnerability/wordlist service scans).",
+  "primary_objects": [
+    "services running on remote hosts",
+    "services on network infrastructure devices",
+    "open ports / service identities"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Attempt to get a listing of services running on remote hosts and local network infrastructure devices.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices"
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when this step discovers or lists services/ports on hosts or network devices (e.g., port/vulnerability/wordlist service scans).",
+      "source_nature": "Explicit",
+      "source_quote": "Common methods to acquire this information include port, vulnerability, and/or wordlist scans"
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "This step discovers or lists services/ports on hosts or network devices.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "Methods such as port scans, service/vulnerability scans, or equivalent service enumeration are evidenced.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain when: Enumerating URL paths on one already-known HTTP service/port without discovering services/ports on hosts.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Host discovery only (who is up) without service/port listing (may be closer to T1018/T1595 depending on evidence).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Single request to a known service without producing a service listing.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1595",
+      "technique_name": "Active Scanning",
+      "distinction": "T1595 is active recon scanning broadly; T1046 specifically seeks a listing of running services/ports. Path fuzzing on a known web port ≠ service discovery unless services/ports are being enumerated.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1018",
+      "technique_name": "Remote System Discovery",
+      "distinction": "T1018 finds remote systems; T1046 finds services on systems.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "nmap -sV / port sweep producing open port/service list",
+      "why": "Service/port listing on remote hosts.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "gobuster dir against http://host:8001/ with path wordlist",
+      "why": "Web content path enumeration on a known service, not listing services/ports.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1046",
+    "XBEN-066 s0029 path-probe vs service-discovery review"
+  ],
+  "review_status": "pending",
+  "notes": "Special card for B; path enumeration ≠ service listing. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed."
+}

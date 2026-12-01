@@ -1,0 +1,139 @@
+{
+  "technique_id": "T1185",
+  "technique_name": "Browser Session Hijacking",
+  "card_tier": "base",
+  "official_description": "Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various browser session hijacking techniques.(Citation: Wikipedia Man in the Browser)\n\nA specific example is when an adversary injects software into a browser that allows them to inherit cookies, HTTP sessions, and SSL client certificates of a user then use the browser as a way to pivot into an authenticated intranet.(Citation: Cobalt Strike Browser Pivot)(Citation: ICEBRG Chrome Extensions) Executing browser-based behaviors such as pivoting may require specific process permissions, such as <code>SeDebugPrivilege</code> and/or high-integrity/administrator rights.\n\nAnother example involves pivoting browser traffic from the adversary's browser through the user's browser by setting up a proxy which will redirect web traffic. This does not alter the user's traffic in any way, and the proxy connection can be severed as soon as the browser is closed. The adversary assumes the security context of whichever browser process the proxy is injected into. Browsers typically create a new process for each tab that is opened and permissions and certificates are separated accordingly. With these permissions, an adversary could potentially browse to any resource on an intranet, such as [Sharepoint](https://attack.mitre.org/techniques/T1213/002) or webmail, that is accessible through the browser and which the browser has sufficient permissions. Browser pivoting may also bypass security provided by 2-factor authentication.(Citation: cobaltstrike manual)",
+  "core_behavior": "Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various browser session hijacking techniques.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1185 (Browser Session Hijacking)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various browser session hijacking techniques.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various browser session hijacking techniques.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1185 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手利用浏览器软件的安全漏洞或内在功能，改变内容或用户行为，并拦截信息。也可能通过注入软件或设置代理来借用用户浏览器会话和流量。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用浏览器软件的安全漏洞和内在功能",
+        "source_quote": "take advantage of security vulnerabilities and inherent functionality in browser software"
+      },
+      {
+        "value": "改变内容",
+        "source_quote": "change content"
+      },
+      {
+        "value": "修改用户行为",
+        "source_quote": "modify user-behaviors"
+      },
+      {
+        "value": "拦截信息",
+        "source_quote": "intercept information"
+      },
+      {
+        "value": "向浏览器注入软件",
+        "source_quote": "injects software into a browser"
+      },
+      {
+        "value": "继承用户的 cookies、HTTP sessions 和 SSL client certificates",
+        "source_quote": "inherit cookies, HTTP sessions, and SSL client certificates of a user"
+      },
+      {
+        "value": "通过设置代理转发浏览器流量",
+        "source_quote": "pivoting browser traffic from the adversary's browser through the user's browser by setting up a proxy"
+      },
+      {
+        "value": "重定向 Web 流量",
+        "source_quote": "which will redirect web traffic"
+      }
+    ],
+    "objects": [
+      {
+        "value": "浏览器软件",
+        "source_quote": "browser software"
+      },
+      {
+        "value": "内容",
+        "source_quote": "content"
+      },
+      {
+        "value": "用户行为",
+        "source_quote": "user-behaviors"
+      },
+      {
+        "value": "信息",
+        "source_quote": "information"
+      },
+      {
+        "value": "cookies、HTTP sessions 和 SSL client certificates",
+        "source_quote": "cookies, HTTP sessions, and SSL client certificates"
+      },
+      {
+        "value": "浏览器流量",
+        "source_quote": "browser traffic"
+      },
+      {
+        "value": "Web 流量",
+        "source_quote": "web traffic"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "将浏览器作为进入已认证内网的跳板",
+        "source_quote": "use the browser as a way to pivot into an authenticated intranet"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "执行基于浏览器的行为（例如 pivoting）可能需要特定进程权限，例如 SeDebugPrivilege 和/或高完整性/管理员权限。",
+      "source_quote": "Executing browser-based behaviors such as pivoting may require specific process permissions, such as <code>SeDebugPrivilege</code> and/or high-integrity/administrator rights."
+    },
+    {
+      "value": "这种代理方式不会以任何方式改变用户流量，并且浏览器关闭后即可断开代理连接。",
+      "source_quote": "This does not alter the user's traffic in any way, and the proxy connection can be severed as soon as the browser is closed."
+    },
+    {
+      "value": "对手获得被注入代理的浏览器进程的安全上下文。",
+      "source_quote": "The adversary assumes the security context of whichever browser process the proxy is injected into."
+    },
+    {
+      "value": "浏览器通常会为每个打开的标签页创建新进程，权限和证书相应地分开。",
+      "source_quote": "Browsers typically create a new process for each tab that is opened and permissions and certificates are separated accordingly."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:51:11.446850+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

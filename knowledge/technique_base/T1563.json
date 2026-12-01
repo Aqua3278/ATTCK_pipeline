@@ -1,0 +1,87 @@
+{
+  "technique_id": "T1563",
+  "technique_name": "Remote Service Session Hijacking",
+  "card_tier": "base",
+  "official_description": "Adversaries may take control of preexisting sessions with remote services to move laterally in an environment. Users may use valid credentials to log into a service specifically designed to accept remote connections, such as telnet, SSH, and RDP. When a user logs into a service, a session will be established that will allow them to maintain a continuous interaction with that service.\n\nAdversaries may commandeer these sessions to carry out actions on remote systems. [Remote Service Session Hijacking](https://attack.mitre.org/techniques/T1563) differs from use of [Remote Services](https://attack.mitre.org/techniques/T1021) because it hijacks an existing session rather than creating a new session using [Valid Accounts](https://attack.mitre.org/techniques/T1078).(Citation: RDP Hijacking Medium)(Citation: Breach Post-mortem SSH Hijack)",
+  "core_behavior": "Adversaries may take control of preexisting sessions with remote services to move laterally in an environment.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1563 (Remote Service Session Hijacking)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may take control of preexisting sessions with remote services to move laterally in an environment.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may take control of preexisting sessions with remote services to move laterally in an environment.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1563 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能控制远程服务中已存在的会话，并利用这些会话在远程系统上执行操作，以便在环境中横向移动。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "控制已存在的会话",
+        "source_quote": "take control of preexisting sessions"
+      },
+      {
+        "value": "劫持会话",
+        "source_quote": "commandeer these sessions"
+      },
+      {
+        "value": "在远程系统上执行操作",
+        "source_quote": "carry out actions on remote systems"
+      }
+    ],
+    "objects": [
+      {
+        "value": "远程服务中已存在的会话",
+        "source_quote": "preexisting sessions with remote services"
+      },
+      {
+        "value": "远程系统",
+        "source_quote": "remote systems"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "在环境中横向移动",
+        "source_quote": "to move laterally in an environment"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "与使用有效账户创建新会话不同，这种行为劫持的是现有会话。",
+      "source_quote": "it hijacks an existing session rather than creating a new session using [Valid Accounts](https://attack.mitre.org/techniques/T1078)."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:12:24.457698+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

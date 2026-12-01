@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1600",
+  "technique_name": "Weaken Encryption",
+  "card_tier": "base",
+  "official_description": "Adversaries may compromise a network device’s encryption capability in order to bypass encryption that would otherwise protect data communications.(Citation: Cisco Synful Knock Evolution)\n\nEncryption can be used to protect transmitted network traffic to maintain its confidentiality (protect against unauthorized disclosure) and integrity (protect against unauthorized changes). Encryption ciphers are used to convert a plaintext message to ciphertext and can be computationally intensive to decipher without the associated decryption key. Typically, longer keys increase the cost of cryptanalysis, or decryption without the key.\n\nAdversaries can compromise and manipulate devices that perform encryption of network traffic. For example, through behaviors such as [Modify System Image](https://attack.mitre.org/techniques/T1601), [Reduce Key Space](https://attack.mitre.org/techniques/T1600/001), and [Disable Crypto Hardware](https://attack.mitre.org/techniques/T1600/002), an adversary can negatively effect and/or eliminate a device’s ability to securely encrypt network traffic. This poses a greater risk of unauthorized disclosure and may help facilitate data manipulation, Credential Access, or Collection efforts.(Citation: Cisco Blog Legacy Device Attacks)",
+  "core_behavior": "Adversaries may compromise a network device’s encryption capability in order to bypass encryption that would otherwise protect data communications.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1600 (Weaken Encryption)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may compromise a network device’s encryption capability in order to bypass encryption that would otherwise protect data communications.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may compromise a network device’s encryption capability in order to bypass encryption that would otherwise protect data communications.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1600 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能破坏网络设备的加密能力，以绕过原本用于保护数据通信的加密。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "破坏",
+        "source_quote": "compromise"
+      },
+      {
+        "value": "操纵",
+        "source_quote": "manipulate"
+      },
+      {
+        "value": "削弱和/或消除",
+        "source_quote": "negatively effect and/or eliminate"
+      }
+    ],
+    "objects": [
+      {
+        "value": "网络设备的加密能力",
+        "source_quote": "a network device’s encryption capability"
+      },
+      {
+        "value": "执行网络流量加密的设备",
+        "source_quote": "devices that perform encryption of network traffic"
+      },
+      {
+        "value": "设备安全加密网络流量的能力",
+        "source_quote": "a device’s ability to securely encrypt network traffic"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "绕过原本用于保护数据通信的加密",
+        "source_quote": "in order to bypass encryption that would otherwise protect data communications"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:21:31.841436+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

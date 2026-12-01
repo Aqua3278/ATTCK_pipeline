@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1561",
+  "technique_name": "Disk Wipe",
+  "card_tier": "base",
+  "official_description": "Adversaries may wipe or corrupt raw disk data on specific systems or in large numbers in a network to interrupt availability to system and network resources. With direct write access to a disk, adversaries may attempt to overwrite portions of disk data. Adversaries may opt to wipe arbitrary portions of disk data and/or wipe disk structures like the master boot record (MBR). A complete wipe of all disk sectors may be attempted.\n\nTo maximize impact on the target organization in operations where network-wide availability interruption is the goal, malware used for wiping disks may have worm-like features to propagate across a network by leveraging additional techniques like [Valid Accounts](https://attack.mitre.org/techniques/T1078), [OS Credential Dumping](https://attack.mitre.org/techniques/T1003), and [SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002).(Citation: Novetta Blockbuster Destructive Malware)\n\nOn network devices, adversaries may wipe configuration files and other data from the device using [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) commands such as `erase`.(Citation: erase_cmd_cisco)",
+  "core_behavior": "Adversaries may wipe or corrupt raw disk data on specific systems or in large numbers in a network to interrupt availability to system and network resources.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1561 (Disk Wipe)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may wipe or corrupt raw disk data on specific systems or in large numbers in a network to interrupt availability to system and network resources.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may wipe or corrupt raw disk data on specific systems or in large numbers in a network to interrupt availability to system and network resources.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1561 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能擦除或破坏磁盘原始数据，以中断系统和网络资源的可用性；在网络设备上，也可能擦除配置文件及其他数据。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "擦除",
+        "source_quote": "Adversaries may wipe or corrupt raw disk data"
+      },
+      {
+        "value": "破坏",
+        "source_quote": "Adversaries may wipe or corrupt raw disk data"
+      },
+      {
+        "value": "覆盖",
+        "source_quote": "adversaries may attempt to overwrite portions of disk data"
+      },
+      {
+        "value": "传播",
+        "source_quote": "propagate across a network"
+      }
+    ],
+    "objects": [
+      {
+        "value": "磁盘原始数据",
+        "source_quote": "raw disk data"
+      },
+      {
+        "value": "磁盘数据的部分内容",
+        "source_quote": "portions of disk data"
+      },
+      {
+        "value": "磁盘结构，例如主引导记录（MBR）",
+        "source_quote": "disk structures like the master boot record (MBR)"
+      },
+      {
+        "value": "所有磁盘扇区",
+        "source_quote": "all disk sectors"
+      },
+      {
+        "value": "网络设备上的配置文件及其他数据",
+        "source_quote": "configuration files and other data from the device"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "中断系统和网络资源的可用性",
+        "source_quote": "to interrupt availability to system and network resources"
+      },
+      {
+        "value": "在以中断全网可用性为目标的行动中，最大化对目标组织的影响",
+        "source_quote": "To maximize impact on the target organization in operations where network-wide availability interruption is the goal"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:12:08.767957+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

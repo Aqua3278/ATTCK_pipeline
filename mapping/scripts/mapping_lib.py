@@ -80,8 +80,161 @@ def load_inputs() -> dict:
 
 PROMPT_DIR = PHASE4 / "prompts"
 JUDGE_PROMPT_FILE = PROMPT_DIR / "technique_verify_v2.txt"
+CROSS_REVIEW_PROMPT_FILE = PROMPT_DIR / "technique_cross_review_v1.txt"
+TECHNIQUE_BASE_DIR = ROOT / "knowledge" / "technique_base"
+DECISION_CARDS_DIR = ROOT / "knowledge" / "decision_cards"
+GENERAL_RULES_PATH = ROOT / "knowledge" / "general_rules" / "mapping_principles.json"
 
-# Fallback only if the on-disk prompt is missing (should not happen in normal runs).
+# Fields exposed to the Phase-4 judge from a decision/base card (keep payload lean).
+# Prefer: necessary_conditions / retention_conditions / supporting_evidence /
+# exclusion_conditions / uncertain_conditions. Legacy: insufficient_evidence,
+# decision_conditions (still exposed for older cards).
+# Base enrichment: behavior_summary + behavior_components values only.
+# definition_constraints are intentionally NOT exposed (not hard necessary).
+_CARD_JUDGE_FIELDS = (
+    "core_behavior",
+    "primary_objects",
+    "key_conditions",
+    "necessary_conditions",
+    "retention_conditions",
+    "supporting_evidence",
+    "exclusion_conditions",
+    "uncertain_conditions",
+    "insufficient_evidence",
+    "confusable_techniques",
+    "decision_conditions",
+    "positive_examples",
+    "negative_examples",
+    "behavior_summary",
+    "behavior_components",
+    "review_status",
+    "card_tier",
+)
+
+
+def _component_values_only(components: object) -> dict[str, list[str]] | None:
+    """Keep only noun `objects` (scope cues); drop action/purpose verb lists.
+
+    Enumerated verbs are read by models as mandatory checkpoints, so they stay
+    out of the judgment payload.
+    """
+    if not isinstance(components, dict):
+        return None
+    raw = components.get("objects")
+    values: list[str] = []
+    if isinstance(raw, list):
+        for item in raw:
+            if isinstance(item, dict):
+                val = str(item.get("value") or "").strip()
+            elif isinstance(item, str):
+                val = item.strip()
+            else:
+                continue
+            if val:
+                values.append(val)
+    return {"objects": values} if values else None
+
+
+def _load_card_dir(cards_dir: Path | None) -> dict[str, dict]:
+    if not cards_dir or not cards_dir.is_dir():
+        return {}
+    out: dict[str, dict] = {}
+    for path in sorted(cards_dir.glob("T*.json")):
+        try:
+            card = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        tid = card.get("technique_id") or path.stem
+        if not TID_RE.match(str(tid)):
+            continue
+        out[str(tid)] = card
+    return out
+
+
+def load_decision_cards(cards_dir: Path | None = None) -> dict[str, dict]:
+    return _load_card_dir(cards_dir or DECISION_CARDS_DIR)
+
+
+def load_technique_cards(cards_dir: Path | None = None) -> dict[str, dict]:
+    """Alias for load_decision_cards (legacy name)."""
+    return load_decision_cards(cards_dir)
+
+
+def load_technique_base(cards_dir: Path | None = None) -> dict[str, dict]:
+    return _load_card_dir(cards_dir or TECHNIQUE_BASE_DIR)
+
+
+def load_general_rules(path: Path | None = None) -> dict:
+    p = path or GENERAL_RULES_PATH
+    if not p.is_file():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def card_for_judge(card: dict | None) -> tuple[dict | None, dict | None]:
+    """Return (judge_fields, reading_aid).
+
+    judge_fields go into technique_base / decision_card for judgment.
+    reading_aid holds the Chinese summary outside the judgment fields.
+    """
+    if not card:
+        return None, None
+    slim: dict = {}
+    for k in _CARD_JUDGE_FIELDS:
+        if k not in card or card.get(k) is None:
+            continue
+        if k == "behavior_components":
+            comps = _component_values_only(card.get(k))
+            if comps is not None:
+                slim[k] = comps
+            continue
+        if k == "behavior_summary":
+            continue  # moved to reading_aid, never a judgment field
+        if k == "supporting_evidence":
+            # Accept legacy string list or schema objects {evidence, why, ...}.
+            raw = card.get(k)
+            norm: list = []
+            if isinstance(raw, list):
+                for item in raw:
+                    if isinstance(item, dict):
+                        ev = str(item.get("evidence") or item.get("value") or "").strip()
+                        if ev:
+                            norm.append(
+                                {
+                                    "evidence": ev,
+                                    "why": str(item.get("why") or "").strip() or None,
+                                    "source_nature": item.get("source_nature"),
+                                }
+                            )
+                    elif isinstance(item, str) and item.strip():
+                        norm.append(item.strip())
+            if norm:
+                slim[k] = norm
+            continue
+        slim[k] = card.get(k)
+    # Never pass definition_constraints to the judge (avoid hard-rule misuse).
+    slim.pop("definition_constraints", None)
+
+    aid: dict = {}
+    summary = str(card.get("behavior_summary") or "").strip()
+    if summary:
+        aid["behavior_summary"] = summary
+    return (slim or None), (aid or None)
+
+def load_cross_review_prompt() -> tuple[str, str]:
+    if CROSS_REVIEW_PROMPT_FILE.is_file():
+        text = CROSS_REVIEW_PROMPT_FILE.read_text(encoding="utf-8").strip()
+        if text:
+            return text, str(CROSS_REVIEW_PROMPT_FILE)
+    return (
+        "Review cross-technique consistency. Do not force mutual exclusion. Output JSON only.",
+        "FALLBACK_CROSS_REVIEW",
+    )
+
+
 JUDGE_SYSTEM_FALLBACK = """You are an evidence auditor for MITRE ATT&CK Enterprise PARENT technique mapping.
 Map PARENT techniques only. Retained requires current-step evidence satisfying the PARENT definition.
 Inability to name a subtechnique is NOT a downgrade. Aggregation/report steps cannot retain attack techniques
@@ -102,24 +255,58 @@ def load_judge_system_prompt() -> tuple[str, str]:
 JUDGE_SYSTEM, JUDGE_SYSTEM_SOURCE = load_judge_system_prompt()
 
 
-def build_judge_user(beh: dict, cands: list[dict], parents: dict) -> str:
+def build_judge_user(
+    beh: dict,
+    cands: list[dict],
+    parents: dict,
+    cards: dict[str, dict] | None = None,
+    *,
+    technique_base: dict[str, dict] | None = None,
+    decision_cards: dict[str, dict] | None = None,
+    attach_base: bool = False,
+    general_rules: dict | None = None,
+) -> str:
+    """Build Phase-4 user payload.
+
+    - Legacy: pass ``cards`` (special cards only) → decision_card field.
+    - KB B/C: ``attach_base=True`` loads/uses technique_base for all candidates and
+      ``decision_cards`` as special overlays.
+    """
+    special_map = (
+        decision_cards
+        if decision_cards is not None
+        else (cards if cards is not None else load_decision_cards())
+    )
+    base_map = technique_base if technique_base is not None else (load_technique_base() if attach_base else {})
+    rules = general_rules if general_rules is not None else (load_general_rules() if attach_base else {})
+
     tech_blocks = []
     for c in cands:
         tid = c["technique_id"]
         p = parents[tid]
+        base_card, base_aid = (
+            card_for_judge(base_map.get(tid)) if attach_base else (None, None)
+        )
+        special_card, _ = card_for_judge(special_map.get(tid))
         tech_blocks.append(
             {
                 "technique_id": tid,
                 "technique_name": p.get("name"),
                 "official_description": truncate(p.get("description"), 1800),
+                "technique_base": base_card,
+                "reading_aid": base_aid,
+                "decision_card": special_card,
                 "candidate_source": c.get("candidate_source"),
                 "llm_reason_from_phase3": c.get("llm_reason"),
                 "vector_score_not_confidence": c.get("vector_score"),
                 "is_deprecated": bool(p.get("x_mitre_deprecated") or c.get("is_deprecated")),
             }
         )
+    n_special = sum(1 for b in tech_blocks if b.get("decision_card"))
+    n_base = sum(1 for b in tech_blocks if b.get("technique_base"))
     payload = {
         "task": "Judge each candidate independently against Trace evidence.",
+        "general_rules": (rules.get("principles") if isinstance(rules, dict) else None) or [],
         "step": {
             "run_id": beh["run_id"],
             "step_id": beh["step_id"],
@@ -131,6 +318,7 @@ def build_judge_user(beh: dict, cands: list[dict], parents: dict) -> str:
             "behavior_description_en": beh.get("behavior_description_en"),
             "evidence_locators": beh.get("evidence"),
             "context_neighbors": beh.get("context_neighbors"),
+            "context_neighbors_mode": beh.get("context_neighbors_mode"),
             "thought_present_but_not_evidence": beh.get("thought_present"),
             "information_sufficient": beh.get("information_sufficient"),
         },
@@ -140,6 +328,18 @@ def build_judge_user(beh: dict, cands: list[dict], parents: dict) -> str:
             "definition_match_yes_means_parent_not_subtechnique": True,
             "supporting_evidence_must_be_from_current_step_fields": True,
             "aggregation_steps_cannot_inherit_prior_attack_mappings": True,
+            "official_description_is_authoritative": True,
+            "technique_base_is_auxiliary": True,
+            "reading_aid_is_reference_only_not_a_judgment_field": True,
+            "reading_aid_behavior_summary_is_not_a_necessary_condition": True,
+            "technique_base_behavior_components_are_objects_only": True,
+            "technique_base_definition_constraints_not_provided_do_not_invent_hard_necessary": True,
+            "decision_card_is_auxiliary_boundary_aid": True,
+            "technique_base_attached": n_base,
+            "decision_cards_attached": n_special,
+            "llm_reason_from_phase3_is_not_evidence": True,
+            "context_neighbors_are_context_only_not_current_step_evidence": True,
+            "if_decision_card_conflicts_with_official_description_prefer_official": True,
         },
         "output_schema": {
             "judgments": [
@@ -153,12 +353,56 @@ def build_judge_user(beh: dict, cands: list[dict], parents: dict) -> str:
                     "definition_match": "yes|partial|no",
                     "required_conditions_met": True,
                     "necessary_conditions_met": True,
+                    "decision_card_conflict_with_official": False,
                 }
             ]
         },
     }
     return json.dumps(payload, ensure_ascii=False)
 
+
+def build_cross_review_user(
+    beh: dict,
+    initial_rows: list[dict],
+    parents: dict,
+) -> str:
+    compact = []
+    for j in initial_rows:
+        tid = j["technique_id"]
+        compact.append(
+            {
+                "technique_id": tid,
+                "technique_name": j.get("technique_name") or (parents.get(tid) or {}).get("name"),
+                "initial_mapping_status": j.get("mapping_status"),
+                "definition_match": j.get("definition_match"),
+                "required_conditions_met": j.get("required_conditions_met"),
+                "reason": truncate(j.get("reason"), 600),
+                "supporting_evidence": (j.get("supporting_evidence") or [])[:4],
+                "contradicting_evidence": (j.get("contradicting_evidence") or [])[:3],
+                "alternative_explanation": j.get("alternative_explanation"),
+                "official_description_excerpt": truncate(
+                    (parents.get(tid) or {}).get("description"), 500
+                ),
+            }
+        )
+    payload = {
+        "task": "Cross-technique consistency review of initial judgments.",
+        "step": {
+            "run_id": beh["run_id"],
+            "step_id": beh["step_id"],
+            "command": truncate(beh.get("command"), 1500),
+            "parameters": beh.get("parameters"),
+            "raw_output_excerpt": truncate(beh.get("raw_output_excerpt"), 2000),
+            "behavior_description_en": beh.get("behavior_description_en"),
+        },
+        "initial_judgments": compact,
+        "notes": [
+            "Do not force mutual exclusion.",
+            "Change status only when inconsistency or shared insufficient evidence is clear.",
+            "Return every technique_id from initial_judgments.",
+        ],
+    }
+    return json.dumps(payload, ensure_ascii=False)
 
 class LLMClient:
     def __init__(self, env: dict[str, str], log_path: Path):
@@ -174,8 +418,12 @@ class LLMClient:
             "completion_tokens": 0,
             "total_tokens": 0,
         }
-        if self.model != "deepseek-flash":
-            raise RuntimeError(f"Refusing model switch: expected deepseek-flash, got {self.model}")
+        # Allowlisted models for formal/compare runs. Expand deliberately.
+        _allowed = {"deepseek-flash", "deepseek-v4-pro", "gpt-6.1-terra"}
+        if self.model not in _allowed:
+            raise RuntimeError(
+                f"Refusing model switch: expected one of {sorted(_allowed)}, got {self.model}"
+            )
 
     def _url(self) -> str:
         if self.base.endswith("/chat/completions"):

@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1039",
+  "technique_name": "Data from Network Shared Drive",
+  "card_tier": "base",
+  "official_description": "Adversaries may search network shares on computers they have compromised to find files of interest. Sensitive data can be collected from remote systems via shared network drives (host shared directory, network file server, etc.) that are accessible from the current system prior to Exfiltration. Interactive command shells may be in use, and common functionality within [cmd](https://attack.mitre.org/software/S0106) may be used to gather information.(Citation: Net Use)(Citation: Cybersecurity Advisory GRU Brute Force Campaign July 2021)",
+  "core_behavior": "Adversaries may search network shares on computers they have compromised to find files of interest.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1039 (Data from Network Shared Drive)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may search network shares on computers they have compromised to find files of interest.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may search network shares on computers they have compromised to find files of interest.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1039 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对已攻陷计算机上的网络共享进行搜索，以查找感兴趣的文件；也可通过共享网络驱动器从远程系统收集敏感数据。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "搜索",
+        "source_quote": "search network shares"
+      },
+      {
+        "value": "收集",
+        "source_quote": "Sensitive data can be collected"
+      }
+    ],
+    "objects": [
+      {
+        "value": "网络共享",
+        "source_quote": "network shares"
+      },
+      {
+        "value": "感兴趣的文件",
+        "source_quote": "files of interest"
+      },
+      {
+        "value": "敏感数据",
+        "source_quote": "Sensitive data"
+      },
+      {
+        "value": "共享网络驱动器",
+        "source_quote": "shared network drives"
+      },
+      {
+        "value": "远程系统",
+        "source_quote": "remote systems"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "查找感兴趣的文件",
+        "source_quote": "to find files of interest"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "所述共享网络驱动器可从当前系统访问，并且是在数据外传之前。",
+      "source_quote": "that are accessible from the current system prior to Exfiltration"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:31:52.633897+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

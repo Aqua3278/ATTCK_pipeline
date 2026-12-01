@@ -1,0 +1,151 @@
+{
+  "technique_id": "T1688",
+  "technique_name": "Safe Mode Boot",
+  "card_tier": "base",
+  "official_description": "Adversaries may abuse Windows safe mode to disable endpoint defenses. Safe mode starts up the Windows operating system with a limited set of drivers and services. Third-party security software such as endpoint detection and response (EDR) tools may not start after booting Windows in safe mode. There are two versions of safe mode: Safe Mode and Safe Mode with Networking. It is possible to start additional services after a safe mode boot.(Citation: Microsoft Windows Startup Settings)(Citation: Sophos Safe Mode Boot)\n\nAdversaries may abuse safe mode to disable endpoint defenses that may not start with a limited boot. Hosts can be forced into safe mode after the next reboot via modifications to Boot Configuration Data (BCD) stores, which are files that manage boot application settings.(Citation: Microsoft bcdedit)\n\nAdversaries may also add their malicious applications to the list of minimal services that start in safe mode by modifying relevant Registry values (i.e. [Modify Registry](https://attack.mitre.org/techniques/T1112)). Malicious [Component Object Model](https://attack.mitre.org/techniques/T1559/001) (COM) objects may also be registered and loaded in safe mode.(Citation: CyberArk Labs Safe Mode 2016)(Citation: Cybereason safe mode boot)(Citation: BleepingComputer REvil 2021)",
+  "core_behavior": "Adversaries may abuse Windows safe mode to disable endpoint defenses.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1688 (Safe Mode Boot)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may abuse Windows safe mode to disable endpoint defenses.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may abuse Windows safe mode to disable endpoint defenses.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1688 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能滥用 Windows 安全模式来禁用端点防御，并通过修改引导配置数据或注册表值影响安全模式启动的内容，包括加入恶意应用或注册并加载恶意 COM 对象。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "abuse",
+        "source_quote": "abuse Windows safe mode"
+      },
+      {
+        "value": "disable",
+        "source_quote": "disable endpoint defenses"
+      },
+      {
+        "value": "force hosts into safe mode",
+        "source_quote": "Hosts can be forced into safe mode"
+      },
+      {
+        "value": "modify",
+        "source_quote": "via modifications to Boot Configuration Data (BCD) stores"
+      },
+      {
+        "value": "add malicious applications",
+        "source_quote": "add their malicious applications to the list of minimal services that start in safe mode"
+      },
+      {
+        "value": "modify Registry values",
+        "source_quote": "by modifying relevant Registry values"
+      },
+      {
+        "value": "register and load",
+        "source_quote": "may also be registered and loaded in safe mode"
+      }
+    ],
+    "objects": [
+      {
+        "value": "Windows safe mode",
+        "source_quote": "Windows safe mode"
+      },
+      {
+        "value": "endpoint defenses",
+        "source_quote": "endpoint defenses"
+      },
+      {
+        "value": "Hosts",
+        "source_quote": "Hosts can be forced into safe mode"
+      },
+      {
+        "value": "Boot Configuration Data (BCD) stores",
+        "source_quote": "Boot Configuration Data (BCD) stores"
+      },
+      {
+        "value": "boot application settings",
+        "source_quote": "boot application settings"
+      },
+      {
+        "value": "their malicious applications",
+        "source_quote": "their malicious applications"
+      },
+      {
+        "value": "the list of minimal services that start in safe mode",
+        "source_quote": "the list of minimal services that start in safe mode"
+      },
+      {
+        "value": "relevant Registry values",
+        "source_quote": "relevant Registry values"
+      },
+      {
+        "value": "Malicious [Component Object Model](https://attack.mitre.org/techniques/T1559/001) (COM) objects",
+        "source_quote": "Malicious [Component Object Model](https://attack.mitre.org/techniques/T1559/001) (COM) objects"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "disable endpoint defenses",
+        "source_quote": "to disable endpoint defenses"
+      },
+      {
+        "value": "disable endpoint defenses that may not start with a limited boot",
+        "source_quote": "to disable endpoint defenses that may not start with a limited boot"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "Safe mode starts up the Windows operating system with a limited set of drivers and services.",
+      "source_quote": "Safe mode starts up the Windows operating system with a limited set of drivers and services."
+    },
+    {
+      "value": "Third-party security software such as endpoint detection and response (EDR) tools may not start after booting Windows in safe mode.",
+      "source_quote": "Third-party security software such as endpoint detection and response (EDR) tools may not start after booting Windows in safe mode."
+    },
+    {
+      "value": "There are two versions of safe mode: Safe Mode and Safe Mode with Networking.",
+      "source_quote": "There are two versions of safe mode: Safe Mode and Safe Mode with Networking."
+    },
+    {
+      "value": "It is possible to start additional services after a safe mode boot.",
+      "source_quote": "It is possible to start additional services after a safe mode boot."
+    },
+    {
+      "value": "Hosts can be forced into safe mode after the next reboot via modifications to Boot Configuration Data (BCD) stores",
+      "source_quote": "Hosts can be forced into safe mode after the next reboot via modifications to Boot Configuration Data (BCD) stores"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:38:56.299393+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

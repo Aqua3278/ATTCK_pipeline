@@ -1,0 +1,89 @@
+{
+  "technique_id": "T1115",
+  "technique_name": "Clipboard Data",
+  "card_tier": "base",
+  "official_description": "Adversaries may collect data stored in the clipboard from users copying information within or between applications. \n\nFor example, on Windows adversaries can access clipboard data by using <code>clip.exe</code> or <code>Get-Clipboard</code>.(Citation: MSDN Clipboard)(Citation: clip_win_server)(Citation: CISA_AA21_200B) Additionally, adversaries may monitor then replace users’ clipboard with their data (e.g., [Transmitted Data Manipulation](https://attack.mitre.org/techniques/T1565/002)).(Citation: mining_ruby_reversinglabs)\n\nmacOS and Linux also have commands, such as <code>pbpaste</code>, to grab clipboard contents.(Citation: Operating with EmPyre)",
+  "core_behavior": "Adversaries may collect data stored in the clipboard from users copying information within or between applications.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1115 (Clipboard Data)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may collect data stored in the clipboard from users copying information within or between applications.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may collect data stored in the clipboard from users copying information within or between applications.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1115 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能收集用户在应用程序内或应用程序之间复制的信息所存储的剪贴板数据，也可能监控并替换用户的剪贴板内容。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "收集",
+        "source_quote": "collect data stored in the clipboard"
+      },
+      {
+        "value": "访问",
+        "source_quote": "access clipboard data"
+      },
+      {
+        "value": "监控",
+        "source_quote": "monitor then replace users’ clipboard"
+      },
+      {
+        "value": "替换",
+        "source_quote": "replace users’ clipboard with their data"
+      },
+      {
+        "value": "获取",
+        "source_quote": "grab clipboard contents"
+      }
+    ],
+    "objects": [
+      {
+        "value": "存储在剪贴板中的数据",
+        "source_quote": "data stored in the clipboard"
+      },
+      {
+        "value": "用户的剪贴板",
+        "source_quote": "users’ clipboard"
+      },
+      {
+        "value": "剪贴板内容",
+        "source_quote": "clipboard contents"
+      }
+    ],
+    "purpose": []
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:45:26.357278+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

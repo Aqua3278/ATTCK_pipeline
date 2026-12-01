@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1619",
+  "technique_name": "Cloud Storage Object Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may enumerate objects in cloud storage infrastructure. Adversaries may use this information during automated discovery to shape follow-on behaviors, including requesting all or specific objects from cloud storage.  Similar to [File and Directory Discovery](https://attack.mitre.org/techniques/T1083) on a local host, after identifying available storage services (i.e. [Cloud Infrastructure Discovery](https://attack.mitre.org/techniques/T1580)) adversaries may access the contents/objects stored in cloud infrastructure.\n\nCloud service providers offer APIs allowing users to enumerate objects stored within cloud storage. Examples include ListObjectsV2 in AWS (Citation: ListObjectsV2) and List Blobs in Azure(Citation: List Blobs) .",
+  "core_behavior": "Adversaries may enumerate objects in cloud storage infrastructure.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1619 (Cloud Storage Object Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may enumerate objects in cloud storage infrastructure.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may enumerate objects in cloud storage infrastructure.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1619 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能枚举云存储基础设施中的对象，并利用这些信息来调整后续行为，包括请求云存储中的全部或特定对象。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "枚举对象",
+        "source_quote": "enumerate objects in cloud storage infrastructure"
+      },
+      {
+        "value": "请求全部或特定对象",
+        "source_quote": "requesting all or specific objects from cloud storage"
+      },
+      {
+        "value": "访问云基础设施中存储的内容/对象",
+        "source_quote": "access the contents/objects stored in cloud infrastructure"
+      }
+    ],
+    "objects": [
+      {
+        "value": "云存储基础设施中的对象",
+        "source_quote": "objects in cloud storage infrastructure"
+      },
+      {
+        "value": "云存储中的全部或特定对象",
+        "source_quote": "all or specific objects from cloud storage"
+      },
+      {
+        "value": "存储在云基础设施中的内容/对象",
+        "source_quote": "contents/objects stored in cloud infrastructure"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "利用枚举信息来调整后续行为",
+        "source_quote": "use this information during automated discovery to shape follow-on behaviors"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:25:24.102688+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

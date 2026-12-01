@@ -1,0 +1,94 @@
+{
+  "technique_id": "T1667",
+  "technique_name": "Email Bombing",
+  "card_tier": "base",
+  "official_description": "Adversaries may flood targeted email addresses with an overwhelming volume of messages. This may bury legitimate emails in a flood of spam and disrupt business operations.(Citation: sophos-bombing)(Citation: krebs-email-bombing)\n\nAn adversary may accomplish email bombing by leveraging an automated bot to register a targeted address for e-mail lists that do not validate new signups, such as online newsletters. The result can be a wave of thousands of e-mails that effectively overloads the victim’s inbox.(Citation: krebs-email-bombing)(Citation: hhs-email-bombing)\n\nBy sending hundreds or thousands of e-mails in quick succession, adversaries may successfully divert attention away from and bury legitimate messages including security alerts, daily business processes like help desk tickets and client correspondence, or ongoing scams.(Citation: hhs-email-bombing) This behavior can also be used as a tool of harassment.(Citation: krebs-email-bombing)\n\nThis behavior may be a precursor for [Spearphishing Voice](https://attack.mitre.org/techniques/T1566/004). For example, an adversary may email bomb a target and then follow up with a phone call to fraudulently offer assistance. This social engineering may lead to the use of [Remote Access Software](https://attack.mitre.org/techniques/T1663) to steal credentials, deploy ransomware, conduct [Financial Theft](https://attack.mitre.org/techniques/T1657)(Citation: sophos-bombing), or engage in other malicious activity.(Citation: rapid7-email-bombing)\n",
+  "core_behavior": "Adversaries may flood targeted email addresses with an overwhelming volume of messages.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1667 (Email Bombing)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may flood targeted email addresses with an overwhelming volume of messages.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may flood targeted email addresses with an overwhelming volume of messages.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1667 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能向目标电子邮件地址大量发送邮件。这可能淹没正常邮件、干扰业务运营，也可能用于转移注意力或骚扰。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "向目标电子邮件地址大量发送邮件",
+        "source_quote": "flood targeted email addresses with an overwhelming volume of messages"
+      },
+      {
+        "value": "利用自动化机器人将目标地址注册到不验证新注册的电子邮件列表",
+        "source_quote": "leveraging an automated bot to register a targeted address for e-mail lists that do not validate new signups"
+      },
+      {
+        "value": "快速连续发送数百或数千封电子邮件",
+        "source_quote": "sending hundreds or thousands of e-mails in quick succession"
+      }
+    ],
+    "objects": [
+      {
+        "value": "目标电子邮件地址",
+        "source_quote": "targeted email addresses"
+      },
+      {
+        "value": "正常邮件",
+        "source_quote": "legitimate emails"
+      },
+      {
+        "value": "目标地址",
+        "source_quote": "a targeted address"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "淹没正常邮件并干扰业务运营",
+        "source_quote": "bury legitimate emails in a flood of spam and disrupt business operations"
+      },
+      {
+        "value": "转移注意力并淹没正常消息",
+        "source_quote": "divert attention away from and bury legitimate messages"
+      },
+      {
+        "value": "骚扰",
+        "source_quote": "used as a tool of harassment"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:32:30.703639+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

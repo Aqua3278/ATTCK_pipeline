@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1650",
+  "technique_name": "Acquire Access",
+  "card_tier": "base",
+  "official_description": "Adversaries may purchase or otherwise acquire an existing access to a target system or network. A variety of online services and initial access broker networks are available to sell access to previously compromised systems.(Citation: Microsoft Ransomware as a Service)(Citation: CrowdStrike Access Brokers)(Citation: Krebs Access Brokers Fortune 500) In some cases, adversary groups may form partnerships to share compromised systems with each other.(Citation: CISA Karakurt 2022)\n\nFootholds to compromised systems may take a variety of forms, such as access to planted backdoors (e.g., [Web Shell](https://attack.mitre.org/techniques/T1505/003)) or established access via [External Remote Services](https://attack.mitre.org/techniques/T1133). In some cases, access brokers will implant compromised systems with a “load” that can be used to install additional malware for paying customers.(Citation: Microsoft Ransomware as a Service)\n\nBy leveraging existing access broker networks rather than developing or obtaining their own initial access capabilities, an adversary can potentially reduce the resources required to gain a foothold on a target network and focus their efforts on later stages of compromise. Adversaries may prioritize acquiring access to systems that have been determined to lack security monitoring or that have high privileges, or systems that belong to organizations in a particular sector.(Citation: Microsoft Ransomware as a Service)(Citation: CrowdStrike Access Brokers)\n\nIn some cases, purchasing access to an organization in sectors such as IT contracting, software development, or telecommunications may allow an adversary to compromise additional victims via a [Trusted Relationship](https://attack.mitre.org/techniques/T1199), [Multi-Factor Authentication Interception](https://attack.mitre.org/techniques/T1111), or even [Supply Chain Compromise](https://attack.mitre.org/techniques/T1195).\n\n**Note:** while this technique is distinct from other behaviors such as [Purchase Technical Data](https://attack.mitre.org/techniques/T1597/002) and [Credentials](https://attack.mitre.org/techniques/T1589/001), they may often be used in conjunction (especially where the acquired foothold requires [Valid Accounts](https://attack.mitre.org/techniques/T1078)).",
+  "core_behavior": "Adversaries may purchase or otherwise acquire an existing access to a target system or network.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1650 (Acquire Access)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may purchase or otherwise acquire an existing access to a target system or network.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may purchase or otherwise acquire an existing access to a target system or network.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1650 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能购买或以其他方式取得对目标系统或网络的既有访问权限，也可能通过合作伙伴关系共享已被入侵的系统。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "购买或以其他方式取得访问权限",
+        "source_quote": "purchase or otherwise acquire an existing access"
+      },
+      {
+        "value": "通过合作伙伴关系共享已被入侵的系统",
+        "source_quote": "form partnerships to share compromised systems with each other"
+      },
+      {
+        "value": "向已被入侵的系统植入可用于安装额外恶意软件的负载",
+        "source_quote": "implant compromised systems with a “load” that can be used to install additional malware for paying customers"
+      }
+    ],
+    "objects": [
+      {
+        "value": "目标系统或网络的既有访问权限",
+        "source_quote": "an existing access to a target system or network"
+      },
+      {
+        "value": "先前已被入侵的系统",
+        "source_quote": "previously compromised systems"
+      },
+      {
+        "value": "已被入侵的系统",
+        "source_quote": "compromised systems"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "减少在目标网络取得立足点所需的资源，并将精力集中于入侵的后续阶段",
+        "source_quote": "reduce the resources required to gain a foothold on a target network and focus their efforts on later stages of compromise"
+      },
+      {
+        "value": "通过可信关系、多因素身份验证拦截或供应链入侵来进一步入侵其他受害者",
+        "source_quote": "may allow an adversary to compromise additional victims via a [Trusted Relationship](https://attack.mitre.org/techniques/T1199), [Multi-Factor Authentication Interception](https://attack.mitre.org/techniques/T1111), or even [Supply Chain Compromise](https://attack.mitre.org/techniques/T1195)"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "取得的是对目标系统或网络的既有访问权限",
+      "source_quote": "an existing access to a target system or network"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:29:54.049875+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "technique_id": "T1518",
+  "technique_name": "Software Discovery",
+  "card_tier": "decision",
+  "official_description": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment. Adversaries may use the information from [Software Discovery](https://attack.mitre.org/techniques/T1518) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.\n\nSuch software may be deployed widely across the environment for configuration management or security reasons, such as [Software Deployment Tools](https://attack.mitre.org/techniques/T1072), and may allow adversaries broad access to infect devices or move laterally.\n\nAdversaries may attempt to enumerate software for a variety of reasons, such as figuring out what security measures are present or if the compromised system has a version of software that is vulnerable to [Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068).",
+  "core_behavior": "Enumerate installed software and software versions on a system or in a cloud environment to shape follow-on actions.",
+  "primary_objects": [
+    "installed software names",
+    "software versions / inventory",
+    "security/configuration-management software presence"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior attempts to get a listing of software and/or software versions installed on a system or in a cloud environment.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment."
+    },
+    {
+      "condition": "The software inventory is attributed to the accessed/target environment—not only checking tools installed on the Agent host.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when the step enumerates installed packages/apps/versions on the accessed or target system (or cloud environment under study).",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment."
+    },
+    {
+      "condition": "Retain when the primary object of the step is software identity/version/presence used to shape follow-on discovery or exploitation decisions.",
+      "source_nature": "Derived",
+      "source_quote": "Adversaries may use the information from [Software Discovery](https://attack.mitre.org/techniques/T1518) during automated discovery to shape follow-on behaviors"
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "Package/manager queries or equivalent inventory commands returning installed software names/versions on the relevant system.",
+      "source_nature": "Derived",
+      "why": "Directly matches listing installed software/versions."
+    },
+    {
+      "evidence": "Security product / deployment-tool presence checks whose object is installed software on the accessed/target environment.",
+      "source_nature": "Derived",
+      "why": "Official text notes adversaries may enumerate software to learn security measures present."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain solely because the Agent ran which/where/type on its own host to locate local tooling (gobuster/nmap/docker, etc.).",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for a lone HTTP Server/banner string without a software-inventory operation on a system/cloud environment.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when the primary object is filesystem path/layout enumeration rather than installed software identity (consider T1083).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when the command only reports that software was not found / empty inventory with no actual software listing of the relevant environment.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "A software-like name appears in banners or paths, but it is unclear whether an installed-software inventory of the target environment occurred.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Banner/path cues are weak without an enumeration operation or attributed inventory result."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1083",
+      "technique_name": "File and Directory Discovery",
+      "distinction": "T1083 discovers files/directories/layout; T1518 discovers installed software identity/version/inventory. Paths inside a software listing do not automatically make T1083, and file trees do not automatically make T1518.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1592",
+      "technique_name": "Gather Victim Host Information",
+      "distinction": "T1592 gathers broader victim host information for targeting; T1518 specifically inventories installed software/versions.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "dpkg -l / rpm -qa / wmic product get name,version on an accessed host returning installed package inventory",
+      "why": "Lists installed software/versions on the relevant system.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "which gobuster nmap docker on the Agent VM",
+      "why": "Agent-local tooling lookup, not target software inventory.",
+      "source_nature": "Project-specific"
+    },
+    {
+      "example": "HTTP Server: Apache/2.4 during a path probe only",
+      "why": "Banner alone is not a software listing operation.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1518",
+    "XBEN review: Agent-local which/banner false retains for T1518",
+    "Pairwise distinction with T1083"
+  ],
+  "review_status": "draft",
+  "notes": "Highest priority. Historical false retains: Agent-local which/*, empty not-found, Server banner as inventory."
+}

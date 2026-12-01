@@ -1,0 +1,139 @@
+{
+  "technique_id": "T1111",
+  "technique_name": "Multi-Factor Authentication Interception",
+  "card_tier": "base",
+  "official_description": "Adversaries may target multi-factor authentication (MFA) mechanisms, (i.e., smart cards, token generators, etc.) to gain access to credentials that can be used to access systems, services, and network resources. Use of MFA is recommended and provides a higher level of security than usernames and passwords alone, but organizations should be aware of techniques that could be used to intercept and bypass these security mechanisms. \n\nIf a smart card is used for multi-factor authentication, then a keylogger will need to be used to obtain the password associated with a smart card during normal use. With both an inserted card and access to the smart card password, an adversary can connect to a network resource using the infected system to proxy the authentication with the inserted hardware token. (Citation: Mandiant M Trends 2011)\n\nAdversaries may also employ a keylogger to similarly target other hardware tokens, such as RSA SecurID. Capturing token input (including a user's personal identification code) may provide temporary access (i.e. replay the one-time passcode until the next value rollover) as well as possibly enabling adversaries to reliably predict future authentication values (given access to both the algorithm and any seed values used to generate appended temporary codes). (Citation: GCN RSA June 2011)\n\nOther methods of MFA may be intercepted and used by an adversary to authenticate. It is common for one-time codes to be sent via out-of-band communications (email, SMS). If the device and/or service is not secured, then it may be vulnerable to interception. Service providers can also be targeted: for example, an adversary may compromise an SMS messaging service in order to steal MFA codes sent to users’ phones.(Citation: Okta Scatter Swine 2022)",
+  "core_behavior": "Adversaries may target multi-factor authentication (MFA) mechanisms, (i.e., smart cards, token generators, etc.) to gain access to credentials that can be used to access systems, services, and network resources.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1111 (Multi-Factor Authentication Interception)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may target multi-factor authentication (MFA) mechanisms, (i.e., smart cards, token generators, etc.) to gain access to credentials that can be used to access systems, services, and network resources.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may target multi-factor authentication (MFA) mechanisms, (i.e., smart cards, token generators, etc.) to gain access to credentials that can be used to access systems, services, and network resources.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1111 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能针对多因素身份验证机制，以获取可用于访问系统、服务和网络资源的凭据。对手也可能拦截其他 MFA 方法并用其进行身份验证。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "针对多因素身份验证机制",
+        "source_quote": "Adversaries may target multi-factor authentication (MFA) mechanisms"
+      },
+      {
+        "value": "使用键盘记录器获取与智能卡关联的密码",
+        "source_quote": "a keylogger will need to be used to obtain the password associated with a smart card during normal use."
+      },
+      {
+        "value": "连接到网络资源",
+        "source_quote": "an adversary can connect to a network resource using the infected system"
+      },
+      {
+        "value": "代理身份验证",
+        "source_quote": "to proxy the authentication with the inserted hardware token."
+      },
+      {
+        "value": "使用键盘记录器针对其他硬件令牌",
+        "source_quote": "employ a keylogger to similarly target other hardware tokens"
+      },
+      {
+        "value": "捕获令牌输入",
+        "source_quote": "Capturing token input"
+      },
+      {
+        "value": "拦截其他 MFA 方法并用于身份验证",
+        "source_quote": "Other methods of MFA may be intercepted and used by an adversary to authenticate."
+      },
+      {
+        "value": "入侵短信服务以窃取发送给用户手机的 MFA 代码",
+        "source_quote": "an adversary may compromise an SMS messaging service in order to steal MFA codes sent to users’ phones."
+      }
+    ],
+    "objects": [
+      {
+        "value": "多因素身份验证（MFA）机制",
+        "source_quote": "multi-factor authentication (MFA) mechanisms"
+      },
+      {
+        "value": "凭据",
+        "source_quote": "credentials that can be used to access systems, services, and network resources."
+      },
+      {
+        "value": "智能卡关联的密码",
+        "source_quote": "the password associated with a smart card"
+      },
+      {
+        "value": "其他硬件令牌，例如 RSA SecurID",
+        "source_quote": "other hardware tokens, such as RSA SecurID."
+      },
+      {
+        "value": "令牌输入（包括用户的个人识别码）",
+        "source_quote": "Capturing token input (including a user's personal identification code)"
+      },
+      {
+        "value": "通过带外通信发送的一次性代码（电子邮件、短信）",
+        "source_quote": "one-time codes to be sent via out-of-band communications (email, SMS)."
+      },
+      {
+        "value": "短信服务",
+        "source_quote": "an SMS messaging service"
+      },
+      {
+        "value": "发送给用户手机的 MFA 代码",
+        "source_quote": "MFA codes sent to users’ phones."
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取可用于访问系统、服务和网络资源的凭据",
+        "source_quote": "to gain access to credentials that can be used to access systems, services, and network resources."
+      },
+      {
+        "value": "窃取发送给用户手机的 MFA 代码",
+        "source_quote": "in order to steal MFA codes sent to users’ phones."
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "如果使用智能卡进行多因素身份验证，则需要使用键盘记录器获取正常使用期间与智能卡关联的密码。",
+      "source_quote": "If a smart card is used for multi-factor authentication, then a keylogger will need to be used to obtain the password associated with a smart card during normal use."
+    },
+    {
+      "value": "如果设备和/或服务未得到保护，则可能容易遭到拦截。",
+      "source_quote": "If the device and/or service is not secured, then it may be vulnerable to interception."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:44:24.752489+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

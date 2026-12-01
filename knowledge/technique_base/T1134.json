@@ -1,0 +1,119 @@
+{
+  "technique_id": "T1134",
+  "technique_name": "Access Token Manipulation",
+  "card_tier": "base",
+  "official_description": "Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls. Windows uses access tokens to determine the ownership of a running process. A user can manipulate access tokens to make a running process appear as though it is the child of a different process or belongs to someone other than the user that started the process. When this occurs, the process also takes on the security context associated with the new token.\n\nAn adversary can use built-in Windows API functions to copy access tokens from existing processes; this is known as token stealing. These token can then be applied to an existing process (i.e. [Token Impersonation/Theft](https://attack.mitre.org/techniques/T1134/001)) or used to spawn a new process (i.e. [Create Process with Token](https://attack.mitre.org/techniques/T1134/002)). An adversary must already be in a privileged user context (i.e. administrator) to steal a token. However, adversaries commonly use token stealing to elevate their security context from the administrator level to the SYSTEM level. An adversary can then use a token to authenticate to a remote system as the account for that token if the account has appropriate permissions on the remote system.(Citation: Pentestlab Token Manipulation)\n\nAny standard user can use the <code>runas</code> command, and the Windows API functions, to create impersonation tokens; it does not require access to an administrator account. There are also other mechanisms, such as Active Directory fields, that can be used to modify access tokens.",
+  "core_behavior": "Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1134 (Access Token Manipulation)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1134 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可修改访问令牌，使操作以不同的用户或系统安全上下文执行，从而执行操作并绕过访问控制。访问令牌也可从现有进程复制，并应用于现有进程或用于启动新进程。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "修改访问令牌",
+        "source_quote": "modify access tokens"
+      },
+      {
+        "value": "从现有进程复制访问令牌",
+        "source_quote": "copy access tokens from existing processes"
+      },
+      {
+        "value": "将令牌应用于现有进程",
+        "source_quote": "applied to an existing process"
+      },
+      {
+        "value": "使用令牌启动新进程",
+        "source_quote": "used to spawn a new process"
+      },
+      {
+        "value": "使用令牌向远程系统进行身份验证",
+        "source_quote": "use a token to authenticate to a remote system as the account for that token"
+      },
+      {
+        "value": "创建模拟令牌",
+        "source_quote": "create impersonation tokens"
+      }
+    ],
+    "objects": [
+      {
+        "value": "访问令牌",
+        "source_quote": "access tokens"
+      },
+      {
+        "value": "运行中的进程",
+        "source_quote": "a running process"
+      },
+      {
+        "value": "现有进程",
+        "source_quote": "existing processes"
+      },
+      {
+        "value": "远程系统",
+        "source_quote": "a remote system"
+      },
+      {
+        "value": "模拟令牌",
+        "source_quote": "impersonation tokens"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "执行操作并绕过访问控制",
+        "source_quote": "to perform actions and bypass access controls"
+      },
+      {
+        "value": "将安全上下文从管理员级别提升到 SYSTEM 级别",
+        "source_quote": "elevate their security context from the administrator level to the SYSTEM level"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "对手必须已经处于特权用户上下文中（例如管理员）才能窃取令牌。",
+      "source_quote": "An adversary must already be in a privileged user context (i.e. administrator) to steal a token."
+    },
+    {
+      "value": "任何标准用户都可以使用 runas 命令和 Windows API 函数创建模拟令牌；这不需要访问管理员帐户。",
+      "source_quote": "Any standard user can use the <code>runas</code> command, and the Windows API functions, to create impersonation tokens; it does not require access to an administrator account."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:48:31.651309+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

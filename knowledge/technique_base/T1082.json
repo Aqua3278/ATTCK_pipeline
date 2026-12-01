@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1082",
+  "technique_name": "System Information Discovery",
+  "card_tier": "base",
+  "official_description": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture. Adversaries may use this information to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions. This behavior is distinct from [Local Storage Discovery](https://attack.mitre.org/techniques/T1680) which is an adversary's discovery of local drive, disks and/or volumes.\n\nTools such as [Systeminfo](https://attack.mitre.org/software/S0096) can be used to gather detailed system information. If running with privileged access, a breakdown of system data can be gathered through the <code>systemsetup</code> configuration tool on macOS. Adversaries may leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to gather detailed system information (e.g. <code>show version</code>).(Citation: US-CERT-TA18-106A) On ESXi servers, threat actors may gather system information from various esxcli utilities, such as `system hostname get` and `system version get`.(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)(Citation: Varonis)\n\nInfrastructure as a Service (IaaS) cloud providers such as AWS, GCP, and Azure allow access to instance and virtual machine information via APIs. Successful authenticated API calls can return data such as the operating system platform and status of a particular instance or the model view of a virtual machine.(Citation: Amazon Describe Instance)(Citation: Google Instances Resource)(Citation: Microsoft Virutal Machine API)\n\n[System Information Discovery](https://attack.mitre.org/techniques/T1082) combined with information gathered from other forms of discovery and reconnaissance can drive payload development and concealment.(Citation: OSX.FairyTale)(Citation: 20 macOS Common Tools and Techniques) ",
+  "core_behavior": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1082 (System Information Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1082 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对操作系统和硬件获取详细信息，并可能利用这些信息调整后续行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "获取详细信息",
+        "source_quote": "get detailed information"
+      },
+      {
+        "value": "收集详细系统信息",
+        "source_quote": "gather detailed system information"
+      },
+      {
+        "value": "利用此信息调整后续行为",
+        "source_quote": "use this information to shape follow-on behaviors"
+      }
+    ],
+    "objects": [
+      {
+        "value": "操作系统和硬件",
+        "source_quote": "the operating system and hardware"
+      },
+      {
+        "value": "版本、补丁、热修复、服务包和架构",
+        "source_quote": "version, patches, hotfixes, service packs, and architecture"
+      },
+      {
+        "value": "实例或虚拟机信息",
+        "source_quote": "instance and virtual machine information"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "调整后续行为，包括是否完全感染目标和/或尝试特定操作",
+        "source_quote": "to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions"
+      },
+      {
+        "value": "推动载荷开发和隐蔽",
+        "source_quote": "can drive payload development and concealment"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "此行为与对本地驱动器、磁盘和/或卷的发现不同。",
+      "source_quote": "This behavior is distinct from [Local Storage Discovery](https://attack.mitre.org/techniques/T1680) which is an adversary's discovery of local drive, disks and/or volumes."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:39:46.388155+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

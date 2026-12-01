@@ -1,0 +1,94 @@
+{
+  "technique_id": "T1006",
+  "technique_name": "Direct Volume Access",
+  "card_tier": "base",
+  "official_description": "Adversaries may directly access a volume to bypass file access controls and file system monitoring. Windows allows programs to have direct access to logical volumes. Programs with direct access may read and write files directly from the drive by analyzing file system data structures. This technique may bypass Windows file access controls as well as file system monitoring tools.(Citation: Hakobyan 2009)\n\nUtilities, such as `NinjaCopy`, exist to perform these actions in PowerShell.(Citation: Github PowerSploit Ninjacopy) Adversaries may also use built-in or third-party utilities (such as `vssadmin`, `wbadmin`, and [esentutl](https://attack.mitre.org/software/S0404)) to create shadow copies or backups of data from system volumes.(Citation: LOLBAS Esentutl)",
+  "core_behavior": "Adversaries may directly access a volume to bypass file access controls and file system monitoring.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1006 (Direct Volume Access)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may directly access a volume to bypass file access controls and file system monitoring.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may directly access a volume to bypass file access controls and file system monitoring.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1006 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能直接访问卷，以绕过文件访问控制和文件系统监控。具备直接访问权限的程序可以分析文件系统数据结构，直接从驱动器读取和写入文件。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "直接访问卷",
+        "source_quote": "directly access a volume"
+      },
+      {
+        "value": "读取和写入文件",
+        "source_quote": "read and write files directly from the drive"
+      },
+      {
+        "value": "分析文件系统数据结构",
+        "source_quote": "analyzing file system data structures"
+      },
+      {
+        "value": "创建卷影副本或备份",
+        "source_quote": "create shadow copies or backups of data from system volumes"
+      }
+    ],
+    "objects": [
+      {
+        "value": "卷",
+        "source_quote": "a volume"
+      },
+      {
+        "value": "文件",
+        "source_quote": "files"
+      },
+      {
+        "value": "文件系统数据结构",
+        "source_quote": "file system data structures"
+      },
+      {
+        "value": "系统卷中的数据",
+        "source_quote": "data from system volumes"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "绕过文件访问控制和文件系统监控",
+        "source_quote": "to bypass file access controls and file system monitoring"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:19:05.591030+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

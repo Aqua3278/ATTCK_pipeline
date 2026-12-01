@@ -1,0 +1,130 @@
+{
+  "technique_id": "T1654",
+  "technique_name": "Log Enumeration",
+  "card_tier": "base",
+  "official_description": "Adversaries may enumerate system and service logs to find useful data. These logs may highlight various types of valuable insights for an adversary, such as user authentication records ([Account Discovery](https://attack.mitre.org/techniques/T1087)), security or vulnerable software ([Software Discovery](https://attack.mitre.org/techniques/T1518)), or hosts within a compromised network ([Remote System Discovery](https://attack.mitre.org/techniques/T1018)).\n\nHost binaries may be leveraged to collect system logs. Examples include using `wevtutil.exe` or [PowerShell](https://attack.mitre.org/techniques/T1059/001) on Windows to access and/or export security event information.(Citation: WithSecure Lazarus-NoPineapple Threat Intel Report 2023)(Citation: Cadet Blizzard emerges as novel threat actor) In cloud environments, adversaries may leverage utilities such as the Azure VM Agent’s `CollectGuestLogs.exe` to collect security logs from cloud hosted infrastructure.(Citation: SIM Swapping and Abuse of the Microsoft Azure Serial Console)\n\nAdversaries may also target centralized logging infrastructure such as SIEMs. Logs may also be bulk exported and sent to adversary-controlled infrastructure for offline analysis.\n\nIn addition to gaining a better understanding of the environment, adversaries may also monitor logs in real time to track incident response procedures. This may allow them to adjust their techniques in order to maintain persistence or evade defenses.(Citation: Permiso GUI-Vil 2023)",
+  "core_behavior": "Adversaries may enumerate system and service logs to find useful data.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1654 (Log Enumeration)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may enumerate system and service logs to find useful data.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may enumerate system and service logs to find useful data.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1654 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能枚举系统和服务日志以寻找有用数据，也可能实时监控日志以跟踪事件响应流程，并据此调整技术以维持持久性或规避防御。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "枚举",
+        "source_quote": "enumerate system and service logs"
+      },
+      {
+        "value": "收集",
+        "source_quote": "collect system logs"
+      },
+      {
+        "value": "访问和/或导出",
+        "source_quote": "access and/or export security event information"
+      },
+      {
+        "value": "收集",
+        "source_quote": "collect security logs from cloud hosted infrastructure"
+      },
+      {
+        "value": "以批量方式导出并发送",
+        "source_quote": "bulk exported and sent to adversary-controlled infrastructure"
+      },
+      {
+        "value": "实时监控",
+        "source_quote": "monitor logs in real time"
+      },
+      {
+        "value": "调整技术",
+        "source_quote": "adjust their techniques"
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统和服务日志",
+        "source_quote": "system and service logs"
+      },
+      {
+        "value": "系统日志",
+        "source_quote": "system logs"
+      },
+      {
+        "value": "安全事件信息",
+        "source_quote": "security event information"
+      },
+      {
+        "value": "云托管基础设施中的安全日志",
+        "source_quote": "security logs from cloud hosted infrastructure"
+      },
+      {
+        "value": "集中式日志基础设施（例如 SIEM）",
+        "source_quote": "centralized logging infrastructure such as SIEMs"
+      },
+      {
+        "value": "日志",
+        "source_quote": "Logs may also be bulk exported"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "寻找有用数据",
+        "source_quote": "to find useful data"
+      },
+      {
+        "value": "离线分析",
+        "source_quote": "for offline analysis"
+      },
+      {
+        "value": "更好地了解环境",
+        "source_quote": "gaining a better understanding of the environment"
+      },
+      {
+        "value": "跟踪事件响应流程",
+        "source_quote": "to track incident response procedures"
+      },
+      {
+        "value": "维持持久性或规避防御",
+        "source_quote": "in order to maintain persistence or evade defenses"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:31:08.921512+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

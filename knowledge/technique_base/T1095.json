@@ -1,0 +1,107 @@
+{
+  "technique_id": "T1095",
+  "technique_name": "Non-Application Layer Protocol",
+  "card_tier": "base",
+  "official_description": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive.(Citation: Wikipedia OSI) Specific examples include use of network layer protocols, such as the Internet Control Message Protocol (ICMP), transport layer protocols, such as the User Datagram Protocol (UDP), session layer protocols, such as Socket Secure (SOCKS), as well as redirected/tunneled protocols, such as Serial over LAN (SOL).\n\nICMP communication between hosts is one example.(Citation: Cisco Synful Knock Evolution) Because ICMP is part of the Internet Protocol Suite, it is required to be implemented by all IP-compatible hosts.(Citation: Microsoft ICMP) However, it is not as commonly monitored as other Internet Protocols such as TCP or UDP and may be used by adversaries to hide communications.\n\nIn ESXi environments, adversaries may leverage the Virtual Machine Communication Interface (VMCI) for communication between guest virtual machines and the ESXi host. This traffic is similar to client-server communications on traditional network sockets but is localized to the physical machine running the ESXi host, meaning it does not traverse external networks (routers, switches). This results in communications that are invisible to external monitoring and standard networking tools like tcpdump, netstat, nmap, and Wireshark. By adding a VMCI backdoor to a compromised ESXi host, adversaries may persistently regain access from any guest VM to the compromised ESXi host’s backdoor, regardless of network segmentation or firewall rules in place.(Citation: Google Cloud Threat Intelligence VMWare ESXi Zero-Day 2023)",
+  "core_behavior": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1095 (Non-Application Layer Protocol)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1095 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能使用 OSI 非应用层协议，在主机与 C2 服务器之间或受感染主机之间通信。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "使用 OSI 非应用层协议",
+        "source_quote": "Adversaries may use an OSI non-application layer protocol"
+      },
+      {
+        "value": "利用 VMCI 进行通信",
+        "source_quote": "adversaries may leverage the Virtual Machine Communication Interface (VMCI) for communication between guest virtual machines and the ESXi host."
+      },
+      {
+        "value": "向被攻陷 ESXi 主机添加 VMCI 后门",
+        "source_quote": "By adding a VMCI backdoor to a compromised ESXi host"
+      },
+      {
+        "value": "从任意来宾 VM 持续重新获得对被攻陷 ESXi 主机后门的访问",
+        "source_quote": "adversaries may persistently regain access from any guest VM to the compromised ESXi host’s backdoor"
+      }
+    ],
+    "objects": [
+      {
+        "value": "OSI 非应用层协议",
+        "source_quote": "an OSI non-application layer protocol"
+      },
+      {
+        "value": "主机与 C2 服务器",
+        "source_quote": "host and C2 server"
+      },
+      {
+        "value": "网络中的受感染主机",
+        "source_quote": "infected hosts within a network"
+      },
+      {
+        "value": "来宾虚拟机与 ESXi 主机",
+        "source_quote": "guest virtual machines and the ESXi host"
+      },
+      {
+        "value": "VMCI 后门",
+        "source_quote": "a VMCI backdoor"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "在主机与 C2 服务器之间或受感染主机之间通信",
+        "source_quote": "for communication between host and C2 server or among infected hosts within a network"
+      },
+      {
+        "value": "从任意来宾 VM 持续重新获得对被攻陷 ESXi 主机后门的访问",
+        "source_quote": "persistently regain access from any guest VM to the compromised ESXi host’s backdoor"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "VMCI 通信发生在运行 ESXi 主机的物理机器上，不经过外部网络。",
+      "source_quote": "This traffic is similar to client-server communications on traditional network sockets but is localized to the physical machine running the ESXi host, meaning it does not traverse external networks (routers, switches)."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:41:42.888675+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

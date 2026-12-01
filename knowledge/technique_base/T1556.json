@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1556",
+  "technique_name": "Modify Authentication Process",
+  "card_tier": "base",
+  "official_description": "Adversaries may modify authentication mechanisms and processes to access user credentials or enable otherwise unwarranted access to accounts. The authentication process is handled by mechanisms, such as the Local Security Authentication Server (LSASS) process and the Security Accounts Manager (SAM) on Windows, pluggable authentication modules (PAM) on Unix-based systems, and authorization plugins on MacOS systems, responsible for gathering, storing, and validating credentials. By modifying an authentication process, an adversary may be able to authenticate to a service or system without using [Valid Accounts](https://attack.mitre.org/techniques/T1078).\n\nAdversaries may maliciously modify a part of this process to either reveal credentials or bypass authentication mechanisms. Compromised credentials or access may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access and remote desktop.",
+  "core_behavior": "Adversaries may modify authentication mechanisms and processes to access user credentials or enable otherwise unwarranted access to accounts.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1556 (Modify Authentication Process)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may modify authentication mechanisms and processes to access user credentials or enable otherwise unwarranted access to accounts.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may modify authentication mechanisms and processes to access user credentials or enable otherwise unwarranted access to accounts.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1556 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能修改认证机制和流程，以获取用户凭据或实现对账户的非授权访问。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "修改认证机制和流程",
+        "source_quote": "modify authentication mechanisms and processes"
+      },
+      {
+        "value": "恶意修改认证流程的一部分",
+        "source_quote": "maliciously modify a part of this process"
+      },
+      {
+        "value": "揭露凭据",
+        "source_quote": "reveal credentials"
+      },
+      {
+        "value": "绕过认证机制",
+        "source_quote": "bypass authentication mechanisms"
+      },
+      {
+        "value": "在不使用有效账户的情况下向服务或系统进行认证",
+        "source_quote": "authenticate to a service or system without using [Valid Accounts](https://attack.mitre.org/techniques/T1078)."
+      }
+    ],
+    "objects": [
+      {
+        "value": "认证机制和流程",
+        "source_quote": "authentication mechanisms and processes"
+      },
+      {
+        "value": "用户凭据",
+        "source_quote": "user credentials"
+      },
+      {
+        "value": "账户",
+        "source_quote": "accounts"
+      },
+      {
+        "value": "服务或系统",
+        "source_quote": "a service or system"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取用户凭据或实现对账户的非授权访问",
+        "source_quote": "to access user credentials or enable otherwise unwarranted access to accounts"
+      },
+      {
+        "value": "揭露凭据或绕过认证机制",
+        "source_quote": "to either reveal credentials or bypass authentication mechanisms"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:10:40.884657+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

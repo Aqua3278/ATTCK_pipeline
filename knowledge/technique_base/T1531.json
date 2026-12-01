@@ -1,0 +1,114 @@
+{
+  "technique_id": "T1531",
+  "technique_name": "Account Access Removal",
+  "card_tier": "base",
+  "official_description": "Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users. Accounts may be deleted, locked, or manipulated (ex: changed credentials, revoked permissions for SaaS platforms such as Sharepoint) to remove access to accounts.(Citation: Obsidian Security SaaS Ransomware June 2023) Adversaries may also subsequently log off and/or perform a [System Shutdown/Reboot](https://attack.mitre.org/techniques/T1529) to set malicious changes into place.(Citation: CarbonBlack LockerGoga 2019)(Citation: Unit42 LockerGoga 2019)\n\nIn Windows, [Net](https://attack.mitre.org/software/S0039) utility, <code>Set-LocalUser</code> and <code>Set-ADAccountPassword</code> [PowerShell](https://attack.mitre.org/techniques/T1059/001) cmdlets may be used by adversaries to modify user accounts. Accounts could also be disabled by Group Policy. In Linux, the <code>passwd</code> utility may be used to change passwords. On ESXi servers, accounts can be removed or modified via esxcli (`system account set`, `system account remove`).\n\nAdversaries who use ransomware or similar attacks may first perform this and other Impact behaviors, such as [Data Destruction](https://attack.mitre.org/techniques/T1485) and [Defacement](https://attack.mitre.org/techniques/T1491), in order to impede incident response/recovery before completing the [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486) objective. ",
+  "core_behavior": "Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1531 (Account Access Removal)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1531 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "通过删除、锁定或操纵合法用户使用的账户来限制其访问，从而中断系统和网络资源的可用性。攻击者也可能随后注销用户或执行系统关机/重启。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "限制对账户的访问",
+        "source_quote": "inhibiting access to accounts utilized by legitimate users"
+      },
+      {
+        "value": "删除、锁定或操纵账户",
+        "source_quote": "Accounts may be deleted, locked, or manipulated"
+      },
+      {
+        "value": "注销用户或执行系统关机/重启",
+        "source_quote": "log off and/or perform a [System Shutdown/Reboot](https://attack.mitre.org/techniques/T1529)"
+      },
+      {
+        "value": "修改用户账户",
+        "source_quote": "may be used by adversaries to modify user accounts"
+      },
+      {
+        "value": "禁用账户",
+        "source_quote": "Accounts could also be disabled by Group Policy."
+      },
+      {
+        "value": "更改密码",
+        "source_quote": "the <code>passwd</code> utility may be used to change passwords."
+      },
+      {
+        "value": "移除或修改账户",
+        "source_quote": "accounts can be removed or modified via esxcli (`system account set`, `system account remove`)."
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统和网络资源",
+        "source_quote": "system and network resources"
+      },
+      {
+        "value": "合法用户使用的账户",
+        "source_quote": "accounts utilized by legitimate users"
+      },
+      {
+        "value": "用户账户",
+        "source_quote": "user accounts"
+      },
+      {
+        "value": "密码",
+        "source_quote": "change passwords."
+      }
+    ],
+    "purpose": [
+      {
+        "value": "中断系统和网络资源的可用性",
+        "source_quote": "interrupt availability of system and network resources"
+      },
+      {
+        "value": "移除对账户的访问",
+        "source_quote": "to remove access to accounts."
+      },
+      {
+        "value": "在完成数据加密以造成影响的目标之前，阻碍事件响应或恢复",
+        "source_quote": "in order to impede incident response/recovery before completing the [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486) objective."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:05:50.778513+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

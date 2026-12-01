@@ -1,0 +1,130 @@
+{
+  "technique_id": "T1090",
+  "technique_name": "Proxy",
+  "card_tier": "base",
+  "official_description": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap.(Citation: Trend Micro APT Attack Tools) Adversaries use these types of proxies to manage command and control communications, reduce the number of simultaneous outbound network connections, provide resiliency in the face of connection loss, or to ride over existing trusted communications paths between victims to avoid suspicion. Adversaries may chain together multiple proxies to further disguise the source of malicious traffic.\n\nAdversaries can also take advantage of routing schemes in Content Delivery Networks (CDNs) to proxy command and control traffic.",
+  "core_behavior": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1090 (Proxy)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1090 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "使用连接代理转发系统间的网络流量",
+        "source_quote": "use a connection proxy to direct network traffic between systems"
+      },
+      {
+        "value": "充当与命令与控制服务器通信的中介",
+        "source_quote": "act as an intermediary for network communications to a command and control server"
+      },
+      {
+        "value": "管理命令与控制通信",
+        "source_quote": "use these types of proxies to manage command and control communications"
+      },
+      {
+        "value": "减少同时发生的出站网络连接数量",
+        "source_quote": "reduce the number of simultaneous outbound network connections"
+      },
+      {
+        "value": "在连接丢失时提供韧性",
+        "source_quote": "provide resiliency in the face of connection loss"
+      },
+      {
+        "value": "利用受害者之间现有的可信通信路径",
+        "source_quote": "ride over existing trusted communications paths between victims"
+      },
+      {
+        "value": "串联多个代理",
+        "source_quote": "chain together multiple proxies"
+      },
+      {
+        "value": "利用内容分发网络中的路由方案代理命令与控制流量",
+        "source_quote": "take advantage of routing schemes in Content Delivery Networks (CDNs) to proxy command and control traffic"
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统之间的网络流量",
+        "source_quote": "network traffic between systems"
+      },
+      {
+        "value": "到命令与控制服务器的网络通信",
+        "source_quote": "network communications to a command and control server"
+      },
+      {
+        "value": "命令与控制通信",
+        "source_quote": "command and control communications"
+      },
+      {
+        "value": "同时发生的出站网络连接",
+        "source_quote": "simultaneous outbound network connections"
+      },
+      {
+        "value": "受害者之间现有的可信通信路径",
+        "source_quote": "existing trusted communications paths between victims"
+      },
+      {
+        "value": "恶意流量的来源",
+        "source_quote": "the source of malicious traffic"
+      },
+      {
+        "value": "命令与控制流量",
+        "source_quote": "command and control traffic"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "避免直接连接到其基础设施",
+        "source_quote": "to avoid direct connections to their infrastructure"
+      },
+      {
+        "value": "避免引起怀疑",
+        "source_quote": "to avoid suspicion"
+      },
+      {
+        "value": "进一步隐藏恶意流量的来源",
+        "source_quote": "to further disguise the source of malicious traffic"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:40:39.466102+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

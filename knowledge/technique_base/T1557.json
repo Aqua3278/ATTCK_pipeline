@@ -1,0 +1,126 @@
+{
+  "technique_id": "T1557",
+  "technique_name": "Adversary-in-the-Middle",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to position themselves between two or more networked devices using an adversary-in-the-middle (AiTM) technique to support follow-on behaviors such as [Network Sniffing](https://attack.mitre.org/techniques/T1040), [Transmitted Data Manipulation](https://attack.mitre.org/techniques/T1565/002), or replay attacks ([Exploitation for Credential Access](https://attack.mitre.org/techniques/T1212)). By abusing features of common networking protocols that can determine the flow of network traffic (e.g. ARP, DNS, LLMNR, etc.), adversaries may force a device to communicate through an adversary controlled system so they can collect information or perform additional actions.(Citation: Rapid7 MiTM Basics)\n\nFor example, adversaries may manipulate victim DNS settings to enable other malicious activities such as preventing/redirecting users from accessing legitimate sites and/or pushing additional malware.(Citation: ttint_rat)(Citation: dns_changer_trojans)(Citation: ad_blocker_with_miner) Adversaries may also manipulate DNS and leverage their position in order to intercept user credentials, including access tokens ([Steal Application Access Token](https://attack.mitre.org/techniques/T1528)) and session cookies ([Steal Web Session Cookie](https://attack.mitre.org/techniques/T1539)).(Citation: volexity_0day_sophos_FW)(Citation: Token tactics) [Downgrade Attack](https://attack.mitre.org/techniques/T1689)s can also be used to establish an AiTM position, such as by negotiating a less secure, deprecated, or weaker version of communication protocol (SSL/TLS) or encryption algorithm.(Citation: mitm_tls_downgrade_att)(Citation: taxonomy_downgrade_att_tls)(Citation: tlseminar_downgrade_att)\n\nAdversaries may also leverage the AiTM position to attempt to monitor and/or modify traffic, such as in [Transmitted Data Manipulation](https://attack.mitre.org/techniques/T1565/002). Adversaries can setup a position similar to AiTM to prevent traffic from flowing to the appropriate destination, potentially to impair defenses and/or in support of a [Network Denial of Service](https://attack.mitre.org/techniques/T1498).",
+  "core_behavior": "Adversaries may attempt to position themselves between two or more networked devices using an adversary-in-the-middle (AiTM) technique to support follow-on behaviors such as Network Sniffing, Transmitted Data Manipulation, or replay attacks (Exploitation for Credential Access).",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1557 (Adversary-in-the-Middle)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to position themselves between two or more networked devices using an adversary-in-the-middle (AiTM) technique to support follow-on behaviors such as Network Sniffing, Transmitted Data Manipulation, or replay attacks (Exploitation for Credential Access).",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to position themselves between two or more networked devices using an adversary-in-the-middle (AiTM) technique to support follow-on behaviors such as Network Sniffing, Transmitted Data Manipulation, or replay attacks (Exploitation for Credential Access).",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1557 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "将自己置于两个或多个联网设备之间",
+        "source_quote": "position themselves between two or more networked devices"
+      },
+      {
+        "value": "滥用可决定网络流量流向的常见网络协议特性",
+        "source_quote": "abusing features of common networking protocols that can determine the flow of network traffic"
+      },
+      {
+        "value": "迫使设备经由攻击者控制的系统通信",
+        "source_quote": "force a device to communicate through an adversary controlled system"
+      },
+      {
+        "value": "收集信息",
+        "source_quote": "collect information"
+      },
+      {
+        "value": "操纵受害者的 DNS 设置",
+        "source_quote": "manipulate victim DNS settings"
+      },
+      {
+        "value": "拦截用户凭证",
+        "source_quote": "intercept user credentials"
+      },
+      {
+        "value": "监视和/或修改流量",
+        "source_quote": "monitor and/or modify traffic"
+      },
+      {
+        "value": "阻止流量流向适当的目的地",
+        "source_quote": "prevent traffic from flowing to the appropriate destination"
+      }
+    ],
+    "objects": [
+      {
+        "value": "两个或多个联网设备",
+        "source_quote": "two or more networked devices"
+      },
+      {
+        "value": "网络流量的流向",
+        "source_quote": "the flow of network traffic"
+      },
+      {
+        "value": "信息",
+        "source_quote": "information"
+      },
+      {
+        "value": "受害者 DNS 设置",
+        "source_quote": "victim DNS settings"
+      },
+      {
+        "value": "用户凭证，包括访问令牌和会话 cookie",
+        "source_quote": "user credentials, including access tokens ([Steal Application Access Token](https://attack.mitre.org/techniques/T1528)) and session cookies ([Steal Web Session Cookie](https://attack.mitre.org/techniques/T1539))"
+      },
+      {
+        "value": "流量",
+        "source_quote": "traffic"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "支持后续行为，例如网络嗅探、传输数据操纵或重放攻击",
+        "source_quote": "to support follow-on behaviors such as [Network Sniffing](https://attack.mitre.org/techniques/T1040), [Transmitted Data Manipulation](https://attack.mitre.org/techniques/T1565/002), or replay attacks ([Exploitation for Credential Access](https://attack.mitre.org/techniques/T1212))"
+      },
+      {
+        "value": "收集信息或执行额外操作",
+        "source_quote": "so they can collect information or perform additional actions"
+      },
+      {
+        "value": "损害防御和/或支持网络拒绝服务",
+        "source_quote": "potentially to impair defenses and/or in support of a [Network Denial of Service](https://attack.mitre.org/techniques/T1498)"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:11:05.672982+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

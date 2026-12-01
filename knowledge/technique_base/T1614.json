@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1614",
+  "technique_name": "System Location Discovery",
+  "card_tier": "base",
+  "official_description": "\nAdversaries may gather information in an attempt to calculate the geographical location of a victim host. Adversaries may use the information from [System Location Discovery](https://attack.mitre.org/techniques/T1614) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.\n\nAdversaries may attempt to infer the location of a system using various system checks, such as time zone, keyboard layout, and/or language settings.(Citation: FBI Ragnar Locker 2020)(Citation: Sophos Geolocation 2016)(Citation: Bleepingcomputer RAT malware 2020) Windows API functions such as <code>GetLocaleInfoW</code> can also be used to determine the locale of the host.(Citation: FBI Ragnar Locker 2020) In cloud environments, an instance's availability zone may also be discovered by accessing the instance metadata service from the instance.(Citation: AWS Instance Identity Documents)(Citation: Microsoft Azure Instance Metadata 2021)\n\nAdversaries may also attempt to infer the location of a victim host using IP addressing, such as via online geolocation IP-lookup services.(Citation: Securelist Trasparent Tribe 2020)(Citation: Sophos Geolocation 2016)",
+  "core_behavior": "Adversaries may gather information in an attempt to calculate the geographical location of a victim host.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1614 (System Location Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may gather information in an attempt to calculate the geographical location of a victim host.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may gather information in an attempt to calculate the geographical location of a victim host.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1614 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手收集信息以尝试计算受害主机的地理位置，并可利用系统检查、实例元数据或 IP 地址推断位置。相关信息可用于自动化发现中调整后续行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "收集信息以尝试计算地理位置",
+        "source_quote": "gather information in an attempt to calculate the geographical location"
+      },
+      {
+        "value": "使用系统检查推断位置",
+        "source_quote": "infer the location of a system using various system checks"
+      },
+      {
+        "value": "使用 GetLocaleInfoW 确定主机区域设置",
+        "source_quote": "GetLocaleInfoW</code> can also be used to determine the locale of the host."
+      },
+      {
+        "value": "通过访问实例元数据服务发现可用区",
+        "source_quote": "an instance's availability zone may also be discovered by accessing the instance metadata service from the instance."
+      },
+      {
+        "value": "使用 IP 寻址推断位置",
+        "source_quote": "infer the location of a victim host using IP addressing"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受害主机的地理位置",
+        "source_quote": "the geographical location of a victim host"
+      },
+      {
+        "value": "时区、键盘布局和语言设置",
+        "source_quote": "time zone, keyboard layout, and/or language settings"
+      },
+      {
+        "value": "主机的区域设置",
+        "source_quote": "the locale of the host"
+      },
+      {
+        "value": "实例的可用区",
+        "source_quote": "an instance's availability zone"
+      },
+      {
+        "value": "IP 寻址",
+        "source_quote": "IP addressing"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "在自动化发现期间塑造后续行为，包括是否完全感染目标和/或尝试特定操作",
+        "source_quote": "to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:24:45.474635+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

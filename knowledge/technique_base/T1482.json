@@ -1,0 +1,79 @@
+{
+  "technique_id": "T1482",
+  "technique_name": "Domain Trust Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to gather information on domain trust relationships that may be used to identify lateral movement opportunities in Windows multi-domain/forest environments. Domain trusts provide a mechanism for a domain to allow access to resources based on the authentication procedures of another domain.(Citation: Microsoft Trusts) Domain trusts allow the users of the trusted domain to access resources in the trusting domain. The information discovered may help the adversary conduct [SID-History Injection](https://attack.mitre.org/techniques/T1134/005), [Pass the Ticket](https://attack.mitre.org/techniques/T1550/003), and [Kerberoasting](https://attack.mitre.org/techniques/T1558/003).(Citation: AdSecurity Forging Trust Tickets)(Citation: Harmj0y Domain Trusts) Domain trusts can be enumerated using the `DSEnumerateDomainTrusts()` Win32 API call, .NET methods, and LDAP.(Citation: Harmj0y Domain Trusts) The Windows utility [Nltest](https://attack.mitre.org/software/S0359) is known to be used by adversaries to enumerate domain trusts.(Citation: Microsoft Operation Wilysupply)",
+  "core_behavior": "Adversaries may attempt to gather information on domain trust relationships that may be used to identify lateral movement opportunities in Windows multi-domain/forest environments.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1482 (Domain Trust Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to gather information on domain trust relationships that may be used to identify lateral movement opportunities in Windows multi-domain/forest environments.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to gather information on domain trust relationships that may be used to identify lateral movement opportunities in Windows multi-domain/forest environments.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1482 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能收集有关域信任关系的信息，以识别横向移动机会。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "收集信息",
+        "source_quote": "gather information on domain trust relationships"
+      },
+      {
+        "value": "枚举域信任",
+        "source_quote": "enumerate domain trusts"
+      }
+    ],
+    "objects": [
+      {
+        "value": "域信任关系",
+        "source_quote": "domain trust relationships"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "识别横向移动机会",
+        "source_quote": "identify lateral movement opportunities"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "描述的环境为 Windows 多域/林环境。",
+      "source_quote": "in Windows multi-domain/forest environments"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:59:55.319449+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

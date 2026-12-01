@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1007",
+  "technique_name": "System Service Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may try to gather information about registered local system services. Adversaries may obtain information about services using tools as well as OS utility commands such as <code>sc query</code>, <code>tasklist /svc</code>, <code>systemctl --type=service</code>, and <code>net start</code>. Adversaries may also gather information about schedule tasks via commands such as `schtasks` on Windows or `crontab -l` on Linux and macOS.(Citation: Elastic Security Labs GOSAR 2024)(Citation: SentinelLabs macOS Malware 2021)(Citation: Splunk Linux Gormir 2024)(Citation: Aquasec Kinsing 2020)\n\nAdversaries may use the information from [System Service Discovery](https://attack.mitre.org/techniques/T1007) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
+  "core_behavior": "Adversaries may try to gather information about registered local system services.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1007 (System Service Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may try to gather information about registered local system services.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may try to gather information about registered local system services.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1007 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能收集有关已注册本地系统服务的信息，也可能收集有关计划任务的信息。对手可在自动化发现期间利用这些信息来调整后续行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "收集信息",
+        "source_quote": "gather information"
+      },
+      {
+        "value": "获取信息",
+        "source_quote": "obtain information"
+      },
+      {
+        "value": "使用信息来调整后续行为",
+        "source_quote": "use the information from [System Service Discovery](https://attack.mitre.org/techniques/T1007) during automated discovery to shape follow-on behaviors"
+      }
+    ],
+    "objects": [
+      {
+        "value": "已注册的本地系统服务",
+        "source_quote": "registered local system services"
+      },
+      {
+        "value": "服务",
+        "source_quote": "services"
+      },
+      {
+        "value": "计划任务",
+        "source_quote": "schedule tasks"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "调整后续行为，包括是否完全感染目标和/或尝试特定行动",
+        "source_quote": "to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:19:22.410905+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

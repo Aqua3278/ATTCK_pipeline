@@ -1,0 +1,107 @@
+{
+  "technique_id": "T1018",
+  "technique_name": "Remote System Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system. Functionality could exist within remote access tools to enable this, but utilities available on the operating system could also be used such as  [Ping](https://attack.mitre.org/software/S0097), <code>net view</code> using [Net](https://attack.mitre.org/software/S0039), or, on ESXi servers, `esxcli network diag ping`.\n\nAdversaries may also analyze data from local host files (ex: <code>C:\\Windows\\System32\\Drivers\\etc\\hosts</code> or <code>/etc/hosts</code>) or other passive means (such as local [Arp](https://attack.mitre.org/software/S0099) cache entries) in order to discover the presence of remote systems in an environment.\n\nAdversaries may also target discovery of network infrastructure as well as leverage [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) commands on network devices to gather detailed information about systems within a network (e.g. <code>show cdp neighbors</code>, <code>show arp</code>).(Citation: US-CERT-TA18-106A)(Citation: CISA AR21-126A FIVEHANDS May 2021)  \n",
+  "core_behavior": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1018 (Remote System Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1018 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "通过网络标识、主机文件或其他被动数据发现环境中的远程系统，并可收集网络内系统的详细信息。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "get a listing",
+        "source_quote": "get a listing of other systems"
+      },
+      {
+        "value": "analyze data",
+        "source_quote": "analyze data from local host files"
+      },
+      {
+        "value": "discover the presence",
+        "source_quote": "discover the presence of remote systems in an environment"
+      },
+      {
+        "value": "target discovery",
+        "source_quote": "target discovery of network infrastructure"
+      },
+      {
+        "value": "gather detailed information",
+        "source_quote": "gather detailed information about systems within a network"
+      }
+    ],
+    "objects": [
+      {
+        "value": "other systems",
+        "source_quote": "other systems by IP address, hostname, or other logical identifier"
+      },
+      {
+        "value": "local host files",
+        "source_quote": "local host files"
+      },
+      {
+        "value": "local Arp cache entries",
+        "source_quote": "local [Arp](https://attack.mitre.org/software/S0099) cache entries"
+      },
+      {
+        "value": "network infrastructure",
+        "source_quote": "network infrastructure"
+      },
+      {
+        "value": "systems within a network",
+        "source_quote": "systems within a network"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "for Lateral Movement from the current system",
+        "source_quote": "may be used for Lateral Movement from the current system"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "The listing concerns other systems on a network.",
+      "source_quote": "other systems by IP address, hostname, or other logical identifier on a network"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:21:18.776869+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

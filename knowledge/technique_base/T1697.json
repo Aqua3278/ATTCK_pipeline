@@ -1,0 +1,115 @@
+{
+  "technique_id": "T1697",
+  "technique_name": "Steal Application Specific Passwords",
+  "card_tier": "base",
+  "official_description": "Adversaries may steal Application Specific Passwords (ASPs) to gain access to [Valid Accounts](https://attack.mitre.org/techniques/T1078), bypassing multifactor authentication (MFA) methods. ASPs are passwords typically used to give third-party applications or legacy devices (which do not support MFA methods) account access.(Citation: Application Specific Passwords)(Citation: Application Specific Passwords Push Sec) \n \nAn adversary may socially engineer a user into providing an ASP(Citation: UNC6293 ASP Creative Phishing Attack)(Citation: Application Specific Passwords Phishing) (using methods like [Phishing for Information](https://attack.mitre.org/techniques/T1598)), generate an ASP for an already compromised account,(Citation: Mandiant APT42-untangling)(Citation: TAG APT42) or obtain an ASP stored on a system. Afterward, adversaries may use the ASP to access [Valid Accounts](https://attack.mitre.org/techniques/T1078) and, in some cases, maintain [Persistence](https://attack.mitre.org/tactics/TA0003), bypassing any form of MFA set on the account. ",
+  "core_behavior": "Adversaries may steal Application Specific Passwords (ASPs) to gain access to Valid Accounts, bypassing multifactor authentication (MFA) methods.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1697 (Steal Application Specific Passwords)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may steal Application Specific Passwords (ASPs) to gain access to Valid Accounts, bypassing multifactor authentication (MFA) methods.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may steal Application Specific Passwords (ASPs) to gain access to Valid Accounts, bypassing multifactor authentication (MFA) methods.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1697 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能窃取应用专用密码，以访问有效账户并绕过多因素认证；这些密码也可能被用于维持持久性。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "窃取应用专用密码",
+        "source_quote": "steal Application Specific Passwords (ASPs)"
+      },
+      {
+        "value": "诱使用户提供应用专用密码",
+        "source_quote": "socially engineer a user into providing an ASP"
+      },
+      {
+        "value": "为已被入侵的账户生成应用专用密码",
+        "source_quote": "generate an ASP for an already compromised account"
+      },
+      {
+        "value": "获取存储在系统上的应用专用密码",
+        "source_quote": "obtain an ASP stored on a system"
+      },
+      {
+        "value": "使用应用专用密码访问有效账户",
+        "source_quote": "use the ASP to access [Valid Accounts](https://attack.mitre.org/techniques/T1078)"
+      }
+    ],
+    "objects": [
+      {
+        "value": "应用专用密码（ASPs）",
+        "source_quote": "Application Specific Passwords (ASPs)"
+      },
+      {
+        "value": "用户",
+        "source_quote": "a user"
+      },
+      {
+        "value": "已被入侵的账户",
+        "source_quote": "an already compromised account"
+      },
+      {
+        "value": "存储在系统上的应用专用密码",
+        "source_quote": "an ASP stored on a system"
+      },
+      {
+        "value": "有效账户",
+        "source_quote": "[Valid Accounts](https://attack.mitre.org/techniques/T1078)"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获得对有效账户的访问权限",
+        "source_quote": "to gain access to [Valid Accounts](https://attack.mitre.org/techniques/T1078)"
+      },
+      {
+        "value": "绕过多因素认证方法",
+        "source_quote": "bypassing multifactor authentication (MFA) methods"
+      },
+      {
+        "value": "在某些情况下维持持久性",
+        "source_quote": "in some cases, maintain [Persistence](https://attack.mitre.org/tactics/TA0003)"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "应用专用密码通常用于向不支持多因素认证方法的第三方应用或传统设备提供账户访问权限。",
+      "source_quote": "ASPs are passwords typically used to give third-party applications or legacy devices (which do not support MFA methods) account access."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:40:13.441681+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

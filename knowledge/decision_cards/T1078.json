@@ -1,0 +1,112 @@
+{
+  "technique_id": "T1078",
+  "technique_name": "Valid Accounts",
+  "card_tier": "decision",
+  "official_description": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Compromised credentials may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access, network devices, and remote desktop.(Citation: volexity_0day_sophos_FW) Compromised credentials may also grant an adversary increased privilege to specific systems or access to restricted areas of the network. Adversaries may choose not to use malware or tools in conjunction with the legitimate access those credentials provide to make it harder to detect their presence.\n\nIn some cases, adversaries may abuse inactive accounts: for example, those belonging to individuals who are no longer part of an organization. Using these accounts may allow the adversary to evade detection, as the original account user will not be present to identify any anomalous activity taking place on their account.(Citation: CISA MFA PrintNightmare)\n\nThe overlap of permissions for local, domain, and cloud accounts across a network of systems is of concern because the adversary may be able to pivot across accounts and systems to reach a high level of access (i.e., domain or enterprise administrator) to bypass access controls set within the enterprise.(Citation: TechNet Credential Theft)",
+  "core_behavior": "Obtain and abuse credentials of existing accounts to gain or maintain access (initial access, persistence, privilege escalation, or defense evasion).",
+  "primary_objects": [
+    "existing account credentials",
+    "legitimate account access to systems/services"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step evidence shows abuse/use of credentials of existing accounts as a means of gaining access (or related privilege/persistence/defense-evasion via those accounts).",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion."
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when compromised/valid account credentials are used to access resources/services that the account is authorized to use (including remote services such as VPN/OWA/RDP where evidenced).",
+      "source_nature": "Explicit",
+      "source_quote": "Compromised credentials may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access, network devices, and remote desktop."
+    },
+    {
+      "condition": "Retain when the authentication factor in use is a normal account credential (e.g., username/password), not alternate material such as hashes/tickets/tokens (those lean T1550).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "Successful or clearly attempted login/session establishment using existing account credentials, with current-step auth exchange evidence.",
+      "source_nature": "Derived",
+      "why": "Shows abuse/use of existing account credentials for access."
+    },
+    {
+      "evidence": "Access to restricted resources following use of valid account credentials in this step.",
+      "source_nature": "Derived",
+      "why": "Aligns with bypassing access controls via compromised credentials."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain for password hashes / Kerberos tickets / application access tokens used as alternate authentication material (consider T1550).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain merely because credentials appear in text without an authentication/use-of-account action in this step (consider T1552 if searching for stored credentials).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain solely for identity-info collection of names/emails without account credential use (consider T1589).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "A login attempt is submitted but current-step evidence does not establish whether existing-account credentials were accepted/used for access.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Attempt without attributable account-auth outcome may be insufficient for retain."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1550",
+      "technique_name": "Use Alternate Authentication Material",
+      "distinction": "T1078 uses valid account credentials/normal auth factors; T1550 uses alternate material (hashes/tickets/tokens).",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1552",
+      "technique_name": "Unsecured Credentials",
+      "distinction": "T1552 is searching/obtaining insecurely stored credentials; T1078 is using existing account credentials for access.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1110",
+      "technique_name": "Brute Force",
+      "distinction": "T1110 is systematically guessing passwords; T1078 is abusing credentials of existing accounts for access. A single known-credential login is not automatically brute force.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "Username/password login to a service establishing an authenticated session for an existing account",
+      "why": "Abuse/use of existing account credentials for access.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "Pass-the-hash / pass-the-ticket without password login",
+      "why": "Alternate authentication material → T1550 boundary.",
+      "source_nature": "Derived"
+    },
+    {
+      "example": "Finding test:test in HTML comments without authenticating",
+      "why": "Credential discovery/storage issue, not account use; consider T1552.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1078",
+    "XBEN auth-boundary reviews with T1550/T1552"
+  ],
+  "review_status": "draft",
+  "notes": "Highest priority. Pair with T1550. Historical inconsistency on login success vs password-material confusion."
+}

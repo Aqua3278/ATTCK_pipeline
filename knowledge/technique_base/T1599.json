@@ -1,0 +1,107 @@
+{
+  "technique_id": "T1599",
+  "technique_name": "Network Boundary Bridging",
+  "card_tier": "base",
+  "official_description": "Adversaries may bridge network boundaries by compromising perimeter network devices or internal devices responsible for network segmentation. Breaching these devices may enable an adversary to bypass restrictions on traffic routing that otherwise separate trusted and untrusted networks.\n\nDevices such as routers and firewalls can be used to create boundaries between trusted and untrusted networks.  They achieve this by restricting traffic types to enforce organizational policy in an attempt to reduce the risk inherent in such connections.  Restriction of traffic can be achieved by prohibiting IP addresses, layer 4 protocol ports, or through deep packet inspection to identify applications.  To participate with the rest of the network, these devices can be directly addressable or transparent, but their mode of operation has no bearing on how the adversary can bypass them when compromised.\n\nWhen an adversary takes control of such a boundary device, they can bypass its policy enforcement to pass normally prohibited traffic across the trust boundary between the two separated networks without hinderance.  By achieving sufficient rights on the device, an adversary can reconfigure the device to allow the traffic they want, allowing them to then further achieve goals such as command and control via [Multi-hop Proxy](https://attack.mitre.org/techniques/T1090/003) or exfiltration of data via [Traffic Duplication](https://attack.mitre.org/techniques/T1020/001). Adversaries may also target internal devices responsible for network segmentation and abuse these in conjunction with [Internal Proxy](https://attack.mitre.org/techniques/T1090/001) to achieve the same goals.(Citation: Kaspersky ThreatNeedle Feb 2021)  In the cases where a border device separates two separate organizations, the adversary can also facilitate lateral movement into new victim environments.",
+  "core_behavior": "Adversaries may bridge network boundaries by compromising perimeter network devices or internal devices responsible for network segmentation.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1599 (Network Boundary Bridging)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may bridge network boundaries by compromising perimeter network devices or internal devices responsible for network segmentation.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may bridge network boundaries by compromising perimeter network devices or internal devices responsible for network segmentation.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1599 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者通过控制边界设备绕过其策略执行，使通常被禁止的流量能够跨越信任边界。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "compromise",
+        "source_quote": "by compromising perimeter network devices or internal devices responsible for network segmentation"
+      },
+      {
+        "value": "bypass policy enforcement",
+        "source_quote": "they can bypass its policy enforcement"
+      },
+      {
+        "value": "pass normally prohibited traffic across the trust boundary",
+        "source_quote": "to pass normally prohibited traffic across the trust boundary between the two separated networks"
+      },
+      {
+        "value": "reconfigure the device to allow desired traffic",
+        "source_quote": "an adversary can reconfigure the device to allow the traffic they want"
+      }
+    ],
+    "objects": [
+      {
+        "value": "perimeter network devices or internal devices responsible for network segmentation",
+        "source_quote": "perimeter network devices or internal devices responsible for network segmentation"
+      },
+      {
+        "value": "normally prohibited traffic",
+        "source_quote": "normally prohibited traffic"
+      },
+      {
+        "value": "the trust boundary between the two separated networks",
+        "source_quote": "the trust boundary between the two separated networks"
+      },
+      {
+        "value": "the device",
+        "source_quote": "reconfigure the device"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "achieve goals such as command and control or data exfiltration",
+        "source_quote": "allowing them to then further achieve goals such as command and control via [Multi-hop Proxy](https://attack.mitre.org/techniques/T1090/003) or exfiltration of data via [Traffic Duplication](https://attack.mitre.org/techniques/T1020/001)."
+      },
+      {
+        "value": "facilitate lateral movement into new victim environments",
+        "source_quote": "the adversary can also facilitate lateral movement into new victim environments."
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "The described boundary devices include perimeter network devices or internal devices responsible for network segmentation.",
+      "source_quote": "perimeter network devices or internal devices responsible for network segmentation"
+    },
+    {
+      "value": "Reconfiguring the device to allow desired traffic requires sufficient rights on the device.",
+      "source_quote": "By achieving sufficient rights on the device, an adversary can reconfigure the device"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:21:14.774285+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

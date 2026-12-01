@@ -1,0 +1,131 @@
+{
+  "technique_id": "T1037",
+  "technique_name": "Boot or Logon Initialization Scripts",
+  "card_tier": "base",
+  "official_description": "Adversaries may use scripts automatically executed at boot or logon initialization to establish persistence.(Citation: Mandiant APT29 Eye Spy Email Nov 22)(Citation: Anomali Rocke March 2019) Initialization scripts can be used to perform administrative functions, which may often execute other programs or send information to an internal logging server. These scripts can vary based on operating system and whether applied locally or remotely.  \n\nAdversaries may use these scripts to maintain persistence on a single system. Depending on the access configuration of the logon scripts, either local credentials or an administrator account may be necessary. \n\nAn adversary may also be able to escalate their privileges since some boot or logon initialization scripts run with higher privileges.",
+  "core_behavior": "Adversaries may use scripts automatically executed at boot or logon initialization to establish persistence.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1037 (Boot or Logon Initialization Scripts)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may use scripts automatically executed at boot or logon initialization to establish persistence.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may use scripts automatically executed at boot or logon initialization to establish persistence.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1037 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者可能利用在启动或登录初始化时自动执行的脚本来建立持久化，也可能利用这些脚本在单个系统上维持持久化。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "使用脚本",
+        "source_quote": "Adversaries may use scripts automatically executed at boot or logon initialization to establish persistence."
+      },
+      {
+        "value": "执行管理功能",
+        "source_quote": "Initialization scripts can be used to perform administrative functions"
+      },
+      {
+        "value": "执行其他程序",
+        "source_quote": "may often execute other programs"
+      },
+      {
+        "value": "向内部日志服务器发送信息",
+        "source_quote": "send information to an internal logging server"
+      },
+      {
+        "value": "维持持久化",
+        "source_quote": "Adversaries may use these scripts to maintain persistence on a single system."
+      },
+      {
+        "value": "提升权限",
+        "source_quote": "An adversary may also be able to escalate their privileges"
+      }
+    ],
+    "objects": [
+      {
+        "value": "在启动或登录初始化时自动执行的脚本",
+        "source_quote": "scripts automatically executed at boot or logon initialization"
+      },
+      {
+        "value": "管理功能",
+        "source_quote": "perform administrative functions"
+      },
+      {
+        "value": "其他程序",
+        "source_quote": "execute other programs"
+      },
+      {
+        "value": "信息",
+        "source_quote": "send information"
+      },
+      {
+        "value": "内部日志服务器",
+        "source_quote": "an internal logging server"
+      },
+      {
+        "value": "单个系统",
+        "source_quote": "on a single system"
+      },
+      {
+        "value": "权限",
+        "source_quote": "escalate their privileges"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "建立持久化",
+        "source_quote": "to establish persistence."
+      },
+      {
+        "value": "维持持久化",
+        "source_quote": "to maintain persistence on a single system."
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "这些脚本会因操作系统以及是在本地还是远程应用而有所不同。",
+      "source_quote": "These scripts can vary based on operating system and whether applied locally or remotely."
+    },
+    {
+      "value": "根据登录脚本的访问配置，可能需要本地凭据或管理员账户。",
+      "source_quote": "Depending on the access configuration of the logon scripts, either local credentials or an administrator account may be necessary."
+    },
+    {
+      "value": "一些启动或登录初始化脚本以更高权限运行。",
+      "source_quote": "some boot or logon initialization scripts run with higher privileges."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:31:37.381875+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

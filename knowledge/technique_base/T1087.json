@@ -1,0 +1,99 @@
+{
+  "technique_id": "T1087",
+  "technique_name": "Account Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment. This information can help adversaries determine which accounts exist, which can aid in follow-on behavior such as brute-forcing, spear-phishing attacks, or account takeovers (e.g., [Valid Accounts](https://attack.mitre.org/techniques/T1078)).\n\nAdversaries may use several methods to enumerate accounts, including abuse of existing tools, built-in commands, and potential misconfigurations that leak account names and roles or permissions in the targeted environment.\n\nFor examples, cloud environments typically provide easily accessible interfaces to obtain user lists.(Citation: AWS List Users)(Citation: Google Cloud - IAM Servie Accounts List API) On hosts, adversaries can use default [PowerShell](https://attack.mitre.org/techniques/T1059/001) and other command line functionality to identify accounts. Information about email addresses and accounts may also be extracted by searching an infected system’s files.",
+  "core_behavior": "Adversaries may attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1087 (Account Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1087 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能尝试获取系统或已遭入侵环境中的有效账户、用户名或电子邮件地址列表，并通过多种方法枚举账户。获取的信息可帮助确定哪些账户存在，并辅助后续行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "获取列表",
+        "source_quote": "get a listing"
+      },
+      {
+        "value": "枚举账户",
+        "source_quote": "enumerate accounts"
+      },
+      {
+        "value": "搜索受感染系统的文件",
+        "source_quote": "searching an infected system’s files"
+      },
+      {
+        "value": "从文件中提取信息",
+        "source_quote": "Information about email addresses and accounts may also be extracted"
+      }
+    ],
+    "objects": [
+      {
+        "value": "有效账户、用户名或电子邮件地址",
+        "source_quote": "valid accounts, usernames, or email addresses"
+      },
+      {
+        "value": "账户名称和角色或权限",
+        "source_quote": "account names and roles or permissions"
+      },
+      {
+        "value": "受感染系统的文件",
+        "source_quote": "an infected system’s files"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "确定哪些账户存在",
+        "source_quote": "determine which accounts exist"
+      },
+      {
+        "value": "辅助后续行为，例如暴力破解、鱼叉式钓鱼攻击或账户接管",
+        "source_quote": "aid in follow-on behavior such as brute-forcing, spear-phishing attacks, or account takeovers"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "获取的对象位于系统上或已遭入侵的环境中",
+      "source_quote": "on a system or within a compromised environment"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:40:17.652786+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

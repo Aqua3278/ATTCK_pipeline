@@ -1,0 +1,115 @@
+{
+  "technique_id": "T1553",
+  "technique_name": "Subvert Trust Controls",
+  "card_tier": "base",
+  "official_description": "Adversaries may undermine security controls that will either warn users of untrusted activity or prevent execution of untrusted programs. Operating systems and security products may contain mechanisms to identify programs or websites as possessing some level of trust. Examples of such features would include a program being allowed to run because it is signed by a valid code signing certificate, a program prompting the user with a warning because it has an attribute set from being downloaded from the Internet, or getting an indication that you are about to connect to an untrusted site.\n\nAdversaries may attempt to subvert these trust mechanisms. The method adversaries use will depend on the specific mechanism they seek to subvert. Adversaries may conduct [File and Directory Permissions Modification](https://attack.mitre.org/techniques/T1222) or [Modify Registry](https://attack.mitre.org/techniques/T1112) in support of subverting these controls.(Citation: SpectorOps Subverting Trust Sept 2017) Adversaries may also create or steal code signing certificates to acquire trust on target systems.(Citation: Securelist Digital Certificates)(Citation: Symantec Digital Certificates) ",
+  "core_behavior": "Adversaries may undermine security controls that will either warn users of untrusted activity or prevent execution of untrusted programs.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1553 (Subvert Trust Controls)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may undermine security controls that will either warn users of untrusted activity or prevent execution of untrusted programs.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may undermine security controls that will either warn users of untrusted activity or prevent execution of untrusted programs.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1553 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能破坏会警告用户不可信活动或阻止不可信程序执行的安全控制。操作系统和安全产品可能通过机制识别程序或网站具有一定程度的信任。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "破坏安全控制",
+        "source_quote": "undermine security controls"
+      },
+      {
+        "value": "破坏信任机制",
+        "source_quote": "subvert these trust mechanisms"
+      },
+      {
+        "value": "修改文件和目录权限",
+        "source_quote": "conduct [File and Directory Permissions Modification](https://attack.mitre.org/techniques/T1222)"
+      },
+      {
+        "value": "修改注册表",
+        "source_quote": "Modify Registry"
+      },
+      {
+        "value": "创建或窃取代码签名证书",
+        "source_quote": "create or steal code signing certificates"
+      }
+    ],
+    "objects": [
+      {
+        "value": "安全控制",
+        "source_quote": "security controls"
+      },
+      {
+        "value": "信任机制",
+        "source_quote": "these trust mechanisms"
+      },
+      {
+        "value": "文件和目录权限",
+        "source_quote": "File and Directory Permissions Modification"
+      },
+      {
+        "value": "注册表",
+        "source_quote": "Modify Registry"
+      },
+      {
+        "value": "代码签名证书",
+        "source_quote": "code signing certificates"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "支持破坏这些控制",
+        "source_quote": "in support of subverting these controls"
+      },
+      {
+        "value": "在目标系统上获取信任",
+        "source_quote": "to acquire trust on target systems"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "所指安全控制会警告用户不可信活动或阻止不可信程序执行。",
+      "source_quote": "security controls that will either warn users of untrusted activity or prevent execution of untrusted programs"
+    },
+    {
+      "value": "相关机制用于识别程序或网站具有某种程度的信任。",
+      "source_quote": "mechanisms to identify programs or websites as possessing some level of trust"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:09:50.717619+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

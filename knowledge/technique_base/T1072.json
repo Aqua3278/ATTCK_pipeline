@@ -1,0 +1,143 @@
+{
+  "technique_id": "T1072",
+  "technique_name": "Software Deployment Tools",
+  "card_tier": "base",
+  "official_description": "Adversaries may gain access to and use centralized software suites installed within an enterprise to execute commands and move laterally through the network. Configuration management and software deployment applications may be used in an enterprise network or cloud environment for routine administration purposes. These systems may also be integrated into CI/CD pipelines. Examples of such solutions include: SCCM, HBSS, Altiris, AWS Systems Manager, Microsoft Intune, Azure Arc, and GCP Deployment Manager.  \n\nAccess to network-wide or enterprise-wide endpoint management software may enable an adversary to achieve remote code execution on all connected systems. The access may be used to laterally move to other systems, gather information, or cause a specific effect, such as wiping the hard drives on all endpoints.\n\nSaaS-based configuration management services may allow for broad [Cloud Administration Command](https://attack.mitre.org/techniques/T1651) on cloud-hosted instances, as well as the execution of arbitrary commands on on-premises endpoints. For example, Microsoft Configuration Manager allows Global or Intune Administrators to run scripts as SYSTEM on on-premises devices joined to Entra ID.(Citation: SpecterOps Lateral Movement from Azure to On-Prem AD 2020) Such services may also utilize [Web Protocols](https://attack.mitre.org/techniques/T1071/001) to communicate back to adversary owned infrastructure.(Citation: Mitiga Security Advisory: SSM Agent as Remote Access Trojan)\n\nNetwork infrastructure devices may also have configuration management tools that can be similarly abused by adversaries.(Citation: Fortinet Zero-Day and Custom Malware Used by Suspected Chinese Actor in Espionage Operation)\n\nThe permissions required for this action vary by system configuration; local credentials may be sufficient with direct access to the third-party system, or specific domain credentials may be required. However, the system may require an administrative account to log in or to access specific functionality.",
+  "core_behavior": "Adversaries may gain access to and use centralized software suites installed within an enterprise to execute commands and move laterally through the network.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1072 (Software Deployment Tools)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may gain access to and use centralized software suites installed within an enterprise to execute commands and move laterally through the network.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may gain access to and use centralized software suites installed within an enterprise to execute commands and move laterally through the network.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1072 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "获取并使用集中式软件套件",
+        "source_quote": "gain access to and use centralized software suites"
+      },
+      {
+        "value": "执行命令",
+        "source_quote": "execute commands"
+      },
+      {
+        "value": "横向移动",
+        "source_quote": "move laterally through the network"
+      },
+      {
+        "value": "收集信息",
+        "source_quote": "gather information"
+      },
+      {
+        "value": "造成特定影响",
+        "source_quote": "cause a specific effect"
+      },
+      {
+        "value": "运行脚本",
+        "source_quote": "run scripts as SYSTEM on on-premises devices joined to Entra ID."
+      }
+    ],
+    "objects": [
+      {
+        "value": "企业内安装的集中式软件套件",
+        "source_quote": "centralized software suites installed within an enterprise"
+      },
+      {
+        "value": "命令",
+        "source_quote": "commands"
+      },
+      {
+        "value": "网络",
+        "source_quote": "the network"
+      },
+      {
+        "value": "连接的系统",
+        "source_quote": "all connected systems"
+      },
+      {
+        "value": "其他系统",
+        "source_quote": "other systems"
+      },
+      {
+        "value": "信息",
+        "source_quote": "information"
+      },
+      {
+        "value": "所有端点上的硬盘",
+        "source_quote": "the hard drives on all endpoints"
+      },
+      {
+        "value": "云托管实例",
+        "source_quote": "cloud-hosted instances"
+      },
+      {
+        "value": "本地端点",
+        "source_quote": "on-premises endpoints"
+      },
+      {
+        "value": "加入 Entra ID 的本地设备",
+        "source_quote": "on-premises devices joined to Entra ID"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "横向移动到其他系统",
+        "source_quote": "laterally move to other systems"
+      },
+      {
+        "value": "收集信息",
+        "source_quote": "gather information"
+      },
+      {
+        "value": "造成特定影响",
+        "source_quote": "cause a specific effect"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "此操作所需的权限因系统配置而异；直接访问第三方系统时，本地凭据可能足够，也可能需要特定的域凭据。",
+      "source_quote": "The permissions required for this action vary by system configuration; local credentials may be sufficient with direct access to the third-party system, or specific domain credentials may be required."
+    },
+    {
+      "value": "系统可能要求使用管理账户登录或访问特定功能。",
+      "source_quote": "However, the system may require an administrative account to log in or to access specific functionality."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:38:29.756998+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

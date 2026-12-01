@@ -1,0 +1,107 @@
+{
+  "technique_id": "T1484",
+  "technique_name": "Domain or Tenant Policy Modification",
+  "card_tier": "base",
+  "official_description": "Adversaries may modify the configuration settings of a domain or identity tenant to evade defenses and/or escalate privileges in centrally managed environments. Such services provide a centralized means of managing identity resources such as devices and accounts, and often include configuration settings that may apply between domains or tenants such as trust relationships, identity syncing, or identity federation.\n\nModifications to domain or tenant settings may include altering domain Group Policy Objects (GPOs) in Microsoft Active Directory (AD) or changing trust settings for domains, including federation trusts relationships between domains or tenants.\n\nWith sufficient permissions, adversaries can modify domain or tenant policy settings. Since configuration settings for these services apply to a large number of identity resources, there are a great number of potential attacks malicious outcomes that can stem from this abuse. Examples of such abuse include:  \n\n* modifying GPOs to push a malicious [Scheduled Task](https://attack.mitre.org/techniques/T1053/005) to computers throughout the domain environment(Citation: ADSecurity GPO Persistence 2016)(Citation: Wald0 Guide to GPOs)(Citation: Harmj0y Abusing GPO Permissions)\n* modifying domain trusts to include an adversary-controlled domain, allowing adversaries to  forge access tokens that will subsequently be accepted by victim domain resources(Citation: Microsoft - Customer Guidance on Recent Nation-State Cyber Attacks)\n* changing configuration settings within the AD environment to implement a [Rogue Domain Controller](https://attack.mitre.org/techniques/T1207).\n* adding new, adversary-controlled federated identity providers to identity tenants, allowing adversaries to authenticate as any user managed by the victim tenant (Citation: Okta Cross-Tenant Impersonation 2023)\n\nAdversaries may temporarily modify domain or tenant policy, carry out a malicious action(s), and then revert the change to remove suspicious indicators.",
+  "core_behavior": "Adversaries may modify the configuration settings of a domain or identity tenant to evade defenses and/or escalate privileges in centrally managed environments.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1484 (Domain or Tenant Policy Modification)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may modify the configuration settings of a domain or identity tenant to evade defenses and/or escalate privileges in centrally managed environments.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may modify the configuration settings of a domain or identity tenant to evade defenses and/or escalate privileges in centrally managed environments.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1484 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者可修改域或身份租户的配置设置，以规避防御和/或提升权限。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "修改配置设置",
+        "source_quote": "modify the configuration settings"
+      },
+      {
+        "value": "更改域的信任设置",
+        "source_quote": "changing trust settings for domains"
+      },
+      {
+        "value": "修改域或租户策略设置",
+        "source_quote": "modify domain or tenant policy settings"
+      },
+      {
+        "value": "暂时修改域或租户策略",
+        "source_quote": "temporarily modify domain or tenant policy"
+      },
+      {
+        "value": "恢复更改",
+        "source_quote": "revert the change"
+      }
+    ],
+    "objects": [
+      {
+        "value": "域或身份租户的配置设置",
+        "source_quote": "the configuration settings of a domain or identity tenant"
+      },
+      {
+        "value": "域 Group Policy Objects (GPOs)",
+        "source_quote": "domain Group Policy Objects (GPOs)"
+      },
+      {
+        "value": "域的信任设置",
+        "source_quote": "trust settings for domains"
+      },
+      {
+        "value": "域或租户策略设置",
+        "source_quote": "domain or tenant policy settings"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "规避防御和/或提升权限",
+        "source_quote": "to evade defenses and/or escalate privileges"
+      },
+      {
+        "value": "移除可疑指标",
+        "source_quote": "to remove suspicious indicators"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "修改域或租户策略设置需要足够的权限。",
+      "source_quote": "With sufficient permissions, adversaries can modify domain or tenant policy settings."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:00:13.129505+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

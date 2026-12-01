@@ -1,0 +1,115 @@
+{
+  "technique_id": "T1554",
+  "technique_name": "Compromise Host Software Binary",
+  "card_tier": "base",
+  "official_description": "Adversaries may modify host software binaries to establish persistent access to systems. Software binaries/executables provide a wide range of system commands or services, programs, and libraries. Common software binaries are SSH clients, FTP clients, email clients, web browsers, and many other user or server applications.\n\nAdversaries may establish persistence though modifications to host software binaries. For example, an adversary may replace or otherwise infect a legitimate application binary (or support files) with a backdoor. Since these binaries may be routinely executed by applications or the user, the adversary can leverage this for persistent access to the host. An adversary may also modify a software binary such as an SSH client in order to persistently collect credentials during logins (i.e., [Modify Authentication Process](https://attack.mitre.org/techniques/T1556)).(Citation: Google Cloud Mandiant UNC3886 2024)\n\nAn adversary may also modify an existing binary by patching in malicious functionality (e.g., IAT Hooking/Entry point patching)(Citation: Unit42 Banking Trojans Hooking 2022) prior to the binary’s legitimate execution. For example, an adversary may modify the entry point of a binary to point to malicious code patched in by the adversary before resuming normal execution flow.(Citation: ESET FontOnLake Analysis 2021)\n\nAfter modifying a binary, an adversary may attempt to impair defenses by preventing it from updating (e.g., via the `yum-versionlock` command or `versionlock.list` file in Linux systems that use the yum package manager).(Citation: Google Cloud Mandiant UNC3886 2024)",
+  "core_behavior": "Adversaries may modify host software binaries to establish persistent access to systems.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1554 (Compromise Host Software Binary)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may modify host software binaries to establish persistent access to systems.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may modify host software binaries to establish persistent access to systems.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1554 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "修改",
+        "source_quote": "modify host software binaries"
+      },
+      {
+        "value": "替换或感染",
+        "source_quote": "replace or otherwise infect a legitimate application binary (or support files) with a backdoor"
+      },
+      {
+        "value": "收集凭据",
+        "source_quote": "persistently collect credentials during logins"
+      },
+      {
+        "value": "通过修补加入恶意功能",
+        "source_quote": "modify an existing binary by patching in malicious functionality"
+      },
+      {
+        "value": "阻止二进制文件更新",
+        "source_quote": "preventing it from updating"
+      }
+    ],
+    "objects": [
+      {
+        "value": "主机软件二进制文件",
+        "source_quote": "host software binaries"
+      },
+      {
+        "value": "合法应用程序二进制文件或支持文件",
+        "source_quote": "a legitimate application binary (or support files)"
+      },
+      {
+        "value": "凭据",
+        "source_quote": "credentials"
+      },
+      {
+        "value": "现有二进制文件",
+        "source_quote": "an existing binary"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "在系统上建立持久访问",
+        "source_quote": "to establish persistent access to systems"
+      },
+      {
+        "value": "在登录期间持续收集凭据",
+        "source_quote": "persistently collect credentials during logins"
+      },
+      {
+        "value": "损害防御",
+        "source_quote": "to impair defenses"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "修补加入的恶意功能发生在二进制文件合法执行之前",
+      "source_quote": "prior to the binary’s legitimate execution"
+    },
+    {
+      "value": "恶意代码执行后恢复正常执行流程",
+      "source_quote": "before resuming normal execution flow"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:10:09.747103+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

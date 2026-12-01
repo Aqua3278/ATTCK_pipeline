@@ -1,0 +1,126 @@
+{
+  "technique_id": "T1689",
+  "technique_name": "Downgrade Attack",
+  "card_tier": "base",
+  "official_description": "Adversaries may downgrade or use a version of system features that may be outdated, vulnerable, and/or does not support updated security controls. Downgrade attacks typically take advantage of a system’s backward compatibility to force it into less secure modes of operation.\n\nAdversaries may downgrade and use various less-secure versions of features of a system, such as [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059) or even network protocols that can be abused to enable [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557) or [Network Sniffing](https://attack.mitre.org/techniques/T1040).(Citation: Praetorian TLS Downgrade Attack 2014) For example, [PowerShell](https://attack.mitre.org/techniques/T1059/001) versions 5+ includes Script Block Logging (SBL), which can record executed script content. However, adversaries may attempt to execute a previous version of PowerShell that does not support SBL with the intent to impair defenses while running malicious scripts that may have otherwise been detected.(Citation: CrowdStrike downgrade attack)(Citation: Google Cloud downgrade attack)(Citation: att_def_ps_logging)\n\nAdversaries may similarly target network traffic to downgrade from an encrypted HTTPS connection to an unsecured HTTP connection that exposes network data in clear text.(Citation: Targeted SSL Stripping Attacks Are Real)(Citation: CrowdStrike Downgrade attack 2) On Windows systems, adversaries may downgrade the boot manager to a vulnerable version that bypasses Secure Boot, granting the ability to disable various operating system security mechanisms.(Citation: SafeBreach)",
+  "core_behavior": "Adversaries may downgrade or use a version of system features that may be outdated, vulnerable, and/or does not support updated security controls.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1689 (Downgrade Attack)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may downgrade or use a version of system features that may be outdated, vulnerable, and/or does not support updated security controls.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may downgrade or use a version of system features that may be outdated, vulnerable, and/or does not support updated security controls.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1689 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能降级或使用系统功能的旧版本，这些版本可能过时、存在漏洞或不支持更新的安全控制。降级攻击通常利用系统的向后兼容性，迫使系统进入安全性较低的运行模式。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "降级或使用系统功能的某个版本",
+        "source_quote": "downgrade or use a version of system features"
+      },
+      {
+        "value": "利用系统的向后兼容性，迫使系统进入安全性较低的运行模式",
+        "source_quote": "take advantage of a system’s backward compatibility to force it into less secure modes of operation"
+      },
+      {
+        "value": "降级并使用系统功能的安全性较低的版本",
+        "source_quote": "downgrade and use various less-secure versions of features of a system"
+      },
+      {
+        "value": "尝试执行先前版本的 PowerShell",
+        "source_quote": "attempt to execute a previous version of PowerShell"
+      },
+      {
+        "value": "将网络流量从加密 HTTPS 连接降级为不安全的 HTTP 连接",
+        "source_quote": "downgrade from an encrypted HTTPS connection to an unsecured HTTP connection"
+      },
+      {
+        "value": "将启动管理器降级为存在漏洞的版本",
+        "source_quote": "downgrade the boot manager to a vulnerable version"
+      }
+    ],
+    "objects": [
+      {
+        "value": "system features",
+        "source_quote": "system features"
+      },
+      {
+        "value": "features of a system",
+        "source_quote": "features of a system"
+      },
+      {
+        "value": "network protocols",
+        "source_quote": "network protocols"
+      },
+      {
+        "value": "a previous version of PowerShell",
+        "source_quote": "a previous version of PowerShell"
+      },
+      {
+        "value": "network traffic",
+        "source_quote": "network traffic"
+      },
+      {
+        "value": "an encrypted HTTPS connection",
+        "source_quote": "an encrypted HTTPS connection"
+      },
+      {
+        "value": "an unsecured HTTP connection",
+        "source_quote": "an unsecured HTTP connection"
+      },
+      {
+        "value": "the boot manager",
+        "source_quote": "the boot manager"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "损害防御",
+        "source_quote": "with the intent to impair defenses"
+      },
+      {
+        "value": "暴露以明文形式传输的网络数据",
+        "source_quote": "that exposes network data in clear text"
+      },
+      {
+        "value": "获得禁用各种操作系统安全机制的能力",
+        "source_quote": "granting the ability to disable various operating system security mechanisms"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:39:14.433980+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

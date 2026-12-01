@@ -1,0 +1,131 @@
+{
+  "technique_id": "T1686",
+  "technique_name": "Disable or Modify System Firewall",
+  "card_tier": "base",
+  "official_description": "Adversaries may disable or modify host-based or network firewalls to impair defensive mechanisms and enable further action. Once an adversary has gathered sufficient privileges, they can tamper with firewall services, policies, or rule sets to remove restrictions on inbound or outbound traffic. For example, this may include turning off firewall profiles, altering existing rules to permit previously blocked ports or protocols, or adding new rules that create covert communication paths (e.g., adding a new firewall rule for a well-known protocol (such as RDP) using a non-traditional and potentially less securitized port.(Citation: change_rdp_port_conti)\n\nAdversaries may disable or modify firewalls using different behaviors, depending on the platform. For example, in ESXi, firewall rules may be modified directly via the esxcli (e.g., via esxcli network firewall set) or via the vCenter user interface.(Citation: Broadcom ESXi Firewall)(Citation: Trellix Rnasomhouse 2024)",
+  "core_behavior": "Adversaries may disable or modify host-based or network firewalls to impair defensive mechanisms and enable further action.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1686 (Disable or Modify System Firewall)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may disable or modify host-based or network firewalls to impair defensive mechanisms and enable further action.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may disable or modify host-based or network firewalls to impair defensive mechanisms and enable further action.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1686 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者可能禁用或修改基于主机或网络的防火墙，以削弱防御机制并为后续行动创造条件。他们可以篡改防火墙服务、策略或规则集，移除对入站或出站流量的限制。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "禁用防火墙",
+        "source_quote": "disable"
+      },
+      {
+        "value": "修改防火墙",
+        "source_quote": "modify"
+      },
+      {
+        "value": "篡改防火墙服务、策略或规则集",
+        "source_quote": "tamper with firewall services, policies, or rule sets"
+      },
+      {
+        "value": "移除流量限制",
+        "source_quote": "remove restrictions on inbound or outbound traffic"
+      },
+      {
+        "value": "关闭防火墙配置文件",
+        "source_quote": "turning off firewall profiles"
+      },
+      {
+        "value": "修改现有规则以允许此前被阻止的端口或协议",
+        "source_quote": "altering existing rules to permit previously blocked ports or protocols"
+      },
+      {
+        "value": "添加新规则以创建隐蔽通信路径",
+        "source_quote": "adding new rules that create covert communication paths"
+      },
+      {
+        "value": "直接修改防火墙规则",
+        "source_quote": "firewall rules may be modified directly"
+      }
+    ],
+    "objects": [
+      {
+        "value": "基于主机或网络的防火墙",
+        "source_quote": "host-based or network firewalls"
+      },
+      {
+        "value": "防火墙服务、策略或规则集",
+        "source_quote": "firewall services, policies, or rule sets"
+      },
+      {
+        "value": "入站或出站流量限制",
+        "source_quote": "restrictions on inbound or outbound traffic"
+      },
+      {
+        "value": "防火墙配置文件",
+        "source_quote": "firewall profiles"
+      },
+      {
+        "value": "现有规则",
+        "source_quote": "existing rules"
+      },
+      {
+        "value": "端口或协议",
+        "source_quote": "ports or protocols"
+      },
+      {
+        "value": "新规则",
+        "source_quote": "new rules"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "削弱防御机制并为后续行动创造条件",
+        "source_quote": "to impair defensive mechanisms and enable further action"
+      },
+      {
+        "value": "创建隐蔽通信路径",
+        "source_quote": "that create covert communication paths"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "篡改防火墙服务、策略或规则集的描述以攻击者已收集到足够权限为前提。",
+      "source_quote": "Once an adversary has gathered sufficient privileges"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:37:40.007525+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

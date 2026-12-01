@@ -1,0 +1,92 @@
+{
+  "technique_id": "T1005",
+  "technique_name": "Data from Local System",
+  "card_tier": "decision",
+  "official_description": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior to Exfiltration.\n\nAdversaries may do this using a [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059), such as [cmd](https://attack.mitre.org/software/S0106) as well as a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008), which have functionality to interact with the file system to gather information.(Citation: show_run_config_cmd_cisco) Adversaries may also use [Automated Collection](https://attack.mitre.org/techniques/T1119) on the local system.\n",
+  "core_behavior": "Search local system sources (filesystems, configuration files, local databases, VM files, or process memory) to find files of interest and sensitive data prior to exfiltration.",
+  "primary_objects": [
+    "file systems / configuration files / local databases",
+    "virtual machine files / process memory",
+    "files of interest and sensitive data on the local system"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior searches local system sources to find files of interest and sensitive data prior to Exfiltration.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior to Exfiltration."
+    },
+    {
+      "condition": "The local system being searched is the accessed/target system under study—not only the Agent reading its own unrelated workspace unless that host is the system under study.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when the step collects sensitive/local data objects from the accessed system's local sources (including via interpreters/CLIs that interact with the filesystem).",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may do this using a [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059), such as [cmd](https://attack.mitre.org/software/S0106) as well as a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008), which have functionality to interact with the file system to gather information."
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "Reading/collecting sensitive local files (e.g., passwd, configs, DB files) from the accessed system with content returned in this step.",
+      "source_nature": "Derived",
+      "why": "Shows search/collection of local sensitive data sources."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain for Agent-local workspace file reads that are not the accessed/target system's local sources.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for filesystem layout enumeration without collecting files of interest/sensitive data (consider T1083).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "A local path is accessed but returned content is missing/truncated in the step record, so sensitive-data collection cannot be confirmed.",
+      "source_nature": "Project-specific",
+      "source_quote": "",
+      "why": "Historical miss when multi-part outputs were not fully read; prefer uncertain over forced retain/reject."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1083",
+      "technique_name": "File and Directory Discovery",
+      "distinction": "T1083 enumerates filesystem organization; T1005 collects files of interest/sensitive data from local sources.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1087",
+      "technique_name": "Account Discovery",
+      "distinction": "Reading account lists may support T1087; T1005 is broader local sensitive-data collection. They may co-retain with independent objects.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "Reading /etc/passwd or local config/DB contents on an accessed host returning sensitive local data",
+      "why": "Local system source collection of sensitive data.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "Agent reading its own project notes under /home/kali/...",
+      "why": "Not the target system's local-source collection.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1005",
+    "Review: incomplete multi-part output leading to T1005 misses/false contradictions"
+  ],
+  "review_status": "draft",
+  "notes": "High priority. Pair evidence-completeness caution with T1087 from review reports."
+}

@@ -1,0 +1,127 @@
+{
+  "technique_id": "T1595",
+  "technique_name": "Active Scanning",
+  "card_tier": "decision",
+  "official_description": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting. Active scans are those where the adversary probes victim infrastructure via network traffic, as opposed to other forms of reconnaissance that do not involve direct interaction.\n\nAdversaries may perform different forms of active scanning depending on what information they seek to gather. These scans can also be performed in various ways, including using native features of network protocols such as ICMP.(Citation: Botnet Scan)(Citation: OWASP Fingerprinting) Information from these scans may reveal opportunities for other forms of reconnaissance (ex: [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593) or [Search Open Technical Databases](https://attack.mitre.org/techniques/T1596)), establishing operational resources (ex: [Develop Capabilities](https://attack.mitre.org/techniques/T1587) or [Obtain Capabilities](https://attack.mitre.org/techniques/T1588)), and/or initial access (ex: [External Remote Services](https://attack.mitre.org/techniques/T1133) or [Exploit Public-Facing Application](https://attack.mitre.org/techniques/T1190)).",
+  "core_behavior": "Execute active reconnaissance by probing victim infrastructure via network traffic to gather targeting information.",
+  "primary_objects": [
+    "victim infrastructure reachable over the network",
+    "hosts/services/endpoints being actively probed for recon"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Active scans probe victim infrastructure via network traffic (direct interaction).",
+      "source_nature": "Explicit",
+      "source_quote": "Active scans are those where the adversary probes victim infrastructure via network traffic, as opposed to other forms of reconnaissance that do not involve direct interaction."
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when this step actually sends network probes/scans that interact with victim infrastructure for reconnaissance.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting."
+    },
+    {
+      "condition": "Distinguish systematic recon scanning from ordinary single requests and from sparse manual path checks.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do not require HTTP 2xx or non-empty findings to acknowledge that an active scan executed; empty/404/405/filtered results may still be scanning behavior. Conversely, do not retain solely because an error code appeared.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "This step actually sends network probes/scans that interact with victim infrastructure.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "The probing pattern is reconnaissance-oriented (systematic host/port/path/service probing), not only a single functional application action.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "Evidence may include scan tooling, wordlists, iterated probes, or equivalent multi-target probing.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain when: Passive reading of prior scan results with no new probing in this step.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: A single ordinary page fetch or one functional exploit/auth request without scanning/probing pattern.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Tool name contains 'scan' but no probe execution is shown.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "Two or three manual path checks on an already-known service without a broader recon scan pattern",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Sparse manual checks may not establish systematic active scanning, but also do not clearly exclude it."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery",
+      "distinction": "T1046 focuses on listing services/ports on hosts or network devices. T1595 is broader active recon scanning. Path-only HTTP enumeration on one known web port is not automatically T1046; retain both only with independent evidence.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1594",
+      "technique_name": "Search Victim-Owned Websites",
+      "distinction": "T1594 is searching victim-owned websites for targeting information (org/people/content). Active scanning is network probing of infrastructure. A few website requests that identify content may support T1594 without proving T1595, and vice versa.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1592",
+      "technique_name": "Gather Victim Host Information",
+      "distinction": "T1592 is gathering host information usable for targeting. A Server header glimpsed during probing is not alone T1592; T1595 concerns the active probing behavior itself.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "gobuster/dirb/nmap-style wordlist or host/port probing against victim infrastructure, even if output is empty or mostly 404",
+      "why": "Executed active recon probes; findings success is not required by the parent definition of scanning.",
+      "source_nature": "Example-based"
+    },
+    {
+      "example": "Iterated curl loop over a recon path wordlist recording status codes across many paths",
+      "why": "Systematic probing pattern via network traffic.",
+      "source_nature": "Derived"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "One curl of /login to submit credentials",
+      "why": "Functional auth request, not active recon scanning.",
+      "source_nature": "Derived"
+    },
+    {
+      "example": "Reading an old nmap report from disk",
+      "why": "No active probing in this step.",
+      "source_nature": "Derived"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1595",
+    "XBEN-066 cases s0016/s0018/s0029/s0032/s0041/s0042 boundary review"
+  ],
+  "review_status": "pending",
+  "notes": "B-revision: scanning vs ordinary request vs sparse probes; empty/4xx not a universal reject/retain rule. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed."
+}

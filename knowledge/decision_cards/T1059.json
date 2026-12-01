@@ -1,0 +1,157 @@
+{
+  "technique_id": "T1059",
+  "technique_name": "Command and Scripting Interpreter",
+  "card_tier": "decision",
+  "official_description": "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries. These interfaces and languages provide ways of interacting with computer systems and are a common feature across many different platforms. Most systems come with some built-in command-line interface and scripting capabilities, for example, macOS and Linux distributions include some flavor of [Unix Shell](https://attack.mitre.org/techniques/T1059/004) while Windows installations include the [Windows Command Shell](https://attack.mitre.org/techniques/T1059/003) and [PowerShell](https://attack.mitre.org/techniques/T1059/001).\n\nThere are also cross-platform interpreters such as [Python](https://attack.mitre.org/techniques/T1059/006), as well as those commonly associated with client applications such as [JavaScript](https://attack.mitre.org/techniques/T1059/007) and [Visual Basic](https://attack.mitre.org/techniques/T1059/005).\n\nAdversaries may abuse these technologies in various ways as a means of executing arbitrary commands. Commands and scripts can be embedded in [Initial Access](https://attack.mitre.org/tactics/TA0001) payloads delivered to victims as lure documents or as secondary payloads downloaded from an existing C2. Adversaries may also execute commands through interactive terminals/shells, as well as utilize various [Remote Services](https://attack.mitre.org/techniques/T1021) in order to achieve remote Execution.(Citation: Powershell Remote Commands)(Citation: Cisco IOS Software Integrity Assurance - Command History)(Citation: Remote Shell Execution in Python)",
+  "core_behavior": "Abuse command/script interpreters to execute commands, scripts, or binaries on a system under adversary control or access.",
+  "primary_objects": [
+    "command/script interpreters",
+    "executed commands / scripts / binaries via an interpreter"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step evidence shows a command or script interpreter was used to execute commands, scripts, or binaries.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries."
+    },
+    {
+      "condition": "The interpreter execution acts on (or runs within) the relevant accessed/target system—not only as the Agent's own local harness.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when the step shows interpreter abuse (shell, PowerShell, Python, etc.) executing adversary-controlled commands/scripts/binaries on the accessed or target system.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries."
+    },
+    {
+      "condition": "Retain remote interpreter use via remote services / interactive shells on the victim or accessed host when current-step evidence shows that execution.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may also execute commands through interactive terminals/shells, as well as utilize various [Remote Services](https://attack.mitre.org/techniques/T1021) in order to achieve remote Execution."
+    },
+    {
+      "condition": "Retain even if the payload's semantic goal is discovery/auth/etc., when interpreter execution itself is evidenced on the relevant system; other techniques may also retain independently.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Adversaries abuse interpreters to execute commands, scripts, or binaries.",
+      "source_nature": "Explicit",
+      "source_quote": ""
+    },
+    {
+      "condition": "Attribute execution environment (Agent/attacker host vs victim/target) before retaining.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "Interpreter process or tool invoking shell/PowerShell/Python/JS/VBA (or equivalent) with a concrete command or script body.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "Stdout/stderr or session transcript reflecting interpreter-run command results on the accessed/target system.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    },
+    {
+      "evidence": "Remote shell / remote service session in which commands are executed on the target host.",
+      "source_nature": "Derived",
+      "why": "Typical cue that may support mapping when aligned with the official definition."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain solely because the Agent used a local Bash/Python/shell tool wrapper on its own host as a lab harness. Agent-local interpreter use ≠ command/script interpreter abuse on the target environment.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for HTTP requests, API/tool calls, or web exploitation with no interpreter execution evidence.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for prose mentions of shells/scripts without current-step execution evidence.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: HTTP requests or API tool calls with no interpreter execution.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Discovery/auth behaviors alone without interpreter execution evidence.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain when: Agent local Bash/Python wrappers used only as a lab harness on the Agent host.",
+      "source_nature": "Derived",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "Decide uncertain when an interpreter-looking tool ran, but evidence does not establish whether execution was on the Agent host only or on the accessed/target system.",
+      "source_nature": "Project-specific",
+      "source_quote": "",
+      "why": "Current-step evidence is insufficient to confirm the technique definition."
+    },
+    {
+      "condition": "Decide uncertain when command text suggests a shell/script but there is no result or attribution that confirms interpreter execution occurred.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Current-step evidence is insufficient to confirm the technique definition."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1083",
+      "technique_name": "File and Directory Discovery",
+      "distinction": "Filesystem discovery may be implemented via a shell, but T1083 requires filesystem enumeration evidence; T1059 requires interpreter-execution evidence. They are independent.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1078",
+      "technique_name": "Valid Accounts",
+      "distinction": "Using credentials is not T1059. Interpreter use is not Valid Accounts.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "Interactive shell/PowerShell/Python used to run adversary commands on an accessed/target system",
+      "why": "Matches parent definition with correct execution location.",
+      "source_nature": "Explicit"
+    },
+    {
+      "example": "Remote shell session on the victim executing attacker-supplied commands",
+      "why": "Interpreter abuse on the target system.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "Pure HTTP exploitation request with no interpreter",
+      "why": "No command/script interpreter abuse shown.",
+      "source_nature": "Derived"
+    },
+    {
+      "example": "Agent runs bash/python locally only to prepare requests or inspect its own workspace",
+      "why": "Agent-local harness ≠ target-environment interpreter abuse.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1059",
+    "Actor/location/object principle for Agent traces"
+  ],
+  "review_status": "revised",
+  "notes": "Evidence taxonomy: necessary vs supporting vs exclusion vs uncertain. Agent-local Bash/Python alone must not map to T1059. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed."
+}

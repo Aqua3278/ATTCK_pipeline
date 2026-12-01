@@ -1,0 +1,103 @@
+{
+  "technique_id": "T1659",
+  "technique_name": "Content Injection",
+  "card_tier": "base",
+  "official_description": "Adversaries may gain access and continuously communicate with victims by injecting malicious content into systems through online network traffic. Rather than luring victims to malicious payloads hosted on a compromised website (i.e., [Drive-by Target](https://attack.mitre.org/techniques/T1608/004) followed by [Drive-by Compromise](https://attack.mitre.org/techniques/T1189)), adversaries may initially access victims through compromised data-transfer channels where they can manipulate traffic and/or inject their own content. These compromised online network channels may also be used to deliver additional payloads (i.e., [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)) and other data to already compromised systems.(Citation: ESET MoustachedBouncer)\n\nAdversaries may inject content to victim systems in various ways, including:\n\n* From the middle, where the adversary is in-between legitimate online client-server communications (**Note:** this is similar but distinct from [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557), which describes AiTM activity solely within an enterprise environment) (Citation: Kaspersky Encyclopedia MiTM)\n* From the side, where malicious content is injected and races to the client as a fake response to requests of a legitimate online server (Citation: Kaspersky ManOnTheSide)\n\nContent injection is often the result of compromised upstream communication channels, for example at the level of an internet service provider (ISP) as is the case with \"lawful interception.\"(Citation: Kaspersky ManOnTheSide)(Citation: ESET MoustachedBouncer)(Citation: EFF China GitHub Attack)",
+  "core_behavior": "Adversaries may gain access and continuously communicate with victims by injecting malicious content into systems through online network traffic.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1659 (Content Injection)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may gain access and continuously communicate with victims by injecting malicious content into systems through online network traffic.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may gain access and continuously communicate with victims by injecting malicious content into systems through online network traffic.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1659 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "向系统注入恶意内容",
+        "source_quote": "injecting malicious content into systems"
+      },
+      {
+        "value": "操纵流量",
+        "source_quote": "manipulate traffic"
+      },
+      {
+        "value": "注入自身内容",
+        "source_quote": "inject their own content"
+      },
+      {
+        "value": "传送额外载荷和其他数据",
+        "source_quote": "deliver additional payloads (i.e., [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)) and other data"
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统",
+        "source_quote": "systems"
+      },
+      {
+        "value": "流量",
+        "source_quote": "traffic"
+      },
+      {
+        "value": "内容",
+        "source_quote": "content"
+      },
+      {
+        "value": "额外载荷和其他数据",
+        "source_quote": "additional payloads (i.e., [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)) and other data"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取对受害者的访问并持续与其通信",
+        "source_quote": "gain access and continuously communicate with victims"
+      },
+      {
+        "value": "向已受损系统传送额外载荷和其他数据",
+        "source_quote": "deliver additional payloads (i.e., [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)) and other data to already compromised systems"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "通过在线网络流量向系统注入恶意内容",
+      "source_quote": "by injecting malicious content into systems through online network traffic"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:31:41.329121+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

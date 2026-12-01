@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1016",
+  "technique_name": "System Network Configuration Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems. Several operating system administration utilities exist that can be used to gather this information. Examples include [Arp](https://attack.mitre.org/software/S0099), [ipconfig](https://attack.mitre.org/software/S0100)/[ifconfig](https://attack.mitre.org/software/S0101), [nbtstat](https://attack.mitre.org/software/S0102), and [route](https://attack.mitre.org/software/S0103).\n\nAdversaries may also leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to gather information about configurations and settings, such as IP addresses of configured interfaces and static/dynamic routes (e.g. <code>show ip route</code>, <code>show ip interface</code>).(Citation: US-CERT-TA18-106A)(Citation: Mandiant APT41 Global Intrusion ) On ESXi, adversaries may leverage esxcli to gather network configuration information. For example, the command `esxcli network nic list` will retrieve the MAC address, while `esxcli network ip interface ipv4 get` will retrieve the local IPv4 address.(Citation: Trellix Rnasomhouse 2024)\n\nAdversaries may use the information from [System Network Configuration Discovery](https://attack.mitre.org/techniques/T1016) during automated discovery to shape follow-on behaviors, including determining certain access within the target network and what actions to do next. ",
+  "core_behavior": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1016 (System Network Configuration Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1016 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对已访问的系统或远程系统进行信息发现，以查找其网络配置和设置详情。所得信息可用于塑造后续行为，包括判断目标网络中的访问权限及下一步行动。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "查找详情",
+        "source_quote": "look for details"
+      },
+      {
+        "value": "收集信息",
+        "source_quote": "gather this information"
+      }
+    ],
+    "objects": [
+      {
+        "value": "网络配置和设置",
+        "source_quote": "the network configuration and settings"
+      },
+      {
+        "value": "IP 和/或 MAC 地址",
+        "source_quote": "IP and/or MAC addresses"
+      },
+      {
+        "value": "系统",
+        "source_quote": "systems they access"
+      },
+      {
+        "value": "远程系统",
+        "source_quote": "remote systems"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "塑造后续行为，包括确定目标网络内的某些访问权限以及接下来要采取的行动",
+        "source_quote": "to shape follow-on behaviors, including determining certain access within the target network and what actions to do next."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:20:58.748960+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

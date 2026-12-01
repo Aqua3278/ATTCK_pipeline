@@ -1,0 +1,86 @@
+{
+  "technique_id": "T1615",
+  "technique_name": "Group Policy Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may gather information on Group Policy settings to identify paths for privilege escalation, security measures applied within a domain, and to discover patterns in domain objects that can be manipulated or used to blend in the environment. Group Policy allows for centralized management of user and computer settings in Active Directory (AD). Group policy objects (GPOs) are containers for group policy settings made up of files stored within a predictable network path `\\<DOMAIN>\\SYSVOL\\<DOMAIN>\\Policies\\`.(Citation: TechNet Group Policy Basics)(Citation: ADSecurity GPO Persistence 2016)\n\nAdversaries may use commands such as <code>gpresult</code> or various publicly available PowerShell functions, such as <code>Get-DomainGPO</code> and <code>Get-DomainGPOLocalGroup</code>, to gather information on Group Policy settings.(Citation: Microsoft gpresult)(Citation: Github PowerShell Empire) Adversaries may use this information to shape follow-on behaviors, including determining potential attack paths within the target network as well as opportunities to manipulate Group Policy settings (i.e. [Domain or Tenant Policy Modification](https://attack.mitre.org/techniques/T1484)) for their benefit.",
+  "core_behavior": "Adversaries may gather information on Group Policy settings to identify paths for privilege escalation, security measures applied within a domain, and to discover patterns in domain objects that can be manipulated or used to blend in the environment.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1615 (Group Policy Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may gather information on Group Policy settings to identify paths for privilege escalation, security measures applied within a domain, and to discover patterns in domain objects that can be manipulated or used to blend in the environment.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may gather information on Group Policy settings to identify paths for privilege escalation, security measures applied within a domain, and to discover patterns in domain objects that can be manipulated or used to blend in the environment.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1615 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能收集组策略设置信息，以识别提权路径、域内安全措施，以及可供操纵或用于融入环境的域对象模式。对手还可能利用这些信息规划后续行为，包括确定目标网络中的潜在攻击路径和操纵组策略设置的机会。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "收集组策略设置信息",
+        "source_quote": "gather information on Group Policy settings"
+      },
+      {
+        "value": "使用命令或 PowerShell 函数收集组策略设置信息",
+        "source_quote": "use commands such as <code>gpresult</code> or various publicly available PowerShell functions, such as <code>Get-DomainGPO</code> and <code>Get-DomainGPOLocalGroup</code>, to gather information on Group Policy settings"
+      },
+      {
+        "value": "操纵组策略设置",
+        "source_quote": "opportunities to manipulate Group Policy settings"
+      }
+    ],
+    "objects": [
+      {
+        "value": "组策略设置",
+        "source_quote": "Group Policy settings"
+      },
+      {
+        "value": "域对象",
+        "source_quote": "patterns in domain objects"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "识别提权路径、域内应用的安全措施，以及可供操纵或用于融入环境的域对象模式",
+        "source_quote": "to identify paths for privilege escalation, security measures applied within a domain, and to discover patterns in domain objects that can be manipulated or used to blend in the environment"
+      },
+      {
+        "value": "规划后续行为，包括确定目标网络中的潜在攻击路径和为其利益操纵组策略设置的机会",
+        "source_quote": "to shape follow-on behaviors, including determining potential attack paths within the target network as well as opportunities to manipulate Group Policy settings (i.e. [Domain or Tenant Policy Modification](https://attack.mitre.org/techniques/T1484)) for their benefit"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:25:06.732907+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

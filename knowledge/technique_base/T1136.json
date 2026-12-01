@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1136",
+  "technique_name": "Create Account",
+  "card_tier": "base",
+  "official_description": "Adversaries may create an account to maintain access to victim systems.(Citation: Symantec WastedLocker June 2020) With a sufficient level of access, creating such accounts may be used to establish secondary credentialed access that do not require persistent remote access tools to be deployed on the system.\n\nAccounts may be created on the local system or within a domain or cloud tenant. In cloud environments, adversaries may create accounts that only have access to specific services, which can reduce the chance of detection.",
+  "core_behavior": "Adversaries may create an account to maintain access to victim systems.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1136 (Create Account)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may create an account to maintain access to victim systems.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may create an account to maintain access to victim systems.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1136 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能创建账户以维持对受害者系统的访问；在具备足够访问权限时，创建此类账户也可用于建立次级凭据访问。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "创建账户",
+        "source_quote": "Adversaries may create an account"
+      },
+      {
+        "value": "建立次级凭据访问",
+        "source_quote": "establish secondary credentialed access"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受害者系统",
+        "source_quote": "victim systems"
+      },
+      {
+        "value": "本地系统、域或云租户中的账户",
+        "source_quote": "Accounts may be created on the local system or within a domain or cloud tenant."
+      },
+      {
+        "value": "特定服务",
+        "source_quote": "access to specific services"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "维持对受害者系统的访问",
+        "source_quote": "to maintain access to victim systems"
+      },
+      {
+        "value": "减少被发现的可能性",
+        "source_quote": "which can reduce the chance of detection."
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "账户可创建在本地系统、域或云租户中。",
+      "source_quote": "Accounts may be created on the local system or within a domain or cloud tenant."
+    },
+    {
+      "value": "在云环境中，对手可能创建仅能访问特定服务的账户。",
+      "source_quote": "In cloud environments, adversaries may create accounts that only have access to specific services"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:49:06.371233+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

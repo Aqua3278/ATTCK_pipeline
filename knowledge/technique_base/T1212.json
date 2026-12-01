@@ -1,0 +1,103 @@
+{
+  "technique_id": "T1212",
+  "technique_name": "Exploitation for Credential Access",
+  "card_tier": "base",
+  "official_description": "Adversaries may exploit software vulnerabilities in an attempt to collect credentials. Exploitation of a software vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute adversary-controlled code. \n\nCredentialing and authentication mechanisms may be targeted for exploitation by adversaries as a means to gain access to useful credentials or circumvent the process to gain authenticated access to systems. One example of this is `MS14-068`, which targets Kerberos and can be used to forge Kerberos tickets using domain user permissions.(Citation: Technet MS14-068)(Citation: ADSecurity Detecting Forged Tickets) Another example of this is replay attacks, in which the adversary intercepts data packets sent between parties and then later replays these packets. If services don't properly validate authentication requests, these replayed packets may allow an adversary to impersonate one of the parties and gain unauthorized access or privileges.(Citation: Bugcrowd Replay Attack)(Citation: Comparitech Replay Attack)(Citation: Microsoft Midnight Blizzard Replay Attack)\n\nSuch exploitation has been demonstrated in cloud environments as well. For example, adversaries have exploited vulnerabilities in public cloud infrastructure that allowed for unintended authentication token creation and renewal.(Citation: Storm-0558 techniques for unauthorized email access)\n\nExploitation for credential access may also result in Privilege Escalation depending on the process targeted or credentials obtained.",
+  "core_behavior": "Adversaries may exploit software vulnerabilities in an attempt to collect credentials.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1212 (Exploitation for Credential Access)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may exploit software vulnerabilities in an attempt to collect credentials.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may exploit software vulnerabilities in an attempt to collect credentials.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1212 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能利用软件漏洞尝试收集凭据，也可能针对凭据与认证机制进行利用，以获取可用凭据或绕过认证流程来获得系统的已认证访问。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用软件漏洞",
+        "source_quote": "Adversaries may exploit software vulnerabilities"
+      },
+      {
+        "value": "收集凭据",
+        "source_quote": "collect credentials"
+      },
+      {
+        "value": "针对凭据与认证机制进行利用",
+        "source_quote": "Credentialing and authentication mechanisms may be targeted for exploitation by adversaries"
+      },
+      {
+        "value": "绕过认证流程",
+        "source_quote": "circumvent the process"
+      }
+    ],
+    "objects": [
+      {
+        "value": "软件漏洞",
+        "source_quote": "software vulnerabilities"
+      },
+      {
+        "value": "凭据",
+        "source_quote": "credentials"
+      },
+      {
+        "value": "凭据与认证机制",
+        "source_quote": "Credentialing and authentication mechanisms"
+      },
+      {
+        "value": "系统",
+        "source_quote": "systems"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取可用凭据",
+        "source_quote": "gain access to useful credentials"
+      },
+      {
+        "value": "获得对系统的已认证访问",
+        "source_quote": "gain authenticated access to systems"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "软件漏洞利用是指利用程序、服务、操作系统软件或内核中的编程错误，以执行由对手控制的代码。",
+      "source_quote": "Exploitation of a software vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute adversary-controlled code."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:56:22.229987+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

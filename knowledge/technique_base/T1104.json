@@ -1,0 +1,127 @@
+{
+  "technique_id": "T1104",
+  "technique_name": "Multi-Stage Channels",
+  "card_tier": "base",
+  "official_description": "Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions. Use of multiple stages may obfuscate the command and control channel to make detection more difficult.\n\nRemote access tools will call back to the first-stage command and control server for instructions. The first stage may have automated capabilities to collect basic host information, update tools, and upload additional files. A second remote access tool (RAT) could be uploaded at that point to redirect the host to the second-stage command and control server. The second stage will likely be more fully featured and allow the adversary to interact with the system through a reverse shell and additional RAT features.\n\nThe different stages will likely be hosted separately with no overlapping infrastructure. The loader may also have backup first-stage callbacks or [Fallback Channels](https://attack.mitre.org/techniques/T1008) in case the original first-stage communication path is discovered and blocked.",
+  "core_behavior": "Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1104 (Multi-Stage Channels)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1104 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能建立多个在不同条件下或承担特定功能的命令与控制阶段。多阶段的使用可能掩饰命令与控制通道，使检测更加困难。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "建立多个命令与控制阶段",
+        "source_quote": "create multiple stages for command and control"
+      },
+      {
+        "value": "回连至第一阶段命令与控制服务器以获取指令",
+        "source_quote": "call back to the first-stage command and control server for instructions"
+      },
+      {
+        "value": "收集基本主机信息",
+        "source_quote": "collect basic host information"
+      },
+      {
+        "value": "更新工具",
+        "source_quote": "update tools"
+      },
+      {
+        "value": "上传其他文件",
+        "source_quote": "upload additional files"
+      },
+      {
+        "value": "将主机重定向至第二阶段命令与控制服务器",
+        "source_quote": "redirect the host to the second-stage command and control server"
+      },
+      {
+        "value": "通过反向 shell 和其他 RAT 功能与系统交互",
+        "source_quote": "interact with the system through a reverse shell and additional RAT features"
+      }
+    ],
+    "objects": [
+      {
+        "value": "多个命令与控制阶段",
+        "source_quote": "multiple stages for command and control"
+      },
+      {
+        "value": "第一阶段命令与控制服务器",
+        "source_quote": "the first-stage command and control server"
+      },
+      {
+        "value": "基本主机信息",
+        "source_quote": "basic host information"
+      },
+      {
+        "value": "工具",
+        "source_quote": "tools"
+      },
+      {
+        "value": "其他文件",
+        "source_quote": "additional files"
+      },
+      {
+        "value": "主机",
+        "source_quote": "the host"
+      },
+      {
+        "value": "第二阶段命令与控制服务器",
+        "source_quote": "the second-stage command and control server"
+      },
+      {
+        "value": "系统",
+        "source_quote": "the system"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "掩饰命令与控制通道，使检测更加困难",
+        "source_quote": "obfuscate the command and control channel to make detection more difficult"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "这些阶段用于不同条件或特定功能",
+      "source_quote": "employed under different conditions or for certain functions"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:42:40.236305+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

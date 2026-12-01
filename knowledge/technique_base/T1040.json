@@ -1,0 +1,99 @@
+{
+  "technique_id": "T1040",
+  "technique_name": "Network Sniffing",
+  "card_tier": "base",
+  "official_description": "Adversaries may passively sniff network traffic to capture information about an environment, including authentication material passed over the network. Network sniffing refers to using the network interface on a system to monitor or capture information sent over a wired or wireless connection. An adversary may place a network interface into promiscuous mode to passively access data in transit over the network, or use span ports to capture a larger amount of data.\n\nData captured via this technique may include user credentials, especially those sent over an insecure, unencrypted protocol. Techniques for name service resolution poisoning, such as [Name Resolution Poisoning and SMB Relay](https://attack.mitre.org/techniques/T1557/001), can also be used to capture credentials to websites, proxies, and internal systems by redirecting traffic to an adversary.\n\nNetwork sniffing may reveal configuration details, such as running services, version numbers, and other network characteristics (e.g. IP addresses, hostnames, VLAN IDs) necessary for subsequent [Lateral Movement](https://attack.mitre.org/tactics/TA0008) and/or [Stealth](https://attack.mitre.org/tactics/TA0005) activities. Adversaries may likely also utilize network sniffing during [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557) (AiTM) to passively gain additional knowledge about the environment.\n\nIn cloud-based environments, adversaries may still be able to use traffic mirroring services to sniff network traffic from virtual machines. For example, AWS Traffic Mirroring, GCP Packet Mirroring, and Azure vTap allow users to define specified instances to collect traffic from and specified targets to send collected traffic to.(Citation: AWS Traffic Mirroring)(Citation: GCP Packet Mirroring)(Citation: Azure Virtual Network TAP) Often, much of this traffic will be in cleartext due to the use of TLS termination at the load balancer level to reduce the strain of encrypting and decrypting traffic.(Citation: Rhino Security Labs AWS VPC Traffic Mirroring)(Citation: SpecterOps AWS Traffic Mirroring) The adversary can then use exfiltration techniques such as Transfer Data to Cloud Account in order to access the sniffed traffic.(Citation: Rhino Security Labs AWS VPC Traffic Mirroring)\n\nOn network devices, adversaries may perform network captures using [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) commands such as `monitor capture`.(Citation: US-CERT-TA18-106A)(Citation: capture_embedded_packet_on_software)",
+  "core_behavior": "Adversaries may passively sniff network traffic to capture information about an environment, including authentication material passed over the network.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1040 (Network Sniffing)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may passively sniff network traffic to capture information about an environment, including authentication material passed over the network.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may passively sniff network traffic to capture information about an environment, including authentication material passed over the network.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1040 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者通过系统的网络接口监控或捕获有线或无线连接中发送的信息，以获取环境信息，包括网络中传输的认证材料。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "被动嗅探网络流量以捕获信息",
+        "source_quote": "passively sniff network traffic to capture information"
+      },
+      {
+        "value": "使用系统上的网络接口监控或捕获信息",
+        "source_quote": "using the network interface on a system to monitor or capture information"
+      },
+      {
+        "value": "将网络接口置于混杂模式以被动访问传输中的数据",
+        "source_quote": "place a network interface into promiscuous mode to passively access data in transit over the network"
+      },
+      {
+        "value": "使用 span 端口捕获更多数据",
+        "source_quote": "use span ports to capture a larger amount of data"
+      }
+    ],
+    "objects": [
+      {
+        "value": "network traffic",
+        "source_quote": "network traffic"
+      },
+      {
+        "value": "authentication material passed over the network",
+        "source_quote": "authentication material passed over the network"
+      },
+      {
+        "value": "information sent over a wired or wireless connection",
+        "source_quote": "information sent over a wired or wireless connection"
+      },
+      {
+        "value": "data in transit over the network",
+        "source_quote": "data in transit over the network"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "捕获有关环境的信息",
+        "source_quote": "to capture information about an environment"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "网络嗅探是使用系统上的网络接口监控或捕获通过有线或无线连接发送的信息。",
+      "source_quote": "using the network interface on a system to monitor or capture information sent over a wired or wireless connection"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:32:08.882597+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

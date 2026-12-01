@@ -1,0 +1,110 @@
+{
+  "technique_id": "T1610",
+  "technique_name": "Deploy Container",
+  "card_tier": "base",
+  "official_description": "Adversaries may deploy a container into an environment to facilitate execution or evade defenses. In some cases, adversaries may deploy a new container to execute processes associated with a particular image or deployment, such as processes that execute or download malware. In others, an adversary may deploy a new container configured without network rules, user limitations, etc. to bypass existing defenses within the environment. In Kubernetes environments, an adversary may attempt to deploy a privileged or vulnerable container into a specific node in order to [Escape to Host](https://attack.mitre.org/techniques/T1611) and access other containers running on the node. (Citation: AppSecco Kubernetes Namespace Breakout 2020)\n\nContainers can be deployed by various means, such as via Docker's <code>create</code> and <code>start</code> APIs or via a web application such as the Kubernetes dashboard or Kubeflow. (Citation: Docker Container)(Citation: Kubernetes Dashboard)(Citation: Kubeflow Pipelines) In Kubernetes environments, containers may be deployed through workloads such as ReplicaSets or DaemonSets, which can allow containers to be deployed across multiple nodes.(Citation: Kubernetes Workload Management) Adversaries may deploy containers based on retrieved or built malicious images or from benign images that download and execute malicious payloads at runtime.(Citation: Aqua Build Images on Hosts)",
+  "core_behavior": "Adversaries may deploy a container into an environment to facilitate execution or evade defenses.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1610 (Deploy Container)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may deploy a container into an environment to facilitate execution or evade defenses.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may deploy a container into an environment to facilitate execution or evade defenses.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1610 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能将容器部署到环境中，以促进执行或规避防御。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "部署容器",
+        "source_quote": "deploy a container into an environment"
+      },
+      {
+        "value": "执行进程",
+        "source_quote": "execute processes associated with a particular image or deployment"
+      },
+      {
+        "value": "下载恶意软件",
+        "source_quote": "download malware"
+      },
+      {
+        "value": "绕过现有防御",
+        "source_quote": "bypass existing defenses within the environment"
+      },
+      {
+        "value": "访问节点上运行的其他容器",
+        "source_quote": "access other containers running on the node"
+      }
+    ],
+    "objects": [
+      {
+        "value": "容器",
+        "source_quote": "a container"
+      },
+      {
+        "value": "与特定镜像或部署相关的进程",
+        "source_quote": "processes associated with a particular image or deployment"
+      },
+      {
+        "value": "恶意软件",
+        "source_quote": "malware"
+      },
+      {
+        "value": "现有防御",
+        "source_quote": "existing defenses within the environment"
+      },
+      {
+        "value": "节点上运行的其他容器",
+        "source_quote": "other containers running on the node"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "促进执行或规避防御",
+        "source_quote": "to facilitate execution or evade defenses"
+      },
+      {
+        "value": "绕过环境中的现有防御",
+        "source_quote": "to bypass existing defenses within the environment"
+      },
+      {
+        "value": "逃逸到主机并访问节点上运行的其他容器",
+        "source_quote": "in order to [Escape to Host](https://attack.mitre.org/techniques/T1611) and access other containers running on the node"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:23:23.342198+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

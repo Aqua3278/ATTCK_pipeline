@@ -1,0 +1,142 @@
+{
+  "technique_id": "T1690",
+  "technique_name": "Prevent Command History Logging",
+  "card_tier": "base",
+  "official_description": "Adversaries may impair command history logging to hide commands they run on a compromised system. Various command interpreters keep track of the commands users type in their terminal so that users can retrace what they have done.\n\nOn Linux and macOS, command history is tracked in a file pointed to by the environment variable `HISTFILE`. When a user logs off a system, this information is flushed to a file in the user's home directory called `~/.bash_history`. The `HISTCONTROL` environment variable keeps track of what should be saved by the history command and eventually into the `~/.bash_history` file when a user logs out. `HISTCONTROL` does not exist by default on macOS, but can be set by the user and will be respected. The `HISTFILE` environment variable is also used in some ESXi systems.(Citation: Google Cloud Threat Intelligence ESXi VIBs 2022)\n\nAdversaries may clear the history environment variable (`unset HISTFILE`) or set the command history size to zero (`export HISTFILESIZE=0`) to prevent logging of commands. Additionally, `HISTCONTROL` can be configured to ignore commands that start with a space by simply setting it to \"ignorespace\". `HISTCONTROL` can also be set to ignore duplicate commands by setting it to \"ignoredups\". In some Linux systems, this is set by default to \"ignoreboth\" which covers both of the previous examples. This means that \" ls\" will not be saved, but \"ls\" would be saved by history. Adversaries can abuse this to operate without leaving traces by simply prepending a space to all of their terminal commands.\n\nOn Windows systems, the `PSReadLine` module tracks commands used in all PowerShell sessions and writes them to a file (`$env:APPDATA\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt` by default). Adversaries may change where these logs are saved using `Set-PSReadLineOption -HistorySavePath {File Path}`. This will cause `ConsoleHost_history.txt` to stop receiving logs. Additionally, it is possible to turn off logging to this file using the PowerShell command `Set-PSReadlineOption -HistorySaveStyle SaveNothing`.(Citation: Microsoft about_History prevent command history)(Citation: Sophos PowerShell Command History Forensics)\n\nAdversaries may also leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to disable historical command logging (e.g. `no logging`).",
+  "core_behavior": "Adversaries may impair command history logging to hide commands they run on a compromised system.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1690 (Prevent Command History Logging)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may impair command history logging to hide commands they run on a compromised system.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may impair command history logging to hide commands they run on a compromised system.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1690 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能削弱受感染系统上的命令历史记录，以隐藏运行过的命令；文中描述了通过清除或更改历史记录设置、改变日志保存位置或关闭记录来实现这一点。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "削弱命令历史记录",
+        "source_quote": "Adversaries may impair command history logging"
+      },
+      {
+        "value": "清除历史环境变量",
+        "source_quote": "Adversaries may clear the history environment variable (`unset HISTFILE`)"
+      },
+      {
+        "value": "将命令历史大小设为零",
+        "source_quote": "set the command history size to zero (`export HISTFILESIZE=0`)"
+      },
+      {
+        "value": "配置为忽略以空格开头的命令",
+        "source_quote": "`HISTCONTROL` can be configured to ignore commands that start with a space"
+      },
+      {
+        "value": "配置为忽略重复命令",
+        "source_quote": "`HISTCONTROL` can also be set to ignore duplicate commands"
+      },
+      {
+        "value": "在终端命令前添加空格",
+        "source_quote": "by simply prepending a space to all of their terminal commands"
+      },
+      {
+        "value": "更改日志保存位置",
+        "source_quote": "Adversaries may change where these logs are saved using `Set-PSReadLineOption -HistorySavePath {File Path}`."
+      },
+      {
+        "value": "关闭写入历史记录文件的日志记录",
+        "source_quote": "turn off logging to this file using the PowerShell command `Set-PSReadlineOption -HistorySaveStyle SaveNothing`."
+      },
+      {
+        "value": "禁用历史命令记录",
+        "source_quote": "disable historical command logging"
+      }
+    ],
+    "objects": [
+      {
+        "value": "命令历史记录",
+        "source_quote": "command history logging"
+      },
+      {
+        "value": "历史环境变量",
+        "source_quote": "the history environment variable"
+      },
+      {
+        "value": "命令历史大小",
+        "source_quote": "the command history size"
+      },
+      {
+        "value": "以空格开头的命令",
+        "source_quote": "commands that start with a space"
+      },
+      {
+        "value": "重复命令",
+        "source_quote": "duplicate commands"
+      },
+      {
+        "value": "终端命令",
+        "source_quote": "their terminal commands"
+      },
+      {
+        "value": "这些日志",
+        "source_quote": "where these logs are saved"
+      },
+      {
+        "value": "历史记录文件",
+        "source_quote": "logging to this file"
+      },
+      {
+        "value": "历史命令记录",
+        "source_quote": "historical command logging"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "隐藏在受感染系统上运行的命令",
+        "source_quote": "to hide commands they run on a compromised system"
+      },
+      {
+        "value": "防止命令被记录",
+        "source_quote": "to prevent logging of commands"
+      },
+      {
+        "value": "在不留下痕迹的情况下操作",
+        "source_quote": "to operate without leaving traces"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:39:34.699072+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

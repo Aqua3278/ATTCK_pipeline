@@ -1,0 +1,103 @@
+{
+  "technique_id": "T1055",
+  "technique_name": "Process Injection",
+  "card_tier": "base",
+  "official_description": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges. Process injection is a method of executing arbitrary code in the address space of a separate live process. Running code in the context of another process may allow access to the process's memory, system/network resources, and possibly elevated privileges. Execution via process injection may also evade detection from security products since the execution is masked under a legitimate process. \n\nThere are many different ways to inject code into a process, many of which abuse legitimate functionalities. These implementations exist for every major OS but are typically platform specific. \n\nMore sophisticated samples may perform multiple process injections to segment modules and further evade detection, utilizing named pipes or other inter-process communication (IPC) mechanisms as a communication channel. ",
+  "core_behavior": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1055 (Process Injection)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1055 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "该行为是在独立的存活进程的地址空间中执行任意代码。这样做可能使代码以另一个进程的上下文运行，从而访问该进程的资源并规避安全产品检测。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "将代码注入进程",
+        "source_quote": "inject code into processes"
+      },
+      {
+        "value": "在独立的存活进程的地址空间中执行任意代码",
+        "source_quote": "executing arbitrary code in the address space of a separate live process"
+      },
+      {
+        "value": "访问进程的内存、系统/网络资源",
+        "source_quote": "allow access to the process's memory, system/network resources"
+      }
+    ],
+    "objects": [
+      {
+        "value": "进程",
+        "source_quote": "processes"
+      },
+      {
+        "value": "任意代码",
+        "source_quote": "arbitrary code"
+      },
+      {
+        "value": "独立的存活进程的地址空间",
+        "source_quote": "the address space of a separate live process"
+      },
+      {
+        "value": "进程的内存、系统/网络资源",
+        "source_quote": "the process's memory, system/network resources"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "规避基于进程的防御",
+        "source_quote": "in order to evade process-based defenses"
+      },
+      {
+        "value": "可能提升权限",
+        "source_quote": "possibly elevate privileges"
+      },
+      {
+        "value": "规避安全产品检测",
+        "source_quote": "evade detection from security products"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "在独立的存活进程的地址空间中执行代码",
+      "source_quote": "executing arbitrary code in the address space of a separate live process"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:35:17.940068+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

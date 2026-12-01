@@ -1,0 +1,151 @@
+{
+  "technique_id": "T1677",
+  "technique_name": "Poisoned Pipeline Execution",
+  "card_tier": "base",
+  "official_description": "Adversaries may manipulate continuous integration / continuous development (CI/CD) processes by injecting malicious code into the build process. There are several mechanisms for poisoning pipelines: \n\n* In a <b>Direct Pipeline Execution</b> scenario, the threat actor directly modifies the CI configuration file (e.g., `gitlab-ci.yml` in GitLab). They may include a command to exfiltrate credentials leveraged in the build process to a remote server, or to export them as a workflow artifact.(Citation: Unit 42 Palo Alto GitHub Actions Supply Chain Attack 2025)(Citation: OWASP CICD-SEC-4)\n* In an <b>Indirect Pipeline Execution</b> scenario, the threat actor injects malicious code into files referenced by the CI configuration file. These may include makefiles, scripts, unit tests, and linters.(Citation: OWASP CICD-SEC-4)\n* In a <b>Public Pipeline Execution</b> scenario, the threat actor does not have direct access to the repository but instead creates a malicious pull request from a fork that triggers a part of the CI/CD pipeline. For example, in GitHub Actions, the `pull_request_target` trigger allows workflows running from forked repositories to access secrets.  If this trigger is combined with an explicit pull request checkout and a location for a threat actor to insert malicious code (e.g., an `npm build` command), a threat actor may be able to leak pipeline credentials.(Citation: Unit 42 Palo Alto GitHub Actions Supply Chain Attack 2025)(Citation: GitHub Security Lab GitHub Actions Security 2021) Similarly, threat actors may craft pull requests with malicious inputs (such as branch names) if the build pipeline treats those inputs as trusted.(Citation: Wiz Ultralytics AI Library Hijack 2024)(Citation: Synactiv Hijacking GitHub Runners)(Citation: GitHub Security Labs GitHub Actions Security Part 2 2021) Finally, if a pipeline leverages a self-hosted runner, a threat actor may be able to execute arbitrary code on a host inside the organization’s network.(Citation: John Stawinski PyTorch Supply Chain Attack 2024)\n\nBy poisoning CI/CD pipelines, threat actors may be able to gain access to credentials, laterally move to additional hosts, or input malicious components to be shipped further down the pipeline (i.e., [Supply Chain Compromise](https://attack.mitre.org/techniques/T1195)). ",
+  "core_behavior": "Adversaries may manipulate continuous integration / continuous development (CI/CD) processes by injecting malicious code into the build process.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1677 (Poisoned Pipeline Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may manipulate continuous integration / continuous development (CI/CD) processes by injecting malicious code into the build process.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may manipulate continuous integration / continuous development (CI/CD) processes by injecting malicious code into the build process.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1677 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "操纵 CI/CD 流程",
+        "source_quote": "manipulate continuous integration / continuous development (CI/CD) processes"
+      },
+      {
+        "value": "向构建过程注入恶意代码",
+        "source_quote": "injecting malicious code into the build process"
+      },
+      {
+        "value": "直接修改 CI 配置文件",
+        "source_quote": "directly modifies the CI configuration file"
+      },
+      {
+        "value": "包含将凭证外传到远程服务器的命令",
+        "source_quote": "include a command to exfiltrate credentials leveraged in the build process to a remote server"
+      },
+      {
+        "value": "将凭证导出为工作流制品",
+        "source_quote": "export them as a workflow artifact"
+      },
+      {
+        "value": "向 CI 配置文件引用的文件注入恶意代码",
+        "source_quote": "injects malicious code into files referenced by the CI configuration file"
+      },
+      {
+        "value": "创建来自分叉仓库的恶意拉取请求",
+        "source_quote": "creates a malicious pull request from a fork"
+      },
+      {
+        "value": "触发 CI/CD 流水线的一部分",
+        "source_quote": "triggers a part of the CI/CD pipeline"
+      },
+      {
+        "value": "使用恶意输入构造拉取请求",
+        "source_quote": "craft pull requests with malicious inputs"
+      },
+      {
+        "value": "在组织网络内部的主机上执行任意代码",
+        "source_quote": "execute arbitrary code on a host inside the organization’s network"
+      }
+    ],
+    "objects": [
+      {
+        "value": "continuous integration / continuous development (CI/CD) processes",
+        "source_quote": "continuous integration / continuous development (CI/CD) processes"
+      },
+      {
+        "value": "the build process",
+        "source_quote": "the build process"
+      },
+      {
+        "value": "the CI configuration file",
+        "source_quote": "the CI configuration file"
+      },
+      {
+        "value": "credentials leveraged in the build process",
+        "source_quote": "credentials leveraged in the build process"
+      },
+      {
+        "value": "files referenced by the CI configuration file",
+        "source_quote": "files referenced by the CI configuration file"
+      },
+      {
+        "value": "makefiles, scripts, unit tests, and linters",
+        "source_quote": "makefiles, scripts, unit tests, and linters"
+      },
+      {
+        "value": "a part of the CI/CD pipeline",
+        "source_quote": "a part of the CI/CD pipeline"
+      },
+      {
+        "value": "malicious inputs (such as branch names)",
+        "source_quote": "malicious inputs (such as branch names)"
+      },
+      {
+        "value": "a host inside the organization’s network",
+        "source_quote": "a host inside the organization’s network"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取凭证",
+        "source_quote": "gain access to credentials"
+      },
+      {
+        "value": "横向移动到其他主机",
+        "source_quote": "laterally move to additional hosts"
+      },
+      {
+        "value": "将恶意组件加入后续流水线",
+        "source_quote": "input malicious components to be shipped further down the pipeline"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "公共流水线执行情形中，威胁行为者无法直接访问仓库。",
+      "source_quote": "the threat actor does not have direct access to the repository"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:34:47.136694+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

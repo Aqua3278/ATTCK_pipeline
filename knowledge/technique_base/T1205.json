@@ -1,0 +1,131 @@
+{
+  "technique_id": "T1205",
+  "technique_name": "Traffic Signaling",
+  "card_tier": "base",
+  "official_description": "Adversaries may use traffic signaling to hide open ports or other malicious functionality used for persistence or command and control. Traffic signaling involves the use of a magic value or sequence that must be sent to a system to trigger a special response, such as opening a closed port or executing a malicious task. This may take the form of sending a series of packets with certain characteristics before a port will be opened that the adversary can use for command and control. Usually this series of packets consists of attempted connections to a predefined sequence of closed ports (i.e. [Port Knocking](https://attack.mitre.org/techniques/T1205/001)), but can involve unusual flags, specific strings, or other unique characteristics. After the sequence is completed, opening a port may be accomplished by the host-based firewall, but could also be implemented by custom software.\n\nAdversaries may also communicate with an already open port, but the service listening on that port will only respond to commands or trigger other malicious functionality if passed the appropriate magic value(s).\n\nThe observation of the signal packets to trigger the communication can be conducted through different methods. One means, originally implemented by Cd00r (Citation: Hartrell cd00r 2002), is to use the libpcap libraries to sniff for the packets in question. Another method leverages raw sockets, which enables the malware to use ports that are already open for use by other programs.\n\nOn network devices, adversaries may use crafted packets to enable [Network Device Authentication](https://attack.mitre.org/techniques/T1556/004) for standard services offered by the device such as telnet.  Such signaling may also be used to open a closed service port such as telnet, or to trigger module modification of malware implants on the device, adding, removing, or changing malicious capabilities.  Adversaries may use crafted packets to attempt to connect to one or more (open or closed) ports, but may also attempt to connect to a router interface, broadcast, and network address IP on the same port in order to achieve their goals and objectives.(Citation: Cisco Synful Knock Evolution)(Citation: Mandiant - Synful Knock)(Citation: Cisco Blog Legacy Device Attacks)  To enable this traffic signaling on embedded devices, adversaries must first achieve and leverage [Patch System Image](https://attack.mitre.org/techniques/T1601/001) due to the monolithic nature of the architecture.\n\nAdversaries may also use the Wake-on-LAN feature to turn on powered off systems. Wake-on-LAN is a hardware feature that allows a powered down system to be powered on, or woken up, by sending a magic packet to it. Once the system is powered on, it may become a target for lateral movement.(Citation: Bleeping Computer - Ryuk WoL)(Citation: AMD Magic Packet)",
+  "core_behavior": "Adversaries may use traffic signaling to hide open ports or other malicious functionality used for persistence or command and control.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1205 (Traffic Signaling)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may use traffic signaling to hide open ports or other malicious functionality used for persistence or command and control.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may use traffic signaling to hide open ports or other malicious functionality used for persistence or command and control.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1205 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手使用特定信号值或序列触发系统的特殊响应，以隐藏开放端口或恶意功能，或触发恶意行为。信号可通过数据包发送，也可用于唤醒已关闭的系统。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "使用流量信号隐藏开放端口或恶意功能",
+        "source_quote": "Adversaries may use traffic signaling to hide open ports or other malicious functionality"
+      },
+      {
+        "value": "向系统发送特定值或序列以触发特殊响应",
+        "source_quote": "a magic value or sequence that must be sent to a system to trigger a special response"
+      },
+      {
+        "value": "发送一系列具有特定特征的数据包",
+        "source_quote": "sending a series of packets with certain characteristics"
+      },
+      {
+        "value": "嗅探相关数据包",
+        "source_quote": "use the libpcap libraries to sniff for the packets in question"
+      },
+      {
+        "value": "使用原始套接字",
+        "source_quote": "Another method leverages raw sockets"
+      },
+      {
+        "value": "使用经过构造的数据包启用网络设备的身份验证",
+        "source_quote": "adversaries may use crafted packets to enable [Network Device Authentication](https://attack.mitre.org/techniques/T1556/004)"
+      },
+      {
+        "value": "触发恶意植入物的模块修改",
+        "source_quote": "to trigger module modification of malware implants on the device"
+      },
+      {
+        "value": "使用 Wake-on-LAN 功能开启已断电的系统",
+        "source_quote": "Adversaries may also use the Wake-on-LAN feature to turn on powered off systems."
+      }
+    ],
+    "objects": [
+      {
+        "value": "开放端口或其他恶意功能",
+        "source_quote": "open ports or other malicious functionality"
+      },
+      {
+        "value": "系统",
+        "source_quote": "a system"
+      },
+      {
+        "value": "数据包",
+        "source_quote": "a series of packets with certain characteristics"
+      },
+      {
+        "value": "监听该端口的服务",
+        "source_quote": "the service listening on that port"
+      },
+      {
+        "value": "设备上的恶意植入物",
+        "source_quote": "malware implants on the device"
+      },
+      {
+        "value": "已断电的系统",
+        "source_quote": "powered off systems"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "用于持久化或命令与控制",
+        "source_quote": "used for persistence or command and control"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "信号值或序列必须发送到系统才能触发特殊响应",
+      "source_quote": "a magic value or sequence that must be sent to a system to trigger a special response"
+    },
+    {
+      "value": "已经开放的端口上的服务只有在收到适当的特定值后才会响应命令或触发恶意功能",
+      "source_quote": "the service listening on that port will only respond to commands or trigger other malicious functionality if passed the appropriate magic value(s)."
+    },
+    {
+      "value": "要在嵌入式设备上启用这种流量信号，对手必须先实现并利用系统映像补丁",
+      "source_quote": "To enable this traffic signaling on embedded devices, adversaries must first achieve and leverage [Patch System Image](https://attack.mitre.org/techniques/T1601/001) due to the monolithic nature of the architecture."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:55:05.589698+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

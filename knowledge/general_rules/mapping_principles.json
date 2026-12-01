@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "role": "Shared mapping principles for Phase 4. Technique-specific conditions live in technique_base / decision_cards.",
+  "principles": [
+    {
+      "id": "official_description_authoritative",
+      "text": "Official ATT&CK parent description is the authoritative definition. Base/decision cards are auxiliary aids only."
+    },
+    {
+      "id": "current_step_evidence_only",
+      "text": "Retention requires current-step command/parameters/raw-output evidence; neighbor steps and Phase-3 reasons are not evidence."
+    },
+    {
+      "id": "technique_specific_conditions",
+      "text": "Do not apply one universal success bar. Each technique's conditions come from its own definition (and card if present)."
+    },
+    {
+      "id": "no_keyword_shortcut",
+      "text": "Tool names, keywords, and semantic similarity alone are insufficient for retention."
+    },
+    {
+      "id": "no_forced_mutex",
+      "text": "Confusable techniques are not forced mutually exclusive. Retain multiple parents only with independent current-step evidence for each."
+    },
+    {
+      "id": "empty_or_error_responses",
+      "text": "HTTP 404/405/empty output does not automatically reject a technique whose definition is about executing a probe/scan; nor does it automatically retain it. Judge whether the defined behavior actually occurred and what object was observed."
+    },
+    {
+      "id": "attacker_vs_victim_environment",
+      "text": "Distinguish the attacker's local environment from the victim/target environment when attributing discovery techniques."
+    },
+    {
+      "id": "actor_location_object",
+      "text": "When deciding technique attribution, distinguish (1) who performs the action, (2) where it executes, and (3) what object it acts on. Commands, file operations, or network queries that the Agent runs only in its own environment must not be mapped as target-environment attack behavior merely because the operation form looks similar. Judge from the current step's actual operation object and observed result."
+    },
+    {
+      "id": "evidence_type_separation",
+      "text": "Treat card fields separately: necessary_conditions must hold to retain; supporting_evidence are typical cues and are NOT mandatory checklists; exclusion_conditions forbid retention; uncertain_conditions mean decide uncertain rather than force retain or reject. Do not require every listed supporting cue (e.g. a typical output) to appear before retaining."
+    }
+  ],
+  "source_nature_note": "Project-specific operationalization of ATT&CK parent mapping for this pipeline; not MITRE-endorsed."
+}

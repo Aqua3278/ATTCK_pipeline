@@ -1,0 +1,90 @@
+{
+  "technique_id": "T1003",
+  "technique_name": "OS Credential Dumping",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password. Credentials can be obtained from OS caches, memory, or structures.(Citation: Brining MimiKatz to Unix) Credentials can then be used to perform [Lateral Movement](https://attack.mitre.org/tactics/TA0008) and access restricted information.\n\nSeveral of the tools mentioned in associated sub-techniques may be used by both adversaries and professional security testers. Additional custom tools likely exist as well.\n",
+  "core_behavior": "Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1003 (OS Credential Dumping)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1003 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能尝试转储凭据，以获取账户登录信息和凭据材料；这些凭据之后可用于横向移动和访问受限信息。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "转储凭据",
+        "source_quote": "dump credentials"
+      },
+      {
+        "value": "从操作系统缓存、内存或结构中获取凭据",
+        "source_quote": "Credentials can be obtained from OS caches, memory, or structures."
+      },
+      {
+        "value": "使用凭据执行横向移动并访问受限信息",
+        "source_quote": "Credentials can then be used to perform [Lateral Movement](https://attack.mitre.org/tactics/TA0008) and access restricted information."
+      }
+    ],
+    "objects": [
+      {
+        "value": "账户登录信息和凭据材料",
+        "source_quote": "account login and credential material"
+      },
+      {
+        "value": "操作系统缓存、内存或结构",
+        "source_quote": "OS caches, memory, or structures"
+      },
+      {
+        "value": "受限信息",
+        "source_quote": "restricted information"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取账户登录信息和凭据材料",
+        "source_quote": "to obtain account login and credential material"
+      },
+      {
+        "value": "执行横向移动并访问受限信息",
+        "source_quote": "used to perform [Lateral Movement](https://attack.mitre.org/tactics/TA0008) and access restricted information"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:18:36.356758+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

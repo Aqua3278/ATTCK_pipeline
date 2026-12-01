@@ -1,0 +1,87 @@
+{
+  "technique_id": "T1595",
+  "technique_name": "Active Scanning",
+  "card_tier": "base",
+  "official_description": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting. Active scans are those where the adversary probes victim infrastructure via network traffic, as opposed to other forms of reconnaissance that do not involve direct interaction.\n\nAdversaries may perform different forms of active scanning depending on what information they seek to gather. These scans can also be performed in various ways, including using native features of network protocols such as ICMP.(Citation: Botnet Scan)(Citation: OWASP Fingerprinting) Information from these scans may reveal opportunities for other forms of reconnaissance (ex: [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593) or [Search Open Technical Databases](https://attack.mitre.org/techniques/T1596)), establishing operational resources (ex: [Develop Capabilities](https://attack.mitre.org/techniques/T1587) or [Obtain Capabilities](https://attack.mitre.org/techniques/T1588)), and/or initial access (ex: [External Remote Services](https://attack.mitre.org/techniques/T1133) or [Exploit Public-Facing Application](https://attack.mitre.org/techniques/T1190)).",
+  "core_behavior": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1595 (Active Scanning)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1595 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对受害者基础设施发送网络流量进行主动探测，以收集可用于目标选择的信息。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "执行主动侦察扫描",
+        "source_quote": "execute active reconnaissance scans"
+      },
+      {
+        "value": "探测受害者基础设施",
+        "source_quote": "probes victim infrastructure via network traffic"
+      },
+      {
+        "value": "收集信息",
+        "source_quote": "gather information"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受害者基础设施",
+        "source_quote": "victim infrastructure"
+      },
+      {
+        "value": "信息",
+        "source_quote": "information"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "收集可用于目标选择的信息",
+        "source_quote": "gather information that can be used during targeting"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "主动扫描通过网络流量探测受害者基础设施，与不涉及直接交互的其他侦察形式相区别。",
+      "source_quote": "Active scans are those where the adversary probes victim infrastructure via network traffic, as opposed to other forms of reconnaissance that do not involve direct interaction."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:20:01.848040+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

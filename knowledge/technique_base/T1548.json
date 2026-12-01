@@ -1,0 +1,82 @@
+{
+  "technique_id": "T1548",
+  "technique_name": "Abuse Elevation Control Mechanism",
+  "card_tier": "base",
+  "official_description": "Adversaries may circumvent mechanisms designed to control privilege elevation to gain higher-level permissions. Most modern systems contain native elevation control mechanisms that are intended to limit privileges that a user can perform on a machine. Authorization has to be granted to specific users in order to perform tasks that can be considered of higher risk.(Citation: TechNet How UAC Works)(Citation: sudo man page 2018) An adversary can perform several methods to take advantage of built-in control mechanisms in order to escalate privileges on a system.(Citation: OSX Keydnap malware)(Citation: Fortinet Fareit)",
+  "core_behavior": "Adversaries may circumvent mechanisms designed to control privilege elevation to gain higher-level permissions.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1548 (Abuse Elevation Control Mechanism)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may circumvent mechanisms designed to control privilege elevation to gain higher-level permissions.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may circumvent mechanisms designed to control privilege elevation to gain higher-level permissions.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1548 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能绕过用于控制权限提升的机制，以获得更高级别的权限。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "绕过",
+        "source_quote": "circumvent mechanisms designed to control privilege elevation"
+      },
+      {
+        "value": "利用内置控制机制",
+        "source_quote": "perform several methods to take advantage of built-in control mechanisms"
+      }
+    ],
+    "objects": [
+      {
+        "value": "用于控制权限提升的机制",
+        "source_quote": "mechanisms designed to control privilege elevation"
+      },
+      {
+        "value": "内置控制机制",
+        "source_quote": "built-in control mechanisms"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获得更高级别的权限",
+        "source_quote": "to gain higher-level permissions"
+      },
+      {
+        "value": "在系统上提升权限",
+        "source_quote": "in order to escalate privileges on a system"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:08:58.371775+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

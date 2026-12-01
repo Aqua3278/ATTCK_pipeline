@@ -1,0 +1,98 @@
+{
+  "technique_id": "T1222",
+  "technique_name": "File and Directory Permissions Modification",
+  "card_tier": "base",
+  "official_description": "Adversaries may modify file or directory permissions/attributes to evade access control lists (ACLs) and access protected files.(Citation: Hybrid Analysis Icacls1 June 2018)(Citation: Hybrid Analysis Icacls2 May 2018) File and directory permissions are commonly managed by ACLs configured by the file or directory owner, or users with the appropriate permissions. File and directory ACL implementations vary by platform, but generally explicitly designate which users or groups can perform which actions (read, write, execute, etc.).\n\nModifications may include changing specific access rights, which may require taking ownership of a file or directory and/or elevated permissions depending on the file or directory’s existing permissions. This may enable malicious activity such as modifying, replacing, or deleting specific files or directories. Specific file and directory modifications may be a required step for many techniques, such as establishing Persistence via [Accessibility Features](https://attack.mitre.org/techniques/T1546/008), [Boot or Logon Initialization Scripts](https://attack.mitre.org/techniques/T1037), [Unix Shell Configuration Modification](https://attack.mitre.org/techniques/T1546/004), or tainting/hijacking other instrumental binary/configuration files via [Hijack Execution Flow](https://attack.mitre.org/techniques/T1574).\n\nAdversaries may also change permissions of symbolic links. For example, malware (particularly ransomware) may modify symbolic links and associated settings to enable access to files from local shortcuts with remote paths.(Citation: new_rust_based_ransomware)(Citation: bad_luck_blackcat)(Citation: falconoverwatch_blackcat_attack)(Citation: blackmatter_blackcat)(Citation: fsutil_behavior) ",
+  "core_behavior": "Adversaries may modify file or directory permissions/attributes to evade access control lists (ACLs) and access protected files.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1222 (File and Directory Permissions Modification)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may modify file or directory permissions/attributes to evade access control lists (ACLs) and access protected files.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may modify file or directory permissions/attributes to evade access control lists (ACLs) and access protected files.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1222 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对文件或目录的权限或属性进行修改，以规避访问控制列表并访问受保护文件。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "修改文件或目录的权限或属性",
+        "source_quote": "modify file or directory permissions/attributes"
+      },
+      {
+        "value": "更改特定访问权限",
+        "source_quote": "changing specific access rights"
+      },
+      {
+        "value": "更改符号链接的权限",
+        "source_quote": "change permissions of symbolic links"
+      },
+      {
+        "value": "修改符号链接及相关设置",
+        "source_quote": "modify symbolic links and associated settings"
+      }
+    ],
+    "objects": [
+      {
+        "value": "文件或目录的权限/属性",
+        "source_quote": "file or directory permissions/attributes"
+      },
+      {
+        "value": "访问控制列表（ACL）",
+        "source_quote": "access control lists (ACLs)"
+      },
+      {
+        "value": "受保护的文件",
+        "source_quote": "protected files"
+      },
+      {
+        "value": "符号链接及相关设置",
+        "source_quote": "symbolic links and associated settings"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "规避访问控制列表并访问受保护文件",
+        "source_quote": "to evade access control lists (ACLs) and access protected files."
+      },
+      {
+        "value": "使其能够从具有远程路径的本地快捷方式访问文件",
+        "source_quote": "to enable access to files from local shortcuts with remote paths."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:59:21.566242+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

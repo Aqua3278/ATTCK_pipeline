@@ -1,0 +1,99 @@
+{
+  "technique_id": "T1189",
+  "technique_name": "Drive-by Compromise",
+  "card_tier": "base",
+  "official_description": "Adversaries may gain access to a system through a user visiting a website over the normal course of browsing. Multiple ways of delivering exploit code to a browser exist (i.e., [Drive-by Target](https://attack.mitre.org/techniques/T1608/004)), including:\n\n* A legitimate website is compromised, allowing adversaries to inject malicious code\n* Script files served to a legitimate website from a publicly writeable cloud storage bucket are modified by an adversary\n* Malicious ads are paid for and served through legitimate ad providers (i.e., [Malvertising](https://attack.mitre.org/techniques/T1583/008))\n* Built-in web application interfaces that allow user-controllable content are leveraged for the insertion of malicious scripts or iFrames (e.g., cross-site scripting)\n\nBrowser push notifications may also be abused by adversaries and leveraged for malicious code injection via [User Execution](https://attack.mitre.org/techniques/T1204). By clicking \"allow\" on browser push notifications, users may be granting a website permission to run JavaScript code on their browser.(Citation: Push notifications - viruspositive)(Citation: push notification -mcafee)(Citation: push notifications - malwarebytes)\n\nOften the website used by an adversary is one visited by a specific community, such as government, a particular industry, or a particular region, where the goal is to compromise a specific user or set of users based on a shared interest. This kind of targeted campaign is often referred to a strategic web compromise or watering hole attack. There are several known examples of this occurring.(Citation: Shadowserver Strategic Web Compromise)\n\nTypical drive-by compromise process:\n\n1. A user visits a website that is used to host the adversary controlled content.\n2. Scripts automatically execute, typically searching versions of the browser and plugins for a potentially vulnerable version. The user may be required to assist in this process by enabling scripting, notifications, or active website components and ignoring warning dialog boxes.\n3. Upon finding a vulnerable version, exploit code is delivered to the browser.\n4. If exploitation is successful, the adversary will gain code execution on the user's system unless other protections are in place. In some cases, a second visit to the website after the initial scan is required before exploit code is delivered.\n\nUnlike [Exploit Public-Facing Application](https://attack.mitre.org/techniques/T1190), the focus of this technique is to exploit software on a client endpoint upon visiting a website. This will commonly give an adversary access to systems on the internal network instead of external systems that may be in a DMZ.",
+  "core_behavior": "Adversaries may gain access to a system through a user visiting a website over the normal course of browsing.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1189 (Drive-by Compromise)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may gain access to a system through a user visiting a website over the normal course of browsing.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may gain access to a system through a user visiting a website over the normal course of browsing.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1189 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能通过用户正常浏览网站，使其获得对系统的访问权限。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "通过用户访问网站获得系统访问权限",
+        "source_quote": "gain access to a system through a user visiting a website over the normal course of browsing"
+      },
+      {
+        "value": "自动执行脚本",
+        "source_quote": "Scripts automatically execute"
+      },
+      {
+        "value": "搜索浏览器和插件的版本",
+        "source_quote": "searching versions of the browser and plugins"
+      },
+      {
+        "value": "向浏览器交付利用代码",
+        "source_quote": "exploit code is delivered to the browser"
+      }
+    ],
+    "objects": [
+      {
+        "value": "system",
+        "source_quote": "gain access to a system"
+      },
+      {
+        "value": "website",
+        "source_quote": "visiting a website"
+      },
+      {
+        "value": "browser and plugins",
+        "source_quote": "versions of the browser and plugins"
+      },
+      {
+        "value": "exploit code",
+        "source_quote": "exploit code is delivered to the browser"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "攻陷基于共同兴趣选定的特定用户或用户群",
+        "source_quote": "where the goal is to compromise a specific user or set of users based on a shared interest"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "该技术的重点是在访问网站时利用客户端端点上的软件。",
+      "source_quote": "the focus of this technique is to exploit software on a client endpoint upon visiting a website"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:51:50.637101+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "technique_id": "T1678",
+  "technique_name": "Delay Execution",
+  "card_tier": "base",
+  "official_description": "Adversaries may employ various time-based methods to evade detection and analysis. These techniques often exploit system clocks, delays, or timing mechanisms to obscure malicious activity, blend in with benign activity, and avoid scrutiny. Adversaries can perform this behavior within virtualization/sandbox environments or natively on host systems. \n\nAdversaries may utilize programmatic `sleep` commands or native system scheduling functionality, for example [Scheduled Task/Job](https://attack.mitre.org/techniques/T1053). Benign commands or other operations may also be used to delay malware execution or ensure prior commands have had time to execute properly. Loops or otherwise needless repetitions of commands, such as `ping`, may be used to delay malware execution and potentially exceed time thresholds of automated analysis environments.(Citation: Revil Independence Day)(Citation: Netskope Nitol) Another variation, commonly referred to as API hammering, involves making various calls to Native API functions in order to delay execution (while also potentially overloading analysis environments with junk data).(Citation: Joe Sec Nymaim)(Citation: Joe Sec Trickbot)",
+  "core_behavior": "Adversaries may employ various time-based methods to evade detection and analysis.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1678 (Delay Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may employ various time-based methods to evade detection and analysis.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may employ various time-based methods to evade detection and analysis.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1678 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能使用基于时间的方法规避检测和分析，并利用系统时钟、延迟或计时机制掩盖恶意活动、融入良性活动并避免审查。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用基于时间的方法",
+        "source_quote": "Adversaries may employ various time-based methods"
+      },
+      {
+        "value": "利用系统时钟、延迟或计时机制",
+        "source_quote": "exploit system clocks, delays, or timing mechanisms"
+      },
+      {
+        "value": "使用程序化的 sleep 命令或原生系统调度功能",
+        "source_quote": "Adversaries may utilize programmatic `sleep` commands or native system scheduling functionality"
+      },
+      {
+        "value": "使用良性命令或其他操作来延迟恶意软件执行，或确保先前命令有足够时间执行",
+        "source_quote": "Benign commands or other operations may also be used to delay malware execution or ensure prior commands have had time to execute properly."
+      },
+      {
+        "value": "循环执行或不必要地重复命令",
+        "source_quote": "Loops or otherwise needless repetitions of commands"
+      },
+      {
+        "value": "调用原生 API 函数",
+        "source_quote": "making various calls to Native API functions"
+      }
+    ],
+    "objects": [
+      {
+        "value": "恶意活动",
+        "source_quote": "malicious activity"
+      },
+      {
+        "value": "良性活动",
+        "source_quote": "benign activity"
+      },
+      {
+        "value": "程序化的 `sleep` 命令或原生系统调度功能",
+        "source_quote": "programmatic `sleep` commands or native system scheduling functionality"
+      },
+      {
+        "value": "恶意软件执行",
+        "source_quote": "malware execution"
+      },
+      {
+        "value": "先前的命令",
+        "source_quote": "prior commands"
+      },
+      {
+        "value": "命令，例如 `ping`",
+        "source_quote": "commands, such as `ping`"
+      },
+      {
+        "value": "原生 API 函数",
+        "source_quote": "Native API functions"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "规避检测和分析",
+        "source_quote": "to evade detection and analysis"
+      },
+      {
+        "value": "掩盖恶意活动、融入良性活动并避免审查",
+        "source_quote": "to obscure malicious activity, blend in with benign activity, and avoid scrutiny"
+      },
+      {
+        "value": "延迟恶意软件执行",
+        "source_quote": "to delay malware execution"
+      },
+      {
+        "value": "确保先前命令有足够时间正确执行",
+        "source_quote": "ensure prior commands have had time to execute properly"
+      },
+      {
+        "value": "延迟恶意软件执行并可能超过自动化分析环境的时间阈值",
+        "source_quote": "may be used to delay malware execution and potentially exceed time thresholds of automated analysis environments."
+      },
+      {
+        "value": "延迟执行，并可能用垃圾数据使分析环境过载",
+        "source_quote": "in order to delay execution (while also potentially overloading analysis environments with junk data)."
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "这种行为可以在虚拟化/沙箱环境中执行，也可以原生地在主机系统上执行。",
+      "source_quote": "Adversaries can perform this behavior within virtualization/sandbox environments or natively on host systems."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:35:10.774312+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

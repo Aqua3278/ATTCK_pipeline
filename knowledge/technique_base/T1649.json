@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1649",
+  "technique_name": "Steal or Forge Authentication Certificates",
+  "card_tier": "base",
+  "official_description": "Adversaries may steal or forge certificates used for authentication to access remote systems or resources. Digital certificates are often used to sign and encrypt messages and/or files. Certificates are also used as authentication material. For example, Entra ID device certificates and Active Directory Certificate Services (AD CS) certificates bind to an identity and can be used as credentials for domain accounts.(Citation: O365 Blog Azure AD Device IDs)(Citation: Microsoft AD CS Overview)\n\nAuthentication certificates can be both stolen and forged. For example, AD CS certificates can be stolen from encrypted storage (in the Registry or files)(Citation: APT29 Deep Look at Credential Roaming), misplaced certificate files (i.e. [Unsecured Credentials](https://attack.mitre.org/techniques/T1552)), or directly from the Windows certificate store via various crypto APIs.(Citation: SpecterOps Certified Pre Owned)(Citation: GitHub CertStealer)(Citation: GitHub GhostPack Certificates) With appropriate enrollment rights, users and/or machines within a domain can also request and/or manually renew certificates from enterprise certificate authorities (CA). This enrollment process defines various settings and permissions associated with the certificate. Of note, the certificate’s extended key usage (EKU) values define signing, encryption, and authentication use cases, while the certificate’s subject alternative name (SAN) values define the certificate owner’s alternate names.(Citation: Medium Certified Pre Owned)\n\nAbusing certificates for authentication credentials may enable other behaviors such as [Lateral Movement](https://attack.mitre.org/tactics/TA0008). Certificate-related misconfigurations may also enable opportunities for [Privilege Escalation](https://attack.mitre.org/tactics/TA0004), by way of allowing users to impersonate or assume privileged accounts or permissions via the identities (SANs) associated with a certificate. These abuses may also enable [Persistence](https://attack.mitre.org/tactics/TA0003) via stealing or forging certificates that can be used as [Valid Accounts](https://attack.mitre.org/techniques/T1078) for the duration of the certificate's validity, despite user password resets. Authentication certificates can also be stolen and forged for machine accounts.\n\nAdversaries who have access to root (or subordinate) CA certificate private keys (or mechanisms protecting/managing these keys) may also establish [Persistence](https://attack.mitre.org/tactics/TA0003) by forging arbitrary authentication certificates for the victim domain (known as “golden” certificates).(Citation: Medium Certified Pre Owned) Adversaries may also target certificates and related services in order to access other forms of credentials, such as [Golden Ticket](https://attack.mitre.org/techniques/T1558/001) ticket-granting tickets (TGT) or NTLM plaintext.(Citation: Medium Certified Pre Owned)",
+  "core_behavior": "Adversaries may steal or forge certificates used for authentication to access remote systems or resources.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1649 (Steal or Forge Authentication Certificates)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may steal or forge certificates used for authentication to access remote systems or resources.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may steal or forge certificates used for authentication to access remote systems or resources.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1649 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能窃取或伪造用于身份验证的证书，以访问远程系统或资源。证书也可被用作身份验证材料。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "窃取证书",
+        "source_quote": "Adversaries may steal or forge certificates"
+      },
+      {
+        "value": "伪造证书",
+        "source_quote": "Adversaries may steal or forge certificates"
+      },
+      {
+        "value": "请求证书",
+        "source_quote": "users and/or machines within a domain can also request and/or manually renew certificates from enterprise certificate authorities (CA)."
+      },
+      {
+        "value": "手动续订证书",
+        "source_quote": "users and/or machines within a domain can also request and/or manually renew certificates from enterprise certificate authorities (CA)."
+      },
+      {
+        "value": "针对证书及相关服务",
+        "source_quote": "Adversaries may also target certificates and related services"
+      }
+    ],
+    "objects": [
+      {
+        "value": "用于身份验证的证书",
+        "source_quote": "certificates used for authentication"
+      },
+      {
+        "value": "远程系统或资源",
+        "source_quote": "remote systems or resources"
+      },
+      {
+        "value": "企业证书颁发机构（CA）的证书",
+        "source_quote": "certificates from enterprise certificate authorities (CA)"
+      },
+      {
+        "value": "其他形式的凭证",
+        "source_quote": "other forms of credentials"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "访问远程系统或资源",
+        "source_quote": "to access remote systems or resources"
+      },
+      {
+        "value": "访问其他形式的凭证",
+        "source_quote": "in order to access other forms of credentials"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:27:30.490919+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

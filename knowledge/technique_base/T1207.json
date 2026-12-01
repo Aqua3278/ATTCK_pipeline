@@ -1,0 +1,127 @@
+{
+  "technique_id": "T1207",
+  "technique_name": "Rogue Domain Controller",
+  "card_tier": "base",
+  "official_description": "Adversaries may register a rogue Domain Controller to enable manipulation of Active Directory data. DCShadow may be used to create a rogue Domain Controller (DC). DCShadow is a method of manipulating Active Directory (AD) data, including objects and schemas, by registering (or reusing an inactive registration) and simulating the behavior of a DC. (Citation: DCShadow Blog) Once registered, a rogue DC may be able to inject and replicate changes into AD infrastructure for any domain object, including credentials and keys.\n\nRegistering a rogue DC involves creating a new server and nTDSDSA objects in the Configuration partition of the AD schema, which requires Administrator privileges (either Domain or local to the DC) or the KRBTGT hash. (Citation: Adsecurity Mimikatz Guide)\n\nThis technique may bypass system logging and security monitors such as security information and event management (SIEM) products (since actions taken on a rogue DC may not be reported to these sensors). (Citation: DCShadow Blog) The technique may also be used to alter and delete replication and other associated metadata to obstruct forensic analysis. Adversaries may also utilize this technique to perform [SID-History Injection](https://attack.mitre.org/techniques/T1134/005) and/or manipulate AD objects (such as accounts, access control lists, schemas) to establish backdoors for Persistence. (Citation: DCShadow Blog)",
+  "core_behavior": "Adversaries may register a rogue Domain Controller to enable manipulation of Active Directory data.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1207 (Rogue Domain Controller)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may register a rogue Domain Controller to enable manipulation of Active Directory data.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may register a rogue Domain Controller to enable manipulation of Active Directory data.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1207 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "注册 rogue Domain Controller",
+        "source_quote": "Adversaries may register a rogue Domain Controller"
+      },
+      {
+        "value": "创建新的 server 和 nTDSDSA objects",
+        "source_quote": "creating a new server and nTDSDSA objects"
+      },
+      {
+        "value": "模拟 DC 的行为",
+        "source_quote": "simulating the behavior of a DC"
+      },
+      {
+        "value": "向 AD 基础设施注入并复制更改",
+        "source_quote": "inject and replicate changes into AD infrastructure"
+      },
+      {
+        "value": "修改和删除 replication 及其他相关 metadata",
+        "source_quote": "alter and delete replication and other associated metadata"
+      },
+      {
+        "value": "操纵 AD objects",
+        "source_quote": "manipulate AD objects"
+      }
+    ],
+    "objects": [
+      {
+        "value": "Active Directory data",
+        "source_quote": "Active Directory data"
+      },
+      {
+        "value": "objects and schemas",
+        "source_quote": "objects and schemas"
+      },
+      {
+        "value": "AD infrastructure 中的 domain objects，包括 credentials and keys",
+        "source_quote": "AD infrastructure for any domain object, including credentials and keys"
+      },
+      {
+        "value": "Configuration partition of the AD schema 中的 server 和 nTDSDSA objects",
+        "source_quote": "server and nTDSDSA objects in the Configuration partition of the AD schema"
+      },
+      {
+        "value": "replication and other associated metadata",
+        "source_quote": "replication and other associated metadata"
+      },
+      {
+        "value": "AD objects，例如 accounts、access control lists 和 schemas",
+        "source_quote": "AD objects (such as accounts, access control lists, schemas)"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "操纵 Active Directory 数据",
+        "source_quote": "to enable manipulation of Active Directory data"
+      },
+      {
+        "value": "阻碍取证分析",
+        "source_quote": "to obstruct forensic analysis"
+      },
+      {
+        "value": "建立用于 Persistence 的后门",
+        "source_quote": "to establish backdoors for Persistence"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "注册 rogue DC 涉及在 AD schema 的 Configuration partition 中创建新的 server 和 nTDSDSA objects。",
+      "source_quote": "Registering a rogue DC involves creating a new server and nTDSDSA objects in the Configuration partition of the AD schema"
+    },
+    {
+      "value": "该注册需要 Administrator privileges（Domain 或 DC 本地权限）或 KRBTGT hash。",
+      "source_quote": "which requires Administrator privileges (either Domain or local to the DC) or the KRBTGT hash."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:55:26.439609+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

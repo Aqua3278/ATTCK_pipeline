@@ -1,0 +1,83 @@
+{
+  "technique_id": "T1673",
+  "technique_name": "Virtual Machine Discovery",
+  "card_tier": "base",
+  "official_description": "An adversary may attempt to enumerate running virtual machines (VMs) after gaining access to a host or hypervisor. For example, adversaries may enumerate a list of VMs on an ESXi hypervisor using a [Hypervisor CLI](https://attack.mitre.org/techniques/T1059/012) such as `esxcli` or `vim-cmd` (e.g. `esxcli vm process list or vim-cmd vmsvc/getallvms`).(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)(Citation: TrendMicro Play) Adversaries may also directly leverage a graphical user interface, such as VMware vCenter, in order to view virtual machines on a host. \n\nAdversaries may use the information from [Virtual Machine Discovery](https://attack.mitre.org/techniques/T1673) during discovery to shape follow-on behaviors. Subsequently discovered VMs may be leveraged for follow-on activities such as [Service Stop](https://attack.mitre.org/techniques/T1489) or [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486).(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)",
+  "core_behavior": "An adversary may attempt to enumerate running virtual machines (VMs) after gaining access to a host or hypervisor.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1673 (Virtual Machine Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "An adversary may attempt to enumerate running virtual machines (VMs) after gaining access to a host or hypervisor.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "An adversary may attempt to enumerate running virtual machines (VMs) after gaining access to a host or hypervisor.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1673 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "枚举",
+        "source_quote": "enumerate running virtual machines (VMs)"
+      },
+      {
+        "value": "查看",
+        "source_quote": "view virtual machines on a host"
+      }
+    ],
+    "objects": [
+      {
+        "value": "正在运行的虚拟机",
+        "source_quote": "running virtual machines (VMs)"
+      },
+      {
+        "value": "主机上的虚拟机",
+        "source_quote": "virtual machines on a host"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "利用相关信息调整后续行为",
+        "source_quote": "Adversaries may use the information from [Virtual Machine Discovery](https://attack.mitre.org/techniques/T1673) during discovery to shape follow-on behaviors."
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "描述的枚举行为发生在获得主机或虚拟机管理程序的访问权限之后",
+      "source_quote": "after gaining access to a host or hypervisor"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:33:44.756243+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

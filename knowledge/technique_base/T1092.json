@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1092",
+  "technique_name": "Communication Through Removable Media",
+  "card_tier": "base",
+  "official_description": "Adversaries can perform command and control between compromised hosts on potentially disconnected networks using removable media to transfer commands from system to system.(Citation: ESET Sednit USBStealer 2014) Both systems would need to be compromised, with the likelihood that an Internet-connected system was compromised first and the second through lateral movement by [Replication Through Removable Media](https://attack.mitre.org/techniques/T1091). Commands and files would be relayed from the disconnected system to the Internet-connected system to which the adversary has direct access.",
+  "core_behavior": "Adversaries can perform command and control between compromised hosts on potentially disconnected networks using removable media to transfer commands from system to system.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1092 (Communication Through Removable Media)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries can perform command and control between compromised hosts on potentially disconnected networks using removable media to transfer commands from system to system.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries can perform command and control between compromised hosts on potentially disconnected networks using removable media to transfer commands from system to system.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1092 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手使用可移动介质在可能断开连接的网络中的受感染主机之间传递命令，并在断开连接的系统与可直接访问的互联网连接系统之间转发命令和文件。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "使用可移动介质在系统之间传递命令",
+        "source_quote": "using removable media to transfer commands from system to system"
+      },
+      {
+        "value": "转发命令和文件",
+        "source_quote": "Commands and files would be relayed"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受感染主机",
+        "source_quote": "compromised hosts"
+      },
+      {
+        "value": "可移动介质",
+        "source_quote": "removable media"
+      },
+      {
+        "value": "命令和文件",
+        "source_quote": "Commands and files"
+      },
+      {
+        "value": "断开连接的系统和互联网连接的系统",
+        "source_quote": "the disconnected system to the Internet-connected system"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "在受感染主机之间进行命令与控制",
+        "source_quote": "perform command and control between compromised hosts"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "两套系统都需要被攻陷。",
+      "source_quote": "Both systems would need to be compromised"
+    },
+    {
+      "value": "命令和文件从断开连接的系统转发至对手可直接访问的互联网连接系统。",
+      "source_quote": "Commands and files would be relayed from the disconnected system to the Internet-connected system to which the adversary has direct access."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:41:20.807879+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

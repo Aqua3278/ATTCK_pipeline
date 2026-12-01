@@ -1,0 +1,98 @@
+{
+  "technique_id": "T1698",
+  "technique_name": "Indirect Prompt Injection",
+  "card_tier": "base",
+  "official_description": "Adversaries may deliver malicious prompts to an LLM indirectly by embedding the prompts in content that the adversary expects may be processed by an LLM.(Citation: NIST indirect prompt injection) These prompts can be included in web pages,(Citation: Palo Alto Indirect Prompt Injection ITW) documents, emails, tickets,(Citation: Snyk Indirect Prompt Injection) code, or other sources that an agent, copilot, or other AI system may retrieve and process. When an LLM processes this content, the embedded instructions may cause the system to perform unintended behaviors.(Citation: GTIG AI Threats Sep 2026) \n\nAdversaries may use indirect prompt injection to [Impair Autonomous Defenses](https://attack.mitre.org/techniques/T1685/007), and for unauthorized execution of any capabilities available to the LLM. ",
+  "core_behavior": "Adversaries may deliver malicious prompts to an LLM indirectly by embedding the prompts in content that the adversary expects may be processed by an LLM.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1698 (Indirect Prompt Injection)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may deliver malicious prompts to an LLM indirectly by embedding the prompts in content that the adversary expects may be processed by an LLM.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may deliver malicious prompts to an LLM indirectly by embedding the prompts in content that the adversary expects may be processed by an LLM.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1698 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手将恶意提示嵌入其预期可能由 LLM 处理的内容中，以间接方式传递给 LLM。处理这些内容时，嵌入的指令可能导致系统执行非预期行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "deliver malicious prompts to an LLM indirectly",
+        "source_quote": "deliver malicious prompts to an LLM indirectly"
+      },
+      {
+        "value": "embed prompts in content",
+        "source_quote": "embedding the prompts in content"
+      },
+      {
+        "value": "retrieve and process content",
+        "source_quote": "retrieve and process"
+      },
+      {
+        "value": "process content",
+        "source_quote": "When an LLM processes this content"
+      }
+    ],
+    "objects": [
+      {
+        "value": "malicious prompts",
+        "source_quote": "malicious prompts"
+      },
+      {
+        "value": "content",
+        "source_quote": "content that the adversary expects may be processed by an LLM"
+      },
+      {
+        "value": "an LLM",
+        "source_quote": "an LLM"
+      },
+      {
+        "value": "the system",
+        "source_quote": "the system"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "Impair Autonomous Defenses",
+        "source_quote": "Impair Autonomous Defenses"
+      },
+      {
+        "value": "unauthorized execution of any capabilities available to the LLM",
+        "source_quote": "unauthorized execution of any capabilities available to the LLM"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:40:28.429366+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "technique_id": "T1669",
+  "technique_name": "Wi-Fi Networks",
+  "card_tier": "base",
+  "official_description": "Adversaries may gain initial access to target systems by connecting to wireless networks. They may accomplish this by exploiting open Wi-Fi networks used by target devices or by accessing secured Wi-Fi networks — requiring [Valid Accounts](https://attack.mitre.org/techniques/T1078) — belonging to a target organization.(Citation: DOJ GRU Charges 2018)(Citation: Nearest Neighbor Volexity) Establishing a connection to a Wi-Fi access point requires a certain level of proximity to both discover and maintain a stable network connection. \n\nAdversaries may establish a wireless connection through various methods, such as by physically positioning themselves near a Wi-Fi network to conduct close access operations. To bypass the need for physical proximity, adversaries may attempt to remotely compromise nearby third-party systems that have both wired and wireless network connections available (i.e., dual-homed systems). These third-party compromised devices can then serve as a bridge to connect to a target’s Wi-Fi network.(Citation: Nearest Neighbor Volexity)\n\nOnce an initial wireless connection is achieved, adversaries may leverage this access for follow-on activities in the victim network or further targeting of specific devices on the network. Adversaries may perform [Network Sniffing](https://attack.mitre.org/techniques/T1040) or [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557) activities for [Credential Access](https://attack.mitre.org/tactics/TA0006) or [Discovery](https://attack.mitre.org/tactics/TA0007).",
+  "core_behavior": "Adversaries may gain initial access to target systems by connecting to wireless networks.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1669 (Wi-Fi Networks)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may gain initial access to target systems by connecting to wireless networks.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may gain initial access to target systems by connecting to wireless networks.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1669 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "连接无线网络",
+        "source_quote": "connecting to wireless networks"
+      },
+      {
+        "value": "利用目标设备使用的开放 Wi-Fi 网络",
+        "source_quote": "exploiting open Wi-Fi networks used by target devices"
+      },
+      {
+        "value": "访问目标组织的安全 Wi-Fi 网络",
+        "source_quote": "accessing secured Wi-Fi networks"
+      },
+      {
+        "value": "通过在 Wi-Fi 网络附近进行物理部署来建立无线连接",
+        "source_quote": "physically positioning themselves near a Wi-Fi network to conduct close access operations"
+      },
+      {
+        "value": "远程攻陷附近的第三方系统",
+        "source_quote": "remotely compromise nearby third-party systems"
+      },
+      {
+        "value": "将被攻陷的第三方设备用作连接目标 Wi-Fi 网络的桥梁",
+        "source_quote": "These third-party compromised devices can then serve as a bridge to connect to a target’s Wi-Fi network."
+      },
+      {
+        "value": "执行网络嗅探或对手中间人活动",
+        "source_quote": "Adversaries may perform [Network Sniffing](https://attack.mitre.org/techniques/T1040) or [Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557) activities"
+      }
+    ],
+    "objects": [
+      {
+        "value": "目标系统",
+        "source_quote": "target systems"
+      },
+      {
+        "value": "目标设备使用的开放 Wi-Fi 网络",
+        "source_quote": "open Wi-Fi networks used by target devices"
+      },
+      {
+        "value": "目标组织的安全 Wi-Fi 网络",
+        "source_quote": "secured Wi-Fi networks — requiring [Valid Accounts](https://attack.mitre.org/techniques/T1078) — belonging to a target organization"
+      },
+      {
+        "value": "Wi-Fi 网络",
+        "source_quote": "a Wi-Fi network"
+      },
+      {
+        "value": "附近同时具有有线和无线网络连接的第三方系统",
+        "source_quote": "nearby third-party systems that have both wired and wireless network connections available (i.e., dual-homed systems)"
+      },
+      {
+        "value": "受害者网络中的特定设备",
+        "source_quote": "specific devices on the network"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取目标系统的初始访问",
+        "source_quote": "gain initial access to target systems"
+      },
+      {
+        "value": "绕过对物理接近的需求",
+        "source_quote": "To bypass the need for physical proximity"
+      },
+      {
+        "value": "作为连接目标 Wi-Fi 网络的桥梁",
+        "source_quote": "serve as a bridge to connect to a target’s Wi-Fi network"
+      },
+      {
+        "value": "在受害者网络中进行后续活动或进一步针对网络上的特定设备",
+        "source_quote": "for follow-on activities in the victim network or further targeting of specific devices on the network"
+      },
+      {
+        "value": "用于凭证访问或发现",
+        "source_quote": "for [Credential Access](https://attack.mitre.org/tactics/TA0006) or [Discovery](https://attack.mitre.org/tactics/TA0007)"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "连接 Wi-Fi 接入点需要一定程度的接近，以便发现网络并维持稳定的网络连接。",
+      "source_quote": "Establishing a connection to a Wi-Fi access point requires a certain level of proximity to both discover and maintain a stable network connection."
+    },
+    {
+      "value": "访问目标组织的安全 Wi-Fi 网络需要有效账户。",
+      "source_quote": "accessing secured Wi-Fi networks — requiring [Valid Accounts](https://attack.mitre.org/techniques/T1078) — belonging to a target organization"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:33:14.912065+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

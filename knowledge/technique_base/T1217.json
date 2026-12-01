@@ -1,0 +1,115 @@
+{
+  "technique_id": "T1217",
+  "technique_name": "Browser Information Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may enumerate information about browsers to learn more about compromised environments. Data saved by browsers (such as bookmarks, accounts, and browsing history) may reveal a variety of personal information about users (e.g., banking sites, relationships/interests, social media, etc.) as well as details about internal network resources such as servers, tools/dashboards, or other related infrastructure.(Citation: Kaspersky Autofill)\n\nBrowser information may also highlight additional targets after an adversary has access to valid credentials, especially [Credentials In Files](https://attack.mitre.org/techniques/T1552/001) associated with logins cached by a browser.\n\nSpecific storage locations vary based on platform and/or application, but browser information is typically stored in local files and databases (e.g., `%APPDATA%/Google/Chrome`).(Citation: Chrome Roaming Profiles)",
+  "core_behavior": "Adversaries may enumerate information about browsers to learn more about compromised environments.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1217 (Browser Information Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may enumerate information about browsers to learn more about compromised environments.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may enumerate information about browsers to learn more about compromised environments.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1217 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能枚举浏览器信息，以进一步了解已被入侵的环境。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "enumerate",
+        "source_quote": "enumerate information about browsers"
+      },
+      {
+        "value": "highlight",
+        "source_quote": "Browser information may also highlight additional targets"
+      }
+    ],
+    "objects": [
+      {
+        "value": "information about browsers",
+        "source_quote": "information about browsers"
+      },
+      {
+        "value": "Data saved by browsers",
+        "source_quote": "Data saved by browsers"
+      },
+      {
+        "value": "personal information about users",
+        "source_quote": "personal information about users"
+      },
+      {
+        "value": "details about internal network resources",
+        "source_quote": "details about internal network resources"
+      },
+      {
+        "value": "Credentials In Files associated with logins cached by a browser",
+        "source_quote": "[Credentials In Files](https://attack.mitre.org/techniques/T1552/001) associated with logins cached by a browser"
+      },
+      {
+        "value": "local files and databases",
+        "source_quote": "local files and databases"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "learn more about compromised environments",
+        "source_quote": "to learn more about compromised environments"
+      },
+      {
+        "value": "reveal a variety of personal information about users",
+        "source_quote": "may reveal a variety of personal information about users"
+      },
+      {
+        "value": "reveal details about internal network resources",
+        "source_quote": "as well as details about internal network resources"
+      },
+      {
+        "value": "highlight additional targets",
+        "source_quote": "may also highlight additional targets"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "after an adversary has access to valid credentials",
+      "source_quote": "after an adversary has access to valid credentials"
+    },
+    {
+      "value": "Specific storage locations vary based on platform and/or application",
+      "source_quote": "Specific storage locations vary based on platform and/or application"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:57:47.699720+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

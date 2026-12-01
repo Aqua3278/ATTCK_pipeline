@@ -1,0 +1,110 @@
+{
+  "technique_id": "T1068",
+  "technique_name": "Exploitation for Privilege Escalation",
+  "card_tier": "base",
+  "official_description": "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges. Exploitation of a software vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute adversary-controlled code. Security constructs such as permission levels will often hinder access to information and use of certain techniques, so adversaries will likely need to perform privilege escalation to include use of software exploitation to circumvent those restrictions.\n\nWhen initially gaining access to a system, an adversary may be operating within a lower privileged process which will prevent them from accessing certain resources on the system. Vulnerabilities may exist, usually in operating system components and software commonly running at higher permissions, that can be exploited to gain higher levels of access on the system. This could enable someone to move from unprivileged or user level permissions to SYSTEM or root permissions depending on the component that is vulnerable. This could also enable an adversary to move from a virtualized environment, such as within a virtual machine or container, onto the underlying host. This may be a necessary step for an adversary compromising an endpoint system that has been properly configured and limits other privilege escalation methods.\n\nAdversaries may bring a signed vulnerable driver onto a compromised machine so that they can exploit the vulnerability to execute code in kernel mode. This process is sometimes referred to as Bring Your Own Vulnerable Driver (BYOVD).(Citation: ESET InvisiMole June 2020)(Citation: Unit42 AcidBox June 2020) Adversaries may include the vulnerable driver with files delivered during Initial Access or download it to a compromised system via [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105) or [Lateral Tool Transfer](https://attack.mitre.org/techniques/T1570).",
+  "core_behavior": "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1068 (Exploitation for Privilege Escalation)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1068 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对软件漏洞加以利用，以尝试提升权限；漏洞利用会借助程序错误执行由对手控制的代码。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用软件漏洞",
+        "source_quote": "Adversaries may exploit software vulnerabilities"
+      },
+      {
+        "value": "利用程序错误",
+        "source_quote": "takes advantage of a programming error"
+      },
+      {
+        "value": "执行由对手控制的代码",
+        "source_quote": "to execute adversary-controlled code"
+      },
+      {
+        "value": "将签名的易受攻击驱动程序带到受损机器上",
+        "source_quote": "Adversaries may bring a signed vulnerable driver onto a compromised machine"
+      },
+      {
+        "value": "将易受攻击的驱动程序下载到受损系统",
+        "source_quote": "download it to a compromised system"
+      }
+    ],
+    "objects": [
+      {
+        "value": "软件漏洞",
+        "source_quote": "software vulnerabilities"
+      },
+      {
+        "value": "程序、服务或操作系统软件或内核中的程序错误",
+        "source_quote": "a programming error in a program, service, or within the operating system software or kernel itself"
+      },
+      {
+        "value": "由对手控制的代码",
+        "source_quote": "adversary-controlled code"
+      },
+      {
+        "value": "签名的易受攻击驱动程序",
+        "source_quote": "a signed vulnerable driver"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "尝试提升权限",
+        "source_quote": "in an attempt to elevate privileges"
+      },
+      {
+        "value": "规避这些限制",
+        "source_quote": "to circumvent those restrictions"
+      },
+      {
+        "value": "获得更高级别的系统访问权限",
+        "source_quote": "to gain higher levels of access on the system"
+      },
+      {
+        "value": "在内核模式下执行代码",
+        "source_quote": "so that they can exploit the vulnerability to execute code in kernel mode"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:37:11.001653+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

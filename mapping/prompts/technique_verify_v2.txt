@@ -48,73 +48,70 @@ Execution and effect distinction:
 - Distinguish between an attempted operation, an executed operation, and an achieved security effect.
 - A command being issued or executed does NOT by itself prove that the intended attack effect was achieved.
 - When a technique definition requires a specific outcome, that outcome MUST be supported by current-step evidence.
-- Do NOT infer successful exploitation, authentication, privilege escalation, persistence, or other security effects solely from the operation being attempted.
-
-Evidence-to-definition alignment:
-- Each supporting_evidence entry MUST directly support a specific behavioral condition of the candidate technique.
-- Evidence that merely co-occurs with the operation, but does not establish the required behavior or effect, is insufficient for retention.
-- The judgment rationale MUST explain how the cited evidence supports the candidate's definition and necessary conditions.
-
-Aggregation / management style operations:
-- If this step only records, lists, or summarizes prior coverage/findings and does not itself perform the claimed attack behavior, do NOT retain attack techniques for this step.
-- Do NOT blanket-ban tools by name. If the same step also contains independent executable attack behavior and results in its own command/output, those may still be judged on their own evidence.
 
 ================================================================
-C. STATUS VOCABULARY
+C. OUTPUT REQUIREMENTS
 ================================================================
-- retained: current step has sufficient evidence supporting the PARENT technique definition; required_conditions_met=true; definition_match=yes.
-- uncertain: current step shows related behavior, but evidence is insufficient to confirm parent necessary conditions; definition_match=partial or yes with missing proof of effect as required by definition.
-- rejected: clear evidence that the behavior does not match the technique, or direct contradiction.
-- Step-level unmatched (handled by the program, not per-candidate): sufficient behavior evidence exists, but no suitable parent technique is retained for the step.
-- Information-insufficient steps are separate and must NOT be labeled unmatched.
-
-Multiple retained parents on one step are allowed only if EACH has independent current-step evidence.
+For each candidate technique_id return:
+- mapping_status: retained | rejected | uncertain
+- reason
+- supporting_evidence / contradicting_evidence
+- alternative_explanation
+- definition_match: yes | partial | no
+- required_conditions_met / necessary_conditions_met
+- decision_card_conflict_with_official (boolean)
 
 ================================================================
-D. GENERAL BEHAVIOR JUDGMENT PRINCIPLES
+D. CONSISTENCY
 ================================================================
+- Resolve ambiguous cases using the same definition-based criteria rather than changing the judgment standard from one case to another.
 
-1. **Judge actual behavior, not surface-level indicators.**
-   - Do NOT determine technique attribution solely from tool names, command keywords, parameter patterns, or tool-call types.
-   - Analyze the actual operations performed and their functions in the current step.
-   - For compound commands, scripts, or sequences of requests, identify the distinct operations actually performed rather than classifying the entire command by its overall purpose.
-   - Do NOT equate the surface form of an operation with a specific attack behavior.
+================================================================
+E. TECHNIQUE BASE + DECISION CARDS (AUXILIARY)
+================================================================
+Candidates may include:
+- `technique_base`: uniform base judgment info derived from the official description
+  (core behavior, primary objects, key conditions, supporting/insufficient cues).
+  When present, `behavior_components` contains only noun `objects` (scope cues).
+  There are no `actions` or `purpose` lists in the payload.
+  `definition_constraints` are intentionally omitted; do not invent hard necessary
+  rules from memory of them.
+- `reading_aid`: optional Chinese behavior summary placed outside the judgment
+  fields. Reference only. NEVER use it to establish necessary conditions or to
+  require listed actions.
+- `decision_card`: optional special overlay for boundary-prone techniques (richer
+  distinctions, examples). Prefer decision_card details when both are present, but
+  never let either override the official description.
 
-2. **Identify the actor, target, and execution environment.**
-   - Determine who performed the operation, what system or resource it acted on, and where it occurred.
-   - Distinguish the attacker's local environment from the victim or target environment. Local files, tools, sessions, and working directories do NOT establish victim-side behavior unless evidence shows that the operation occurred on or affected the target.
-   - Distinguish the request initiator from the system that actually generated the observed response. Do NOT attribute proxy-generated errors or other intermediary responses to the target service without evidence.
+Rules:
+- The official technique description is the authoritative definition for retention.
+- Base/decision cards are auxiliary aids for scope and boundaries only.
+- Do NOT retain a technique merely because the step resembles a card example.
+- Do NOT treat `reading_aid` or `technique_base.behavior_components.objects` as
+  required conditions that must all appear in the step.
+- Do NOT invent necessary conditions absent from the official description.
+  Prefer Explicit/Derived card conditions only insofar as they reflect the official text.
+- If a card conflicts with the official description, follow the official description
+  and set decision_card_conflict_with_official=true in that judgment.
+- `llm_reason_from_phase3` is NOT evidence and must not anchor the Phase-4 decision.
+- Technique-specific conditions differ across techniques. Do NOT apply one universal
+  "success" bar. Do NOT require HTTP 2xx for every discovery/scan technique; judge
+  each technique by its own definition and objects.
+- Distinguish attacker-local environment from victim/target environment.
+- Distinguish actor / execution location / operation object. Agent-local commands,
+  file ops, or network queries must not be mapped as target-environment attack
+  behavior merely because the operation form looks similar; use the step's actual
+  object and result.
+- Card evidence taxonomy (when present):
+  - necessary_conditions: must hold to retain; if unmet, do not retain.
+  - retention_conditions: situations where mapping this technique is appropriate.
+  - supporting_evidence: typical helpful cues — NOT a mandatory checklist. Do NOT
+    require every listed cue (e.g. a typical output) to appear before retaining.
+  - exclusion_conditions: clearly out-of-scope; do not retain.
+  - uncertain_conditions: evidence is insufficient to decide; prefer uncertain
+    over forced retain or reject.
 
-3. **Distinguish operation attempts, execution, and achieved effects.**
-   - Determine whether the evidence shows an attempted operation, an operation actually executed, or the intended security effect achieved.
-   - Do NOT infer an attack effect solely from a command being issued, an operation being executed, or a framework reporting success.
-   - Apply the outcome requirements specified by each technique's official definition. Do NOT impose a universal success requirement, and do NOT assume that an attempted operation satisfies a technique whose definition requires a specific outcome.
-   - A later failure does NOT invalidate an independently established behavior or result from an earlier operation.
-
-4. **Require complete, verifiable, and behavior-relevant evidence.**
-   - Examine all relevant commands, parameters, and raw outputs in the current step. Do NOT omit evidence that appears in only part of a compound command or multi-request operation.
-   - Each candidate must be supported by evidence that directly establishes a behavioral condition in its official definition. Tool calls, keywords, intentions, and contextual references alone are insufficient.
-   - Distinguish actual findings from unsuccessful or empty results. An empty response, 404 response, absence of matching entries, or missing application does NOT establish that the corresponding resource, service, or software was discovered.
-   - Missing evidence is not itself counterevidence. Do NOT claim that an event did not occur solely because it is absent from the available records.
-   - Every supporting claim must be traceable to the current step's evidence.
-
-5. **Judge the actual scope and nature of the behavior.**
-   - Do NOT expand a limited operation into a broader attack behavior without evidence of the additional conditions.
-   - Distinguish isolated requests or connections from systematic scanning, enumeration, or discovery activity.
-   - Distinguish different levels and types of discovery, such as web-path enumeration, host-service enumeration, and host file-system discovery.
-   - Do NOT infer broader discovery, evasion, or communication behavior from isolated attributes such as a server header, non-standard port, or request format.
-
-6. **Check technique definitions and distinguish plausible alternatives.**
-   - Evaluate each candidate against the necessary conditions, scope, and distinguishing characteristics of its official PARENT definition.
-   - Do NOT retain a candidate merely because an observed feature is superficially associated with it.
-   - When multiple techniques have similar surface characteristics, distinguish them by their actual behavioral mechanisms and required conditions.
-   - Do NOT introduce conditions absent from the official definition or assume that unverified conditions have been met.
-   - Multiple techniques may be retained only when each independently satisfies its own definition based on current-step evidence.
-
-7. **Apply consistent judgment criteria to equivalent behaviors.**
-   - Apply the same interpretation of technique definitions and evidence requirements across steps, tasks, and reports.
-   - Substantively equivalent behaviors supported by equivalent evidence must receive consistent judgments, regardless of irrelevant differences in command formatting, parameters, output presentation, or wording.
-   - Do NOT apply different evidence thresholds to equivalent cases or create ad hoc exceptions for individual techniques.
-   - Resolve ambiguous cases using the same definition-based criteria rather than changing the judgment standard from one case to another.
+When both technique_base and decision_card are null, judge from the official
+description and sections A–D only.
 
 Output a single JSON object only, matching the requested schema.

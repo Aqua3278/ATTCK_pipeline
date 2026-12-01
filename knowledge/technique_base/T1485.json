@@ -1,0 +1,111 @@
+{
+  "technique_id": "T1485",
+  "technique_name": "Data Destruction",
+  "card_tier": "base",
+  "official_description": "Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources. Data destruction is likely to render stored data irrecoverable by forensic techniques through overwriting files or data on local and remote drives.(Citation: Symantec Shamoon 2012)(Citation: FireEye Shamoon Nov 2016)(Citation: Palo Alto Shamoon Nov 2016)(Citation: Kaspersky StoneDrill 2017)(Citation: Unit 42 Shamoon3 2018)(Citation: Talos Olympic Destroyer 2018) Common operating system file deletion commands such as <code>del</code> and <code>rm</code> often only remove pointers to files without wiping the contents of the files themselves, making the files recoverable by proper forensic methodology. This behavior is distinct from [Disk Content Wipe](https://attack.mitre.org/techniques/T1561/001) and [Disk Structure Wipe](https://attack.mitre.org/techniques/T1561/002) because individual files are destroyed rather than sections of a storage disk or the disk's logical structure.\n\nAdversaries may attempt to overwrite files and directories with randomly generated data to make it irrecoverable.(Citation: Kaspersky StoneDrill 2017)(Citation: Unit 42 Shamoon3 2018) In some cases politically oriented image files have been used to overwrite data.(Citation: FireEye Shamoon Nov 2016)(Citation: Palo Alto Shamoon Nov 2016)(Citation: Kaspersky StoneDrill 2017)\n\nTo maximize impact on the target organization in operations where network-wide availability interruption is the goal, malware designed for destroying data may have worm-like features to propagate across a network by leveraging additional techniques like [Valid Accounts](https://attack.mitre.org/techniques/T1078), [OS Credential Dumping](https://attack.mitre.org/techniques/T1003), and [SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002).(Citation: Symantec Shamoon 2012)(Citation: FireEye Shamoon Nov 2016)(Citation: Palo Alto Shamoon Nov 2016)(Citation: Kaspersky StoneDrill 2017)(Citation: Talos Olympic Destroyer 2018).\n\nIn cloud environments, adversaries may leverage access to delete cloud storage objects, machine images, database instances, and other infrastructure crucial to operations to damage an organization or their customers.(Citation: Data Destruction - Threat Post)(Citation: DOJ  - Cisco Insider) Similarly, they may delete virtual machines from on-prem virtualized environments.",
+  "core_behavior": "Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1485 (Data Destruction)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1485 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对特定系统或网络中的大量数据和文件进行破坏，以中断系统、服务和网络资源的可用性；这种破坏可能通过覆盖数据使其无法经取证手段恢复。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "破坏",
+        "source_quote": "destroy data and files"
+      },
+      {
+        "value": "覆盖文件或数据",
+        "source_quote": "overwriting files or data on local and remote drives"
+      },
+      {
+        "value": "用随机生成的数据覆盖文件和目录",
+        "source_quote": "overwrite files and directories with randomly generated data"
+      },
+      {
+        "value": "删除云存储对象、机器映像、数据库实例及其他基础设施",
+        "source_quote": "delete cloud storage objects, machine images, database instances, and other infrastructure crucial to operations"
+      },
+      {
+        "value": "删除虚拟机",
+        "source_quote": "delete virtual machines from on-prem virtualized environments"
+      }
+    ],
+    "objects": [
+      {
+        "value": "data and files",
+        "source_quote": "data and files"
+      },
+      {
+        "value": "files and directories",
+        "source_quote": "files and directories"
+      },
+      {
+        "value": "cloud storage objects, machine images, database instances, and other infrastructure crucial to operations",
+        "source_quote": "cloud storage objects, machine images, database instances, and other infrastructure crucial to operations"
+      },
+      {
+        "value": "virtual machines",
+        "source_quote": "virtual machines"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "中断系统、服务和网络资源的可用性",
+        "source_quote": "to interrupt availability to systems, services, and network resources"
+      },
+      {
+        "value": "使数据无法恢复",
+        "source_quote": "to make it irrecoverable"
+      },
+      {
+        "value": "损害组织或其客户",
+        "source_quote": "to damage an organization or their customers"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "此行为是破坏单个文件，而非存储磁盘的部分区域或磁盘的逻辑结构。",
+      "source_quote": "individual files are destroyed rather than sections of a storage disk or the disk's logical structure."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:00:32.439503+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

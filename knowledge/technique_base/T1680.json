@@ -1,0 +1,98 @@
+{
+  "technique_id": "T1680",
+  "technique_name": "Local Storage Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may enumerate local drives, disks, and/or volumes and their attributes like total or free space and volume serial number. This can be done to prepare for ransomware-related encryption, to perform [Lateral Movement](https://attack.mitre.org/tactics/TA0109), or as a precursor to [Direct Volume Access](https://attack.mitre.org/techniques/T1006). \n\nOn ESXi systems, adversaries may use [Hypervisor CLI](https://attack.mitre.org/techniques/T1059/012) commands such as `esxcli` to list storage connected to the host as well as `.vmdk` files.(Citation: TrendMicro)(Citation: TrendMicro ESXI Ransomware)\n\nOn Windows systems, adversaries can use `wmic logicaldisk get` to find information about local network drives. They can also use `Get-PSDrive` in PowerShell to retrieve drives and may additionally use Windows API functions such as `GetDriveType`.(Citation: Trend Micro MUSTANG PANDA PUBLOAD HIUPAN SEPTEMBER 2024)(Citation: Volexity)\n\nLinux has commands such as `parted`, `lsblk`, `fdisk`, `lshw`, and `df` that can list information about disk partitions such as size, type, file system types, and free space. The command `diskutil` on MacOS can be used to list disks while `system_profiler SPStorageDataType` can additionally show information such as a volume’s mount path, file system, and the type of drive in the system. \n\nInfrastructure as a Service (IaaS) cloud providers also have commands for storage discovery such as `describe volume` in AWS, `gcloud compute disks list` in GCP, and `az disk list` in Azure.(Citation: AWS docs describe volumes)(Citation: GCP gcloud compute disks list)(Citation: azure az disk)",
+  "core_behavior": "Adversaries may enumerate local drives, disks, and/or volumes and their attributes like total or free space and volume serial number.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1680 (Local Storage Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may enumerate local drives, disks, and/or volumes and their attributes like total or free space and volume serial number.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may enumerate local drives, disks, and/or volumes and their attributes like total or free space and volume serial number.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1680 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能枚举本地驱动器、磁盘或卷及其属性，例如总空间、可用空间和卷序列号。此行为可用于为与勒索软件相关的加密做准备、执行横向移动，或作为直接卷访问的前置步骤。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "枚举",
+        "source_quote": "enumerate local drives, disks, and/or volumes and their attributes"
+      },
+      {
+        "value": "列出主机连接的存储",
+        "source_quote": "list storage connected to the host"
+      },
+      {
+        "value": "检索驱动器",
+        "source_quote": "retrieve drives"
+      },
+      {
+        "value": "列出磁盘信息",
+        "source_quote": "list information about disk partitions"
+      }
+    ],
+    "objects": [
+      {
+        "value": "本地驱动器、磁盘和卷及其属性",
+        "source_quote": "local drives, disks, and/or volumes and their attributes like total or free space and volume serial number"
+      },
+      {
+        "value": "连接到主机的存储",
+        "source_quote": "storage connected to the host"
+      },
+      {
+        "value": "磁盘分区信息",
+        "source_quote": "information about disk partitions such as size, type, file system types, and free space"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "为与勒索软件相关的加密做准备",
+        "source_quote": "to prepare for ransomware-related encryption"
+      },
+      {
+        "value": "执行横向移动",
+        "source_quote": "to perform [Lateral Movement](https://attack.mitre.org/tactics/TA0109)"
+      },
+      {
+        "value": "作为直接卷访问的前置步骤",
+        "source_quote": "as a precursor to [Direct Volume Access](https://attack.mitre.org/techniques/T1006)"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:35:46.403617+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

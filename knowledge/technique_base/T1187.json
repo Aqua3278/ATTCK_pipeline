@@ -1,0 +1,115 @@
+{
+  "technique_id": "T1187",
+  "technique_name": "Forced Authentication",
+  "card_tier": "base",
+  "official_description": "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept.\n\nThe Server Message Block (SMB) protocol is commonly used in Windows networks for authentication and communication between systems for access to resources and file sharing. When a Windows system attempts to connect to an SMB resource it will automatically attempt to authenticate and send credential information for the current user to the remote system.(Citation: Wikipedia Server Message Block) This behavior is typical in enterprise environments so that users do not need to enter credentials to access network resources.\n\nWeb Distributed Authoring and Versioning (WebDAV) is also typically used by Windows systems as a backup protocol when SMB is blocked or fails. WebDAV is an extension of HTTP and will typically operate over TCP ports 80 and 443.(Citation: Didier Stevens WebDAV Traffic)(Citation: Microsoft Managing WebDAV Security)\n\nAdversaries may take advantage of this behavior to gain access to user account hashes through forced SMB/WebDAV authentication. An adversary can send an attachment to a user through spearphishing that contains a resource link to an external server controlled by the adversary  (i.e. [Template Injection](https://attack.mitre.org/techniques/T1221)), or place a specially crafted file on navigation path for privileged accounts (e.g. .SCF file placed on desktop) or on a publicly accessible share to be accessed by victim(s). When the user's system accesses the untrusted resource, it will attempt authentication and send information, including the user's hashed credentials, over SMB to the adversary-controlled server.(Citation: GitHub Hashjacking) With access to the credential hash, an adversary can perform off-line [Brute Force](https://attack.mitre.org/techniques/T1110) cracking to gain access to plaintext credentials.(Citation: Cylance Redirect to SMB)\n\nThere are several different ways this can occur.(Citation: Osanda Stealing NetNTLM Hashes) Some specifics from in-the-wild use include:\n\n* A spearphishing attachment containing a document with a resource that is automatically loaded when the document is opened (i.e. [Template Injection](https://attack.mitre.org/techniques/T1221)). The document can include, for example, a request similar to <code>file[:]//[remote address]/Normal.dotm</code> to trigger the SMB request.(Citation: US-CERT APT Energy Oct 2017)\n* A modified .LNK or .SCF file with the icon filename pointing to an external reference such as <code>\\\\[remote address]\\pic.png</code> that will force the system to load the resource when the icon is rendered to repeatedly gather credentials.(Citation: US-CERT APT Energy Oct 2017)\n\nAlternatively, by leveraging the <code>EfsRpcOpenFileRaw</code> function, an adversary can send SMB requests to a remote system's MS-EFSRPC interface and force the victim computer to initiate an authentication procedure and share its authentication details. The Encrypting File System Remote Protocol (EFSRPC) is a protocol used in Windows networks for maintenance and management operations on encrypted data that is stored remotely to be accessed over a network. Utilization of <code>EfsRpcOpenFileRaw</code> function in EFSRPC is used to open an encrypted object on the server for backup or restore. Adversaries can collect this data and abuse it as part of a NTLM relay attack to gain access to remote systems on the same internal network.(Citation: Rapid7)(Citation: GitHub)\n\n",
+  "core_behavior": "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1187 (Forced Authentication)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1187 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手通过可拦截的机制触发或迫使用户自动提供认证信息，从而收集凭据材料。也可通过向远程系统发送 SMB 请求，迫使受害计算机发起认证并共享认证详情。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "收集凭据材料",
+        "source_quote": "Adversaries may gather credential material"
+      },
+      {
+        "value": "触发或迫使用户自动提供认证信息",
+        "source_quote": "invoking or forcing a user to automatically provide authentication information"
+      },
+      {
+        "value": "向远程系统的 MS-EFSRPC 接口发送 SMB 请求",
+        "source_quote": "an adversary can send SMB requests to a remote system's MS-EFSRPC interface"
+      },
+      {
+        "value": "迫使受害计算机发起认证并共享认证详情",
+        "source_quote": "force the victim computer to initiate an authentication procedure and share its authentication details"
+      },
+      {
+        "value": "收集数据并将其用于 NTLM 中继攻击",
+        "source_quote": "Adversaries can collect this data and abuse it as part of a NTLM relay attack"
+      }
+    ],
+    "objects": [
+      {
+        "value": "凭据材料",
+        "source_quote": "credential material"
+      },
+      {
+        "value": "认证信息",
+        "source_quote": "authentication information"
+      },
+      {
+        "value": "用户的哈希凭据",
+        "source_quote": "the user's hashed credentials"
+      },
+      {
+        "value": "认证详情",
+        "source_quote": "its authentication details"
+      },
+      {
+        "value": "数据",
+        "source_quote": "this data"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取用户账户哈希",
+        "source_quote": "to gain access to user account hashes"
+      },
+      {
+        "value": "获取明文凭据",
+        "source_quote": "to gain access to plaintext credentials"
+      },
+      {
+        "value": "获取同一内部网络上的远程系统访问权限",
+        "source_quote": "to gain access to remote systems on the same internal network"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "认证信息通过对手能够拦截的机制提供",
+      "source_quote": "through a mechanism in which they can intercept"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:51:32.840035+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

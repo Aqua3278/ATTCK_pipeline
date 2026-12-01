@@ -1,0 +1,94 @@
+{
+  "technique_id": "T1589",
+  "technique_name": "Gather Victim Identity Information",
+  "card_tier": "base",
+  "official_description": "Adversaries may gather information about the victim's identity that can be used during targeting. Information about identities may include a variety of details, including personal data (ex: employee names, email addresses, security question responses, etc.) as well as sensitive details such as credentials or multi-factor authentication (MFA) configurations.\n\nAdversaries may gather this information in various ways, such as direct elicitation via [Phishing for Information](https://attack.mitre.org/techniques/T1598). Information about users could also be enumerated via other active means (i.e. [Active Scanning](https://attack.mitre.org/techniques/T1595)) such as probing and analyzing responses from authentication services that may reveal valid usernames in a system or permitted MFA /methods associated with those usernames.(Citation: GrimBlog UsernameEnum)(Citation: Obsidian SSPR Abuse 2023) Information about victims may also be exposed to adversaries via online or other accessible data sets (ex: [Social Media](https://attack.mitre.org/techniques/T1593/001) or [Search Victim-Owned Websites](https://attack.mitre.org/techniques/T1594)).(Citation: OPM Leak)(Citation: Register Deloitte)(Citation: Register Uber)(Citation: Detectify Slack Tokens)(Citation: Forbes GitHub Creds)(Citation: GitHub truffleHog)(Citation: GitHub Gitrob)(Citation: CNET Leaks)\n\nGathering this information may reveal opportunities for other forms of reconnaissance (ex: [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593) or [Phishing for Information](https://attack.mitre.org/techniques/T1598)), establishing operational resources (ex: [Compromise Accounts](https://attack.mitre.org/techniques/T1586)), and/or initial access (ex: [Phishing](https://attack.mitre.org/techniques/T1566) or [Valid Accounts](https://attack.mitre.org/techniques/T1078)).",
+  "core_behavior": "Adversaries may gather information about the victim's identity that can be used during targeting.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1589 (Gather Victim Identity Information)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may gather information about the victim's identity that can be used during targeting.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may gather information about the victim's identity that can be used during targeting.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1589 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能收集受害者身份信息，这些信息可用于目标选择。身份信息可包括个人数据，以及凭据或多因素身份验证配置等敏感细节。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "收集信息",
+        "source_quote": "Adversaries may gather information about the victim's identity"
+      },
+      {
+        "value": "探测并分析响应",
+        "source_quote": "probing and analyzing responses from authentication services"
+      },
+      {
+        "value": "枚举用户信息",
+        "source_quote": "Information about users could also be enumerated via other active means"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受害者的身份信息",
+        "source_quote": "information about the victim's identity"
+      },
+      {
+        "value": "个人数据",
+        "source_quote": "personal data (ex: employee names, email addresses, security question responses, etc.)"
+      },
+      {
+        "value": "凭据或多因素身份验证配置",
+        "source_quote": "credentials or multi-factor authentication (MFA) configurations"
+      },
+      {
+        "value": "身份验证服务的响应",
+        "source_quote": "responses from authentication services"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "用于目标选择",
+        "source_quote": "that can be used during targeting"
+      },
+      {
+        "value": "揭示其他侦察、建立操作资源和/或初始访问的机会",
+        "source_quote": "Gathering this information may reveal opportunities for other forms of reconnaissance (ex: [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593) or [Phishing for Information](https://attack.mitre.org/techniques/T1598)), establishing operational resources (ex: [Compromise Accounts](https://attack.mitre.org/techniques/T1586)), and/or initial access (ex: [Phishing](https://attack.mitre.org/techniques/T1566) or [Valid Accounts](https://attack.mitre.org/techniques/T1078))."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:18:38.130020+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

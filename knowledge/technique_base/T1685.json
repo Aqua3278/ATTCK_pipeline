@@ -1,0 +1,134 @@
+{
+  "technique_id": "T1685",
+  "technique_name": "Disable or Modify Tools",
+  "card_tier": "base",
+  "official_description": "Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities. This may include stopping specific services, killing processes, modifying or deleting tool configuration files and Registry keys, or preventing tools from updating. This may also include impairing defenses more broadly by disrupting preventative, detection, and response mechanisms across host, network, and cloud environments.(Citation: SCADAfence_ransomware) \n\nIn addition to directly targeting tools, adversaries may block or manipulate indicators and telemetry used for detection. This includes maliciously disabling or redirecting sensors such as Event Tracing for Windows (ETW), modifying event log configurations (e.g., redirecting Security logs), or interfering with logging pipelines and forwarding mechanisms (e.g., SIEM ingestion).(Citation: Microsoft Lamin Sept 2017)(Citation: ETW Palantir)\n\nMore advanced techniques include leveraging legitimate drivers or debugging mechanisms to render tools non-functional, bypassing anti-tampering protections, and targeting specific defenses such as Sysmon or cloud monitoring agents. Adversaries may also disrupt broader defensive operations, including update mechanisms, logging infrastructure (e.g., syslog), or event aggregation, further degrading an organization’s ability to detect and respond to malicious activity.(Citation: Cocomazzi FIN7 Reboot)",
+  "core_behavior": "Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1685 (Disable or Modify Tools)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1685 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对安全工具、应用及用于检测的指标和遥测进行停用、降级、篡改、阻断或操纵，以削弱防御能力的可见性与组织检测和响应恶意活动的能力。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "停用、降级或篡改安全工具或应用",
+        "source_quote": "disable, degrade, or tamper with security tools or applications"
+      },
+      {
+        "value": "停止特定服务",
+        "source_quote": "stopping specific services"
+      },
+      {
+        "value": "终止进程",
+        "source_quote": "killing processes"
+      },
+      {
+        "value": "修改或删除工具配置文件和注册表项",
+        "source_quote": "modifying or deleting tool configuration files and Registry keys"
+      },
+      {
+        "value": "阻止工具更新",
+        "source_quote": "preventing tools from updating"
+      },
+      {
+        "value": "阻断或操纵用于检测的指标和遥测",
+        "source_quote": "block or manipulate indicators and telemetry used for detection"
+      },
+      {
+        "value": "停用或重定向传感器",
+        "source_quote": "maliciously disabling or redirecting sensors"
+      },
+      {
+        "value": "修改事件日志配置",
+        "source_quote": "modifying event log configurations"
+      },
+      {
+        "value": "干扰日志管道和转发机制",
+        "source_quote": "interfering with logging pipelines and forwarding mechanisms"
+      }
+    ],
+    "objects": [
+      {
+        "value": "安全工具或应用",
+        "source_quote": "security tools or applications"
+      },
+      {
+        "value": "特定服务",
+        "source_quote": "specific services"
+      },
+      {
+        "value": "进程",
+        "source_quote": "processes"
+      },
+      {
+        "value": "工具配置文件和注册表项",
+        "source_quote": "tool configuration files and Registry keys"
+      },
+      {
+        "value": "用于检测的指标和遥测",
+        "source_quote": "indicators and telemetry used for detection"
+      },
+      {
+        "value": "传感器",
+        "source_quote": "sensors"
+      },
+      {
+        "value": "事件日志配置",
+        "source_quote": "event log configurations"
+      },
+      {
+        "value": "日志管道和转发机制",
+        "source_quote": "logging pipelines and forwarding mechanisms"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "削弱或降低防御能力的可见性",
+        "source_quote": "to impair or reduce visibility of defensive capabilities"
+      },
+      {
+        "value": "进一步降低组织检测和响应恶意活动的能力",
+        "source_quote": "further degrading an organization’s ability to detect and respond to malicious activity"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:37:21.469390+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

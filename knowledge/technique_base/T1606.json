@@ -1,0 +1,91 @@
+{
+  "technique_id": "T1606",
+  "technique_name": "Forge Web Credentials",
+  "card_tier": "base",
+  "official_description": "Adversaries may forge credential materials that can be used to gain access to web applications or Internet services. Web applications and services (hosted in cloud SaaS environments or on-premise servers) often use session cookies, tokens, or other materials to authenticate and authorize user access.\n\nAdversaries may generate these credential materials in order to gain access to web resources. This differs from [Steal Web Session Cookie](https://attack.mitre.org/techniques/T1539), [Steal Application Access Token](https://attack.mitre.org/techniques/T1528), and other similar behaviors in that the credentials are new and forged by the adversary, rather than stolen or intercepted from legitimate users.\n\nThe generation of web credentials often requires secret values, such as passwords, [Private Keys](https://attack.mitre.org/techniques/T1552/004), or other cryptographic seed values.(Citation: GitHub AWS-ADFS-Credential-Generator) Adversaries may also forge tokens by taking advantage of features such as the `AssumeRole` and `GetFederationToken` APIs in AWS, which allow users to request temporary security credentials (i.e., [Temporary Elevated Cloud Access](https://attack.mitre.org/techniques/T1548/005)), or the `zmprov gdpak` command in Zimbra, which generates a pre-authentication key that can be used to generate tokens for any user in the domain.(Citation: AWS Temporary Security Credentials)(Citation: Zimbra Preauth)\n\nOnce forged, adversaries may use these web credentials to access resources (ex: [Use Alternate Authentication Material](https://attack.mitre.org/techniques/T1550)), which may bypass multi-factor and other authentication protection mechanisms.(Citation: Pass The Cookie)(Citation: Unit 42 Mac Crypto Cookies January 2019)(Citation: Microsoft SolarWinds Customer Guidance)  ",
+  "core_behavior": "Adversaries may forge credential materials that can be used to gain access to web applications or Internet services.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1606 (Forge Web Credentials)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may forge credential materials that can be used to gain access to web applications or Internet services.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may forge credential materials that can be used to gain access to web applications or Internet services.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1606 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手伪造可用于访问 Web 应用或互联网服务的凭据材料，并可使用这些凭据访问 Web 资源。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "伪造凭据材料",
+        "source_quote": "Adversaries may forge credential materials"
+      },
+      {
+        "value": "生成凭据材料",
+        "source_quote": "Adversaries may generate these credential materials"
+      },
+      {
+        "value": "使用 Web 凭据访问资源",
+        "source_quote": "Once forged, adversaries may use these web credentials to access resources"
+      }
+    ],
+    "objects": [
+      {
+        "value": "credential materials",
+        "source_quote": "credential materials"
+      },
+      {
+        "value": "web applications or Internet services",
+        "source_quote": "web applications or Internet services"
+      },
+      {
+        "value": "web resources",
+        "source_quote": "web resources"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获得对 Web 资源的访问权限",
+        "source_quote": "in order to gain access to web resources"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "凭据是对手新生成并伪造的，而不是从合法用户处窃取或拦截的。",
+      "source_quote": "the credentials are new and forged by the adversary, rather than stolen or intercepted from legitimate users."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:22:23.017798+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

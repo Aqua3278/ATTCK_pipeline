@@ -1,0 +1,98 @@
+{
+  "technique_id": "T1129",
+  "technique_name": "Shared Modules",
+  "card_tier": "base",
+  "official_description": "Adversaries may execute malicious payloads via loading shared modules. Shared modules are executable files that are loaded into processes to provide access to reusable code, such as specific custom functions or invoking OS API functions (i.e., [Native API](https://attack.mitre.org/techniques/T1106)).\n\nAdversaries may use this functionality as a way to execute arbitrary payloads on a victim system. For example, adversaries can modularize functionality of their malware into shared objects that perform various functions such as managing C2 network communications or execution of specific actions on objective.\n\nThe Linux & macOS module loader can load and execute shared objects from arbitrary local paths. This functionality resides in `dlfcn.h` in functions such as `dlopen` and `dlsym`. Although macOS can execute `.so` files, common practice uses `.dylib` files.(Citation: Apple Dev Dynamic Libraries)(Citation: Linux Shared Libraries)(Citation: RotaJakiro 2021 netlab360 analysis)(Citation: Unit42 OceanLotus 2017)\n\nThe Windows module loader can be instructed to load DLLs from arbitrary local paths and arbitrary Universal Naming Convention (UNC) network paths. This functionality resides in `NTDLL.dll` and is part of the Windows [Native API](https://attack.mitre.org/techniques/T1106) which is called from functions like `LoadLibrary` at run time.(Citation: Microsoft DLL)",
+  "core_behavior": "Adversaries may execute malicious payloads via loading shared modules.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1129 (Shared Modules)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may execute malicious payloads via loading shared modules.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may execute malicious payloads via loading shared modules.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1129 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者通过加载共享模块执行恶意载荷，并可借此在受害系统上执行任意载荷。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "execute malicious payloads",
+        "source_quote": "execute malicious payloads"
+      },
+      {
+        "value": "load shared modules into processes",
+        "source_quote": "loaded into processes"
+      },
+      {
+        "value": "load and execute shared objects",
+        "source_quote": "load and execute shared objects"
+      },
+      {
+        "value": "load DLLs",
+        "source_quote": "load DLLs"
+      }
+    ],
+    "objects": [
+      {
+        "value": "malicious payloads",
+        "source_quote": "malicious payloads"
+      },
+      {
+        "value": "shared modules",
+        "source_quote": "Shared modules"
+      },
+      {
+        "value": "processes",
+        "source_quote": "processes"
+      },
+      {
+        "value": "shared objects",
+        "source_quote": "shared objects"
+      },
+      {
+        "value": "DLLs",
+        "source_quote": "DLLs"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "execute arbitrary payloads on a victim system",
+        "source_quote": "execute arbitrary payloads on a victim system"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:47:35.183620+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

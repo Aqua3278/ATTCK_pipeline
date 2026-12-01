@@ -1,0 +1,87 @@
+{
+  "technique_id": "T1495",
+  "technique_name": "Firmware Corruption",
+  "card_tier": "base",
+  "official_description": "Adversaries may overwrite or corrupt the flash memory contents of system BIOS or other firmware in devices attached to a system in order to render them inoperable or unable to boot, thus denying the availability to use the devices and/or the system.(Citation: Symantec Chernobyl W95.CIH) Firmware is software that is loaded and executed from non-volatile memory on hardware devices in order to initialize and manage device functionality. These devices may include the motherboard, hard drive, or video cards.\n\nIn general, adversaries may manipulate, overwrite, or corrupt firmware in order to deny the use of the system or devices. For example, corruption of firmware responsible for loading the operating system for network devices may render the network devices inoperable.(Citation: dhs_threat_to_net_devices)(Citation: cisa_malware_orgs_ukraine) Depending on the device, this attack may also result in [Data Destruction](https://attack.mitre.org/techniques/T1485). ",
+  "core_behavior": "Adversaries may overwrite or corrupt the flash memory contents of system BIOS or other firmware in devices attached to a system in order to render them inoperable or unable to boot, thus denying the availability to use the devices and/or the system.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1495 (Firmware Corruption)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may overwrite or corrupt the flash memory contents of system BIOS or other firmware in devices attached to a system in order to render them inoperable or unable to boot, thus denying the availability to use the devices and/or the system.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may overwrite or corrupt the flash memory contents of system BIOS or other firmware in devices attached to a system in order to render them inoperable or unable to boot, thus denying the availability to use the devices and/or the system.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1495 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "覆盖或破坏",
+        "source_quote": "overwrite or corrupt"
+      },
+      {
+        "value": "操纵",
+        "source_quote": "manipulate"
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统 BIOS 或连接到系统的设备中的其他固件的闪存内容",
+        "source_quote": "the flash memory contents of system BIOS or other firmware in devices attached to a system"
+      },
+      {
+        "value": "硬件设备的非易失性存储器中的软件",
+        "source_quote": "software that is loaded and executed from non-volatile memory on hardware devices"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "使设备无法运行或启动，从而拒绝使用设备和/或系统",
+        "source_quote": "in order to render them inoperable or unable to boot, thus denying the availability to use the devices and/or the system"
+      },
+      {
+        "value": "拒绝使用系统或设备",
+        "source_quote": "in order to deny the use of the system or devices"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "固件是从硬件设备的非易失性存储器加载并执行、用于初始化和管理设备功能的软件",
+      "source_quote": "Firmware is software that is loaded and executed from non-volatile memory on hardware devices in order to initialize and manage device functionality."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:02:08.980753+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "technique_id": "T1113",
+  "technique_name": "Screen Capture",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to take screen captures of the desktop to gather information over the course of an operation. Screen capturing functionality may be included as a feature of a remote access tool used in post-compromise operations. Taking a screenshot is also typically possible through native utilities or API calls, such as <code>CopyFromScreen</code>, <code>xwd</code>, or <code>screencapture</code>.(Citation: CopyFromScreen .NET)(Citation: Antiquated Mac Malware)\n",
+  "core_behavior": "Adversaries may attempt to take screen captures of the desktop to gather information over the course of an operation.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1113 (Screen Capture)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to take screen captures of the desktop to gather information over the course of an operation.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to take screen captures of the desktop to gather information over the course of an operation.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1113 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "行为者可能尝试截取桌面屏幕，以便在行动过程中收集信息。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "截取屏幕",
+        "source_quote": "take screen captures"
+      }
+    ],
+    "objects": [
+      {
+        "value": "桌面",
+        "source_quote": "the desktop"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "在行动过程中收集信息",
+        "source_quote": "to gather information over the course of an operation"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:44:52.651182+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

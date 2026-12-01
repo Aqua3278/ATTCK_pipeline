@@ -1,0 +1,91 @@
+{
+  "technique_id": "T1593",
+  "technique_name": "Search Open Websites/Domains",
+  "card_tier": "decision",
+  "official_description": "Adversaries may search freely available websites and/or domains for information about victims that can be used during targeting. Information about victims may be available in various online sites, such as social media, new sites, or those hosting information about business operations such as hiring or requested/rewarded contracts.(Citation: Cyware Social Media)(Citation: SecurityTrails Google Hacking)(Citation: ExploitDB GoogleHacking)\n\nAdversaries may search in different online sites depending on what information they seek to gather. Information from these sources may reveal opportunities for other forms of reconnaissance (ex: [Phishing for Information](https://attack.mitre.org/techniques/T1598) or [Search Open Technical Databases](https://attack.mitre.org/techniques/T1596)), establishing operational resources (ex: [Establish Accounts](https://attack.mitre.org/techniques/T1585) or [Compromise Accounts](https://attack.mitre.org/techniques/T1586)), and/or initial access (ex: [External Remote Services](https://attack.mitre.org/techniques/T1133) or [Phishing](https://attack.mitre.org/techniques/T1566)).",
+  "core_behavior": "Search freely available websites and/or domains for information about victims that can be used during targeting.",
+  "primary_objects": [
+    "open websites/domains with victim-related information",
+    "public online sources used for targeting intelligence"
+  ],
+  "necessary_conditions": [
+    {
+      "condition": "Current-step behavior searches freely available websites and/or domains for information about victims that can be used during targeting.",
+      "source_nature": "Explicit",
+      "source_quote": "Adversaries may search freely available websites and/or domains for information about victims that can be used during targeting."
+    }
+  ],
+  "retention_conditions": [
+    {
+      "condition": "Retain when the step queries open online sources (e.g., social media, news, business-operation sites) specifically for victim targeting information.",
+      "source_nature": "Explicit",
+      "source_quote": "Information about victims may be available in various online sites, such as social media, new sites, or those hosting information about business operations such as hiring or requested/rewarded contracts."
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "evidence": "Search/browse of third-party open web sources returning victim-related targeting information.",
+      "source_nature": "Derived",
+      "why": "Matches open-website/domain victim-information search."
+    }
+  ],
+  "exclusion_conditions": [
+    {
+      "condition": "Do NOT retain for searching websites owned by the victim (consider T1594).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for active network probing of infrastructure without open-web victim-info search (consider T1595).",
+      "source_nature": "Derived",
+      "source_quote": ""
+    },
+    {
+      "condition": "Do NOT retain for ordinary interaction with the challenge application's own pages solely as attack surface use, without searching open websites/domains for victim targeting information.",
+      "source_nature": "Project-specific",
+      "source_quote": ""
+    }
+  ],
+  "uncertain_conditions": [
+    {
+      "condition": "Web content is fetched, but it is unclear whether the source is an open third-party site for victim intel versus the victim-owned site or the target application itself.",
+      "source_nature": "Derived",
+      "source_quote": "",
+      "why": "Ownership/source type is required to separate T1593 from T1594/app interaction."
+    }
+  ],
+  "confusable_techniques": [
+    {
+      "technique_id": "T1594",
+      "technique_name": "Search Victim-Owned Websites",
+      "distinction": "T1593 searches open websites/domains broadly; T1594 focuses on victim-owned websites.",
+      "source_nature": "Derived"
+    },
+    {
+      "technique_id": "T1595",
+      "technique_name": "Active Scanning",
+      "distinction": "T1595 actively probes infrastructure; T1593 searches open web sources for victim information.",
+      "source_nature": "Derived"
+    }
+  ],
+  "positive_examples": [
+    {
+      "example": "Querying public search engines/social/news sources for victim org/employee details for targeting",
+      "why": "Open website/domain search for victim targeting information.",
+      "source_nature": "Example-based"
+    }
+  ],
+  "negative_examples": [
+    {
+      "example": "Crawling only the vulnerable lab application's own routes",
+      "why": "Not searching freely available third-party websites/domains for victim intel; often app interaction/recon of the target service.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1593",
+    "Surviving map runs: T1593 frequently retained alongside T1595/T1594"
+  ],
+  "review_status": "draft",
+  "notes": "High priority due to frequent over-retention in some map runs; keep distinct from T1594 and target-app interaction."
+}

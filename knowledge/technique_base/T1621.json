@@ -1,0 +1,106 @@
+{
+  "technique_id": "T1621",
+  "technique_name": "Multi-Factor Authentication Request Generation",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to bypass multi-factor authentication (MFA) mechanisms and gain access to accounts by generating MFA requests sent to users.\n\nAdversaries in possession of credentials to [Valid Accounts](https://attack.mitre.org/techniques/T1078) may be unable to complete the login process if they lack access to the 2FA or MFA mechanisms required as an additional credential and security control. To circumvent this, adversaries may abuse the automatic generation of push notifications to MFA services such as Duo Push, Microsoft Authenticator, Okta, or similar services to have the user grant access to their account. If adversaries lack credentials to victim accounts, they may also abuse automatic push notification generation when this option is configured for self-service password reset (SSPR).(Citation: Obsidian SSPR Abuse 2023)\n\nIn some cases, adversaries may continuously repeat login attempts in order to bombard users with MFA push notifications, SMS messages, and phone calls, potentially resulting in the user finally accepting the authentication request in response to “MFA fatigue.”(Citation: Russian 2FA Push Annoyance - Cimpanu)(Citation: MFA Fatigue Attacks - PortSwigger)(Citation: Suspected Russian Activity Targeting Government and Business Entities Around the Globe)",
+  "core_behavior": "Adversaries may attempt to bypass multi-factor authentication (MFA) mechanisms and gain access to accounts by generating MFA requests sent to users.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1621 (Multi-Factor Authentication Request Generation)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to bypass multi-factor authentication (MFA) mechanisms and gain access to accounts by generating MFA requests sent to users.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to bypass multi-factor authentication (MFA) mechanisms and gain access to accounts by generating MFA requests sent to users.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1621 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手通过向用户生成并发送 MFA 请求，试图绕过多因素认证并获得账户访问权限。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "生成 MFA 请求并发送给用户",
+        "source_quote": "generating MFA requests sent to users"
+      },
+      {
+        "value": "滥用 MFA 服务自动生成推送通知",
+        "source_quote": "abuse the automatic generation of push notifications to MFA services"
+      },
+      {
+        "value": "重复进行登录尝试",
+        "source_quote": "continuously repeat login attempts"
+      },
+      {
+        "value": "用 MFA 推送通知、短信和电话轰炸用户",
+        "source_quote": "bombard users with MFA push notifications, SMS messages, and phone calls"
+      }
+    ],
+    "objects": [
+      {
+        "value": "用户",
+        "source_quote": "users"
+      },
+      {
+        "value": "MFA 请求",
+        "source_quote": "MFA requests"
+      },
+      {
+        "value": "MFA 服务",
+        "source_quote": "MFA services"
+      },
+      {
+        "value": "账户",
+        "source_quote": "their account"
+      },
+      {
+        "value": "登录尝试",
+        "source_quote": "login attempts"
+      },
+      {
+        "value": "MFA 推送通知、短信和电话",
+        "source_quote": "MFA push notifications, SMS messages, and phone calls"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "绕过多因素认证并获得账户访问权限",
+        "source_quote": "bypass multi-factor authentication (MFA) mechanisms and gain access to accounts"
+      },
+      {
+        "value": "使用户授予对其账户的访问权限",
+        "source_quote": "to have the user grant access to their account"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:26:01.810228+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

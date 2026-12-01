@@ -1,0 +1,107 @@
+{
+  "technique_id": "T1149",
+  "technique_name": "LC_MAIN Hijacking",
+  "card_tier": "base",
+  "official_description": "**This technique has been deprecated and should no longer be used.**\n\nAs of OS X 10.8, mach-O binaries introduced a new header called LC_MAIN that points to the binary’s entry point for execution. Previously, there were two headers to achieve this same effect: LC_THREAD and LC_UNIXTHREAD  (Citation: Prolific OSX Malware History). The entry point for a binary can be hijacked so that initial execution flows to a malicious addition (either another section or a code cave) and then goes back to the initial entry point so that the victim doesn’t know anything was different  (Citation: Methods of Mac Malware Persistence). By modifying a binary in this way, application whitelisting can be bypassed because the file name or application path is still the same.",
+  "core_behavior": "**This technique has been deprecated and should no longer be used.** As of OS X 10.8, mach-O binaries introduced a new header called LC_MAIN that points to the binary’s entry point for execution.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1149 (LC_MAIN Hijacking)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "**This technique has been deprecated and should no longer be used.** As of OS X 10.8, mach-O binaries introduced a new header called LC_MAIN that points to the binary’s entry point for execution.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "**This technique has been deprecated and should no longer be used.** As of OS X 10.8, mach-O binaries introduced a new header called LC_MAIN that points to the binary’s entry point for execution.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1149 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "通过劫持二进制文件的入口点，使初始执行先流向恶意添加，再返回原始入口点。这样可绕过应用程序白名单，因为文件名或应用程序路径保持不变。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "劫持二进制文件的入口点",
+        "source_quote": "The entry point for a binary can be hijacked"
+      },
+      {
+        "value": "使初始执行流向恶意添加",
+        "source_quote": "initial execution flows to a malicious addition"
+      },
+      {
+        "value": "使执行返回初始入口点",
+        "source_quote": "then goes back to the initial entry point"
+      },
+      {
+        "value": "修改二进制文件",
+        "source_quote": "By modifying a binary in this way"
+      }
+    ],
+    "objects": [
+      {
+        "value": "二进制文件的入口点",
+        "source_quote": "The entry point for a binary"
+      },
+      {
+        "value": "恶意添加",
+        "source_quote": "a malicious addition"
+      },
+      {
+        "value": "初始入口点",
+        "source_quote": "the initial entry point"
+      },
+      {
+        "value": "二进制文件",
+        "source_quote": "a binary"
+      },
+      {
+        "value": "应用程序白名单",
+        "source_quote": "application whitelisting"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "使受害者不知道执行过程有所不同",
+        "source_quote": "so that the victim doesn’t know anything was different"
+      },
+      {
+        "value": "绕过应用程序白名单",
+        "source_quote": "application whitelisting can be bypassed"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "该技术已弃用，不应再使用。",
+      "source_quote": "This technique has been deprecated and should no longer be used."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:49:59.513127+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

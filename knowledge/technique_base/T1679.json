@@ -1,0 +1,83 @@
+{
+  "technique_id": "T1679",
+  "technique_name": "Selective Exclusion",
+  "card_tier": "base",
+  "official_description": "Adversaries may intentionally exclude certain files, folders, directories, file types, or system components from encryption or tampering during a ransomware or malicious payload execution. Some file extensions that adversaries may avoid encrypting include `.dll`, `.exe`, and `.lnk`.(Citation: Palo Alto Unit 42 Medusa Group Medusa Ransomware January 2024)  \n\nAdversaries may perform this behavior to avoid alerting users, to evade detection by security tools and analysts, or, in the case of ransomware, to ensure that the system remains operational enough to deliver the ransom notice. \n\nExclusions may target files and components whose corruption would cause instability, break core services, or immediately expose the attack. By carefully avoiding these areas, adversaries maintain system responsiveness while minimizing indicators that could trigger alarms or otherwise inhibit achieving their goals. ",
+  "core_behavior": "Adversaries may intentionally exclude certain files, folders, directories, file types, or system components from encryption or tampering during a ransomware or malicious payload execution.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1679 (Selective Exclusion)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may intentionally exclude certain files, folders, directories, file types, or system components from encryption or tampering during a ransomware or malicious payload execution.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may intentionally exclude certain files, folders, directories, file types, or system components from encryption or tampering during a ransomware or malicious payload execution.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1679 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手在勒索软件或恶意载荷执行期间，有意将某些文件、文件夹、目录、文件类型或系统组件排除在加密或篡改之外。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "有意排除",
+        "source_quote": "intentionally exclude"
+      }
+    ],
+    "objects": [
+      {
+        "value": "文件、文件夹、目录、文件类型或系统组件",
+        "source_quote": "certain files, folders, directories, file types, or system components"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "避免提醒用户",
+        "source_quote": "to avoid alerting users"
+      },
+      {
+        "value": "规避安全工具和分析人员的检测",
+        "source_quote": "to evade detection by security tools and analysts"
+      },
+      {
+        "value": "确保系统保持足够的运行能力以传递赎金通知",
+        "source_quote": "to ensure that the system remains operational enough to deliver the ransom notice"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "行为发生于勒索软件或恶意载荷执行期间",
+      "source_quote": "during a ransomware or malicious payload execution"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:35:26.946624+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

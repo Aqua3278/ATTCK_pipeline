@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1570",
+  "technique_name": "Lateral Tool Transfer",
+  "card_tier": "base",
+  "official_description": "Adversaries may transfer tools or other files between systems in a compromised environment. Once brought into the victim environment (i.e., [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)) files may then be copied from one system to another to stage adversary tools or other files over the course of an operation.\n\nAdversaries may copy files between internal victim systems to support lateral movement using inherent file sharing protocols such as file sharing over [SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002) to connected network shares or with authenticated connections via [Remote Desktop Protocol](https://attack.mitre.org/techniques/T1021/001).(Citation: Unit42 LockerGoga 2019)\n\nFiles can also be transferred using native or otherwise present tools on the victim system, such as scp, rsync, curl, sftp, and [ftp](https://attack.mitre.org/software/S0095). In some cases, adversaries may be able to leverage [Web Service](https://attack.mitre.org/techniques/T1102)s such as Dropbox or OneDrive to copy files from one machine to another via shared, automatically synced folders.(Citation: Dropbox Malware Sync)",
+  "core_behavior": "Adversaries may transfer tools or other files between systems in a compromised environment.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1570 (Lateral Tool Transfer)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may transfer tools or other files between systems in a compromised environment.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may transfer tools or other files between systems in a compromised environment.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1570 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可在受害环境中的系统之间传输工具或其他文件。文件进入受害环境后，还可在操作过程中从一个系统复制到另一个系统，以暂存对手工具或其他文件。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "在系统之间传输",
+        "source_quote": "transfer tools or other files between systems"
+      },
+      {
+        "value": "将文件从一个系统复制到另一个系统",
+        "source_quote": "files may then be copied from one system to another"
+      },
+      {
+        "value": "在受害者内部系统之间复制文件",
+        "source_quote": "copy files between internal victim systems"
+      }
+    ],
+    "objects": [
+      {
+        "value": "工具或其他文件",
+        "source_quote": "tools or other files"
+      },
+      {
+        "value": "系统",
+        "source_quote": "systems in a compromised environment"
+      },
+      {
+        "value": "文件",
+        "source_quote": "files may then be copied from one system to another"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "暂存对手工具或其他文件",
+        "source_quote": "to stage adversary tools or other files"
+      },
+      {
+        "value": "支持横向移动",
+        "source_quote": "to support lateral movement"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "描述的系统间传输发生在已遭入侵的环境中。",
+      "source_quote": "between systems in a compromised environment"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:14:30.845806+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

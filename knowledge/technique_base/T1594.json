@@ -1,0 +1,90 @@
+{
+  "technique_id": "T1594",
+  "technique_name": "Search Victim-Owned Websites",
+  "card_tier": "base",
+  "official_description": "Adversaries may search websites owned by the victim for information that can be used during targeting. Victim-owned websites may contain a variety of details, including names of departments/divisions, physical locations, and data about key employees such as names, roles, and contact info (ex: [Email Addresses](https://attack.mitre.org/techniques/T1589/002)). These sites may also have details highlighting business operations and relationships.(Citation: Comparitech Leak)\n\nAdversaries may search victim-owned websites to gather actionable information. Information from these sources may reveal opportunities for other forms of reconnaissance (ex: [Phishing for Information](https://attack.mitre.org/techniques/T1598) or [Search Open Technical Databases](https://attack.mitre.org/techniques/T1596)), establishing operational resources (ex: [Establish Accounts](https://attack.mitre.org/techniques/T1585) or [Compromise Accounts](https://attack.mitre.org/techniques/T1586)), and/or initial access (ex: [Trusted Relationship](https://attack.mitre.org/techniques/T1199) or [Phishing](https://attack.mitre.org/techniques/T1566)).\n\nIn addition to manually browsing the website, adversaries may attempt to identify hidden directories or files that could contain additional sensitive information or vulnerable functionality. They may do this through automated activities such as [Wordlist Scanning](https://attack.mitre.org/techniques/T1595/003), as well as by leveraging files such as sitemap.xml and robots.txt.(Citation: Perez Sitemap XML 2023)(Citation: Register Robots TXT 2015) ",
+  "core_behavior": "Adversaries may search websites owned by the victim for information that can be used during targeting.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1594 (Search Victim-Owned Websites)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may search websites owned by the victim for information that can be used during targeting.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may search websites owned by the victim for information that can be used during targeting.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1594 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能搜索受害者拥有的网站，以获取可用于目标选择的信息。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "搜索",
+        "source_quote": "search websites owned by the victim"
+      },
+      {
+        "value": "收集可操作的信息",
+        "source_quote": "gather actionable information"
+      },
+      {
+        "value": "识别隐藏目录或文件",
+        "source_quote": "attempt to identify hidden directories or files"
+      },
+      {
+        "value": "手动浏览网站",
+        "source_quote": "manually browsing the website"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受害者拥有的网站",
+        "source_quote": "websites owned by the victim"
+      },
+      {
+        "value": "隐藏目录或文件",
+        "source_quote": "hidden directories or files"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取可用于目标选择的信息",
+        "source_quote": "information that can be used during targeting"
+      },
+      {
+        "value": "获取可操作的信息",
+        "source_quote": "gather actionable information"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:19:44.228087+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

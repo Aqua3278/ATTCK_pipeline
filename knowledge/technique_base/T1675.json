@@ -1,0 +1,87 @@
+{
+  "technique_id": "T1675",
+  "technique_name": "ESXi Administration Command",
+  "card_tier": "base",
+  "official_description": "Adversaries may abuse ESXi administration services to execute commands on guest machines hosted within an ESXi virtual environment. Persistent background services on ESXi-hosted VMs, such as the VMware Tools Daemon Service, allow for remote management from the ESXi server. The tools daemon service runs as `vmtoolsd.exe` on Windows guest operating systems, `vmware-tools-daemon` on macOS, and `vmtoolsd ` on Linux.(Citation: Broadcom VMware Tools Services) \n\nAdversaries may leverage a variety of tools to execute commands on ESXi-hosted VMs – for example, by using the vSphere Web Services SDK to programmatically execute commands and scripts via APIs such as `StartProgramInGuest`, `ListProcessesInGuest`,  `ListFileInGuest`, and `InitiateFileTransferFromGuest`.(Citation: Google Cloud Threat Intelligence VMWare ESXi Zero-Day 2023)(Citation: Broadcom Running Guest OS Operations) This may enable follow-on behaviors on the guest VMs, such as [File and Directory Discovery](https://attack.mitre.org/techniques/T1083), [Data from Local System](https://attack.mitre.org/techniques/T1005), or [OS Credential Dumping](https://attack.mitre.org/techniques/T1003). ",
+  "core_behavior": "Adversaries may abuse ESXi administration services to execute commands on guest machines hosted within an ESXi virtual environment.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1675 (ESXi Administration Command)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may abuse ESXi administration services to execute commands on guest machines hosted within an ESXi virtual environment.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may abuse ESXi administration services to execute commands on guest machines hosted within an ESXi virtual environment.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1675 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能滥用 ESXi 管理服务，在 ESXi 虚拟环境中托管的客户机上执行命令。也可能使用工具通过 API 在这些虚拟机上执行命令和脚本。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "执行命令",
+        "source_quote": "execute commands on guest machines hosted within an ESXi virtual environment"
+      },
+      {
+        "value": "执行命令和脚本",
+        "source_quote": "programmatically execute commands and scripts via APIs such as `StartProgramInGuest`, `ListProcessesInGuest`,  `ListFileInGuest`, and `InitiateFileTransferFromGuest`."
+      }
+    ],
+    "objects": [
+      {
+        "value": "ESXi 虚拟环境中托管的客户机",
+        "source_quote": "guest machines hosted within an ESXi virtual environment"
+      },
+      {
+        "value": "ESXi 托管的虚拟机",
+        "source_quote": "ESXi-hosted VMs"
+      },
+      {
+        "value": "命令和脚本",
+        "source_quote": "commands and scripts"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "支持对 ESXi 托管虚拟机的后续行为",
+        "source_quote": "This may enable follow-on behaviors on the guest VMs"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "所述命令执行针对 ESXi 虚拟环境中托管的客户机",
+      "source_quote": "execute commands on guest machines hosted within an ESXi virtual environment"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:34:21.833050+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "technique_id": "T1070",
+  "technique_name": "Indicator Removal",
+  "card_tier": "base",
+  "official_description": "Adversaries may selectively delete or modify artifacts generated to reduce indications of their presence and blend in with legitimate activity. Rather than broadly removing evidence, adversaries may target specific artifacts that appear anomalous or are likely to draw scrutiny, while leaving sufficient data intact to maintain the appearance of normal system behavior.\n\nArtifacts such as command histories, log entries, or file metadata may be altered in ways that align with expected user or system activity. Location, format, and type of artifact (such as command or login history) are often platform-specific, allowing adversaries to tailor modifications that minimize suspicion.\n\nThese actions may not prevent detection entirely but can delay recognition of malicious activity or reduce the fidelity of alerts by making events appear benign or consistent with routine operations. Additionally, selectively removed or modified artifacts may still be recoverable through deeper forensic analysis, though their absence or alteration can complicate timeline reconstruction and attribution.",
+  "core_behavior": "Adversaries may selectively delete or modify artifacts generated to reduce indications of their presence and blend in with legitimate activity.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1070 (Indicator Removal)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may selectively delete or modify artifacts generated to reduce indications of their presence and blend in with legitimate activity.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may selectively delete or modify artifacts generated to reduce indications of their presence and blend in with legitimate activity.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1070 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能有选择地删除或修改生成的工件，以减少其存在的迹象并融入正常活动；他们也可能针对看起来异常或容易引起审查的特定工件，同时保留足够数据以维持系统行为正常的表象。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "有选择地删除工件",
+        "source_quote": "selectively delete"
+      },
+      {
+        "value": "修改工件",
+        "source_quote": "modify artifacts"
+      },
+      {
+        "value": "针对特定工件",
+        "source_quote": "target specific artifacts"
+      },
+      {
+        "value": "保留足够数据",
+        "source_quote": "leaving sufficient data intact"
+      },
+      {
+        "value": "以符合预期的用户或系统活动的方式更改工件",
+        "source_quote": "may be altered in ways that align with expected user or system activity"
+      }
+    ],
+    "objects": [
+      {
+        "value": "生成的工件",
+        "source_quote": "artifacts generated"
+      },
+      {
+        "value": "特定工件",
+        "source_quote": "specific artifacts"
+      },
+      {
+        "value": "命令历史",
+        "source_quote": "command histories"
+      },
+      {
+        "value": "日志条目",
+        "source_quote": "log entries"
+      },
+      {
+        "value": "文件元数据",
+        "source_quote": "file metadata"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "减少其存在的迹象",
+        "source_quote": "reduce indications of their presence"
+      },
+      {
+        "value": "融入合法活动",
+        "source_quote": "blend in with legitimate activity"
+      },
+      {
+        "value": "维持系统行为正常的表象",
+        "source_quote": "maintain the appearance of normal system behavior"
+      },
+      {
+        "value": "延迟对恶意活动的识别或降低警报的保真度",
+        "source_quote": "delay recognition of malicious activity or reduce the fidelity of alerts"
+      },
+      {
+        "value": "使事件看起来无害或符合常规操作",
+        "source_quote": "making events appear benign or consistent with routine operations"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "可能有选择地删除或修改，而不是广泛删除证据",
+      "source_quote": "Rather than broadly removing evidence, adversaries may target specific artifacts"
+    },
+    {
+      "value": "这些行为可能无法完全防止检测",
+      "source_quote": "These actions may not prevent detection entirely"
+    },
+    {
+      "value": "被选择性删除或修改的工件仍可能通过更深入的取证分析恢复",
+      "source_quote": "selectively removed or modified artifacts may still be recoverable through deeper forensic analysis"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:37:48.166820+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

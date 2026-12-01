@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1571",
+  "technique_name": "Non-Standard Port",
+  "card_tier": "base",
+  "official_description": "Adversaries may communicate using a protocol and port pairing that are typically not associated. For example, HTTPS over port 8088(Citation: Symantec Elfin Mar 2019) or port 587(Citation: Fortinet Agent Tesla April 2018) as opposed to the traditional port 443. Adversaries may make changes to the standard port used by a protocol to bypass filtering or muddle analysis/parsing of network data.\n\nAdversaries may also make changes to victim systems to abuse non-standard ports. For example, Registry keys and other configuration settings can be used to modify protocol and port pairings.(Citation: change_rdp_port_conti)",
+  "core_behavior": "Adversaries may communicate using a protocol and port pairing that are typically not associated.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1571 (Non-Standard Port)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may communicate using a protocol and port pairing that are typically not associated.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may communicate using a protocol and port pairing that are typically not associated.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1571 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能使用通常不相关联的协议与端口组合进行通信，也可能更改协议使用的标准端口以绕过过滤或干扰网络数据分析与解析。对手还可能修改受害者系统，利用非标准端口。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "使用协议与端口组合进行通信",
+        "source_quote": "communicate using a protocol and port pairing that are typically not associated"
+      },
+      {
+        "value": "更改协议使用的标准端口",
+        "source_quote": "make changes to the standard port used by a protocol"
+      },
+      {
+        "value": "更改受害者系统",
+        "source_quote": "make changes to victim systems"
+      },
+      {
+        "value": "修改协议与端口组合",
+        "source_quote": "modify protocol and port pairings"
+      }
+    ],
+    "objects": [
+      {
+        "value": "协议与端口组合",
+        "source_quote": "a protocol and port pairing"
+      },
+      {
+        "value": "协议使用的标准端口",
+        "source_quote": "the standard port used by a protocol"
+      },
+      {
+        "value": "受害者系统",
+        "source_quote": "victim systems"
+      },
+      {
+        "value": "注册表键和其他配置设置",
+        "source_quote": "Registry keys and other configuration settings"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "绕过过滤",
+        "source_quote": "to bypass filtering"
+      },
+      {
+        "value": "干扰网络数据的分析或解析",
+        "source_quote": "muddle analysis/parsing of network data"
+      },
+      {
+        "value": "滥用非标准端口",
+        "source_quote": "to abuse non-standard ports"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:14:49.388767+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

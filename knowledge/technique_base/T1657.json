@@ -1,0 +1,95 @@
+{
+  "technique_id": "T1657",
+  "technique_name": "Financial Theft",
+  "card_tier": "base",
+  "official_description": "Adversaries may steal monetary resources from targets through extortion, social engineering, technical theft, or other methods aimed at their own financial gain at the expense of the availability of these resources for victims. Financial theft is the ultimate objective of several popular campaign types including extortion by ransomware,(Citation: FBI-ransomware) business email compromise (BEC) and fraud,(Citation: FBI-BEC) \"pig butchering,\"(Citation: wired-pig butchering) bank hacking,(Citation: DOJ-DPRK Heist) and exploiting cryptocurrency networks.(Citation: BBC-Ronin) \n\nAdversaries may [Compromise Accounts](https://attack.mitre.org/techniques/T1586) to conduct unauthorized transfers of funds.(Citation: Internet crime report 2022) In the case of business email compromise or email fraud, an adversary may utilize [Impersonation](https://attack.mitre.org/techniques/T1684/001) of a trusted entity. Once the social engineering is successful, victims can be deceived into sending money to financial accounts controlled by an adversary.(Citation: FBI-BEC) This creates the potential for multiple victims (i.e., compromised accounts as well as the ultimate monetary loss) in incidents involving financial theft.(Citation: VEC)\n\nExtortion by ransomware may occur, for example, when an adversary demands payment from a victim after [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486) (Citation: NYT-Colonial) and [Exfiltration](https://attack.mitre.org/tactics/TA0010) of data, followed by threatening to leak sensitive data to the public unless payment is made to the adversary.(Citation: Mandiant-leaks) Adversaries may use dedicated leak sites to distribute victim data.(Citation: Crowdstrike-leaks)\n\nDue to the potentially immense business impact of financial theft, an adversary may abuse the possibility of financial theft and seeking monetary gain to divert attention from their true goals such as [Data Destruction](https://attack.mitre.org/techniques/T1485) and business disruption.(Citation: AP-NotPetya)",
+  "core_behavior": "Adversaries may steal monetary resources from targets through extortion, social engineering, technical theft, or other methods aimed at their own financial gain at the expense of the availability of these resources for victims.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1657 (Financial Theft)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may steal monetary resources from targets through extortion, social engineering, technical theft, or other methods aimed at their own financial gain at the expense of the availability of these resources for victims.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may steal monetary resources from targets through extortion, social engineering, technical theft, or other methods aimed at their own financial gain at the expense of the availability of these resources for victims.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1657 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手通过勒索、社会工程、技术盗窃或其他方式窃取目标的金钱资源，以谋取自身经济利益，并损害受害者对这些资源的可用性。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "窃取",
+        "source_quote": "steal monetary resources"
+      },
+      {
+        "value": "进行未经授权的资金转移",
+        "source_quote": "conduct unauthorized transfers of funds"
+      },
+      {
+        "value": "诱骗受害者向对手控制的金融账户汇款",
+        "source_quote": "victims can be deceived into sending money to financial accounts controlled by an adversary."
+      },
+      {
+        "value": "要求受害者付款",
+        "source_quote": "an adversary demands payment from a victim"
+      }
+    ],
+    "objects": [
+      {
+        "value": "金钱资源",
+        "source_quote": "monetary resources"
+      },
+      {
+        "value": "资金",
+        "source_quote": "funds"
+      },
+      {
+        "value": "金融账户",
+        "source_quote": "financial accounts controlled by an adversary"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "谋取自身经济利益",
+        "source_quote": "their own financial gain"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "所述资源的可用性受到损害",
+      "source_quote": "at the expense of the availability of these resources for victims"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:31:25.610519+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

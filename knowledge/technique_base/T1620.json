@@ -1,0 +1,111 @@
+{
+  "technique_id": "T1620",
+  "technique_name": "Reflective Code Loading",
+  "card_tier": "base",
+  "official_description": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads. Reflective loading involves allocating then executing payloads directly within the memory of the process, vice creating a thread or process backed by a file path on disk (e.g., [Shared Modules](https://attack.mitre.org/techniques/T1129)).\n\nReflectively loaded payloads may be compiled binaries, anonymous files (only present in RAM), or just snubs of fileless executable code (ex: position-independent shellcode).(Citation: Introducing Donut)(Citation: S1 Custom Shellcode Tool)(Citation: Stuart ELF Memory)(Citation: 00sec Droppers)(Citation: Mandiant BYOL) For example, the `Assembly.Load()` method executed by [PowerShell](https://attack.mitre.org/techniques/T1059/001) may be abused to load raw code into the running process.(Citation: Microsoft AssemblyLoad)\n\nReflective code injection is very similar to [Process Injection](https://attack.mitre.org/techniques/T1055) except that the “injection” loads code into the processes’ own memory instead of that of a separate process. Reflective loading may evade process-based detections since the execution of the arbitrary code may be masked within a legitimate or otherwise benign process. Reflectively loading payloads directly into memory may also avoid creating files or other artifacts on disk, while also enabling malware to keep these payloads encrypted (or otherwise obfuscated) until execution.(Citation: Stuart ELF Memory)(Citation: 00sec Droppers)(Citation: Intezer ACBackdoor)(Citation: S1 Old Rat New Tricks)",
+  "core_behavior": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1620 (Reflective Code Loading)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1620 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者可能将代码反射式加载到进程中，以隐藏恶意载荷的执行。该加载方式是在进程自身内存中分配并执行载荷，而不是创建由磁盘文件路径支持的线程或进程。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "反射式加载代码",
+        "source_quote": "reflectively load code into a process"
+      },
+      {
+        "value": "分配载荷",
+        "source_quote": "allocating then executing payloads"
+      },
+      {
+        "value": "执行载荷",
+        "source_quote": "allocating then executing payloads"
+      },
+      {
+        "value": "将原始代码加载到运行中的进程",
+        "source_quote": "load raw code into the running process"
+      }
+    ],
+    "objects": [
+      {
+        "value": "代码",
+        "source_quote": "reflectively load code into a process"
+      },
+      {
+        "value": "载荷",
+        "source_quote": "allocating then executing payloads"
+      },
+      {
+        "value": "进程的内存",
+        "source_quote": "within the memory of the process"
+      },
+      {
+        "value": "运行中的进程",
+        "source_quote": "load raw code into the running process"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "隐藏恶意载荷的执行",
+        "source_quote": "in order to conceal the execution of malicious payloads"
+      },
+      {
+        "value": "规避基于进程的检测",
+        "source_quote": "Reflective loading may evade process-based detections"
+      },
+      {
+        "value": "避免在磁盘上创建文件或其他制品",
+        "source_quote": "may also avoid creating files or other artifacts on disk"
+      },
+      {
+        "value": "使恶意软件能够将载荷加密或以其他方式混淆，直到执行时",
+        "source_quote": "while also enabling malware to keep these payloads encrypted (or otherwise obfuscated) until execution"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "反射式加载是在进程自身内存中加载代码，而不是加载到另一个独立进程的内存中。",
+      "source_quote": "the “injection” loads code into the processes’ own memory instead of that of a separate process"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:25:45.049032+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "technique_id": "T1652",
+  "technique_name": "Device Driver Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to enumerate local device drivers on a victim host. Information about device drivers may highlight various insights that shape follow-on behaviors, such as the function/purpose of the host, present security tools (i.e. [Security Software Discovery](https://attack.mitre.org/techniques/T1518/001)) or other defenses (e.g., [Virtualization/Sandbox Evasion](https://attack.mitre.org/techniques/T1497)), as well as potential exploitable vulnerabilities (e.g., [Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068)).\n\nMany OS utilities may provide information about local device drivers, such as `driverquery.exe` and the `EnumDeviceDrivers()` API function on Windows.(Citation: Microsoft Driverquery)(Citation: Microsoft EnumDeviceDrivers) Information about device drivers (as well as associated services, i.e., [System Service Discovery](https://attack.mitre.org/techniques/T1007)) may also be available in the Registry.(Citation: Microsoft Registry Drivers)\n\nOn Linux/macOS, device drivers (in the form of kernel modules) may be visible within `/dev` or using utilities such as `lsmod` and `modinfo`.(Citation: Linux Kernel Programming)(Citation: lsmod man)(Citation: modinfo man)",
+  "core_behavior": "Adversaries may attempt to enumerate local device drivers on a victim host.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1652 (Device Driver Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to enumerate local device drivers on a victim host.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to enumerate local device drivers on a victim host.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1652 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对受害主机上的本地设备驱动程序进行枚举。相关信息可能揭示主机功能、安全工具、防御措施或潜在可利用漏洞，从而影响后续行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "枚举",
+        "source_quote": "enumerate local device drivers"
+      }
+    ],
+    "objects": [
+      {
+        "value": "本地设备驱动程序",
+        "source_quote": "local device drivers"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "获取可能揭示主机功能、安全工具、防御措施或潜在可利用漏洞，并影响后续行为的信息",
+        "source_quote": "Information about device drivers may highlight various insights that shape follow-on behaviors, such as the function/purpose of the host, present security tools (i.e. [Security Software Discovery](https://attack.mitre.org/techniques/T1518/001)) or other defenses (e.g., [Virtualization/Sandbox Evasion](https://attack.mitre.org/techniques/T1497)), as well as potential exploitable vulnerabilities (e.g., [Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068))."
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "所枚举的是受害主机上的本地设备驱动程序",
+      "source_quote": "local device drivers on a victim host"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:30:23.839689+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

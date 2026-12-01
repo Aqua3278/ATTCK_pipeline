@@ -1,0 +1,98 @@
+{
+  "technique_id": "T1135",
+  "technique_name": "Network Share Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement. Networks often contain shared network drives and folders that enable users to access file directories on various systems across a network. \n\nFile sharing over a Windows network occurs over the SMB protocol. (Citation: Wikipedia Shared Resource) (Citation: TechNet Shared Folder) [Net](https://attack.mitre.org/software/S0039) can be used to query a remote system for available shared drives using the <code>net view \\\\\\\\remotesystem</code> command. It can also be used to query shared drives on the local system using <code>net share</code>. For macOS, the <code>sharing -l</code> command lists all shared points used for smb services.",
+  "core_behavior": "Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1135 (Network Share Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1135 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能查找远程系统上共享的文件夹和驱动器，以识别可收集信息的来源，并发现可能用于横向移动的目标系统。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "查找",
+        "source_quote": "look for folders and drives shared on remote systems"
+      },
+      {
+        "value": "查询远程系统上可用的共享驱动器",
+        "source_quote": "query a remote system for available shared drives"
+      },
+      {
+        "value": "查询本地系统上的共享驱动器",
+        "source_quote": "query shared drives on the local system"
+      },
+      {
+        "value": "列出用于 SMB 服务的共享点",
+        "source_quote": "lists all shared points used for smb services"
+      }
+    ],
+    "objects": [
+      {
+        "value": "远程系统上共享的文件夹和驱动器",
+        "source_quote": "folders and drives shared on remote systems"
+      },
+      {
+        "value": "可用的共享驱动器",
+        "source_quote": "available shared drives"
+      },
+      {
+        "value": "本地系统上的共享驱动器",
+        "source_quote": "shared drives on the local system"
+      },
+      {
+        "value": "用于 SMB 服务的共享点",
+        "source_quote": "shared points used for smb services"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "识别可收集信息的来源，作为收集活动的前奏",
+        "source_quote": "identifying sources of information to gather as a precursor for Collection"
+      },
+      {
+        "value": "识别可能用于横向移动的目标系统",
+        "source_quote": "identify potential systems of interest for Lateral Movement"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:48:49.545305+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

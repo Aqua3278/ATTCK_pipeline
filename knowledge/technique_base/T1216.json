@@ -1,0 +1,78 @@
+{
+  "technique_id": "T1216",
+  "technique_name": "System Script Proxy Execution",
+  "card_tier": "base",
+  "official_description": "Adversaries may use trusted scripts, often signed with certificates, to proxy the execution of malicious files. Several Microsoft signed scripts that have been downloaded from Microsoft or are default on Windows installations can be used to proxy execution of other files.(Citation: LOLBAS Project) This behavior may be abused by adversaries to execute malicious files that could bypass application control and signature validation on systems.(Citation: GitHub Ultimate AppLocker Bypass List)",
+  "core_behavior": "Adversaries may use trusted scripts, often signed with certificates, to proxy the execution of malicious files.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1216 (System Script Proxy Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may use trusted scripts, often signed with certificates, to proxy the execution of malicious files.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may use trusted scripts, often signed with certificates, to proxy the execution of malicious files.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1216 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "使用受信任的脚本代理执行恶意文件",
+        "source_quote": "use trusted scripts, often signed with certificates, to proxy the execution of malicious files"
+      },
+      {
+        "value": "执行恶意文件",
+        "source_quote": "execute malicious files"
+      }
+    ],
+    "objects": [
+      {
+        "value": "受信任的脚本",
+        "source_quote": "trusted scripts"
+      },
+      {
+        "value": "恶意文件",
+        "source_quote": "malicious files"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "绕过系统上的应用程序控制和签名验证",
+        "source_quote": "could bypass application control and signature validation on systems"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:56:50.661506+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "technique_id": "T1046",
+  "technique_name": "Network Service Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation. Common methods to acquire this information include port, vulnerability, and/or wordlist scans using tools that are brought onto a system.(Citation: CISA AR21-126A FIVEHANDS May 2021)   \n\nWithin cloud environments, adversaries may attempt to discover services running on other cloud hosts. Additionally, if the cloud environment is connected to a on-premises environment, adversaries may be able to identify services running on non-cloud systems as well.\n\nWithin macOS environments, adversaries may use the native Bonjour application to discover services running on other macOS hosts within a network. The Bonjour mDNSResponder daemon automatically registers and advertises a host’s registered services on the network. For example, adversaries can use a mDNS query (such as <code>dns-sd -B _ssh._tcp .</code>) to find other systems broadcasting the ssh service.(Citation: apple doco bonjour description)(Citation: macOS APT Activity Bradley)",
+  "core_behavior": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1046 (Network Service Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1046 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能尝试获取远程主机和本地网络基础设施设备上运行的服务列表，也可能发现云主机或网络中其他 macOS 主机上的服务。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "获取服务列表",
+        "source_quote": "get a listing of services running on remote hosts and local network infrastructure devices"
+      },
+      {
+        "value": "发现服务",
+        "source_quote": "discover services running on other cloud hosts"
+      },
+      {
+        "value": "识别服务",
+        "source_quote": "identify services running on non-cloud systems as well"
+      },
+      {
+        "value": "使用端口、漏洞和/或字词列表扫描获取信息",
+        "source_quote": "port, vulnerability, and/or wordlist scans"
+      },
+      {
+        "value": "使用 mDNS 查询查找广播 SSH 服务的系统",
+        "source_quote": "use a mDNS query (such as <code>dns-sd -B _ssh._tcp .</code>) to find other systems broadcasting the ssh service"
+      }
+    ],
+    "objects": [
+      {
+        "value": "远程主机和本地网络基础设施设备上运行的服务",
+        "source_quote": "services running on remote hosts and local network infrastructure devices"
+      },
+      {
+        "value": "其他云主机上运行的服务",
+        "source_quote": "services running on other cloud hosts"
+      },
+      {
+        "value": "非云系统上运行的服务",
+        "source_quote": "services running on non-cloud systems"
+      },
+      {
+        "value": "同一网络中其他 macOS 主机上运行的服务",
+        "source_quote": "services running on other macOS hosts within a network"
+      },
+      {
+        "value": "广播 SSH 服务的其他系统",
+        "source_quote": "other systems broadcasting the ssh service"
+      }
+    ],
+    "purpose": []
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:33:06.181147+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

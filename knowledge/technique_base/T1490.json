@@ -1,0 +1,158 @@
+{
+  "technique_id": "T1490",
+  "technique_name": "Inhibit System Recovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.(Citation: Talos Olympic Destroyer 2018)(Citation: FireEye WannaCry 2017) This may deny access to available backups and recovery options.\n\nOperating systems may contain features that can help fix corrupted systems, such as a backup catalog, volume shadow copies, and automatic repair features. Adversaries may disable or delete system recovery features to augment the effects of [Data Destruction](https://attack.mitre.org/techniques/T1485) and [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486).(Citation: Talos Olympic Destroyer 2018)(Citation: FireEye WannaCry 2017) Furthermore, adversaries may disable recovery notifications, then corrupt backups.(Citation: disable_notif_synology_ransom)\n\nA number of native Windows utilities have been used by adversaries to disable or delete system recovery features:\n\n* <code>vssadmin.exe</code> can be used to delete all volume shadow copies on a system - <code>vssadmin.exe delete shadows /all /quiet</code>\n* [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) can be used to delete volume shadow copies - <code>wmic shadowcopy delete</code>\n* <code>wbadmin.exe</code> can be used to delete the Windows Backup Catalog - <code>wbadmin.exe delete catalog -quiet</code>\n* <code>bcdedit.exe</code> can be used to disable automatic Windows recovery features by modifying boot configuration data - <code>bcdedit.exe /set {default} bootstatuspolicy ignoreallfailures & bcdedit /set {default} recoveryenabled no</code>\n* <code>REAgentC.exe</code> can be used to disable Windows Recovery Environment (WinRE) repair/recovery options of an infected system\n* <code>diskshadow.exe</code> can be used to delete all volume shadow copies on a system - <code>diskshadow delete shadows all</code> (Citation: Diskshadow) (Citation: Crytox Ransomware)\n\nOn network devices, adversaries may leverage [Disk Wipe](https://attack.mitre.org/techniques/T1561) to delete backup firmware images and reformat the file system, then [System Shutdown/Reboot](https://attack.mitre.org/techniques/T1529) to reload the device. Together this activity may leave network devices completely inoperable and inhibit recovery operations.\n\nOn ESXi servers, adversaries may delete or encrypt snapshots of virtual machines to support [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486), preventing them from being leveraged as backups (e.g., via ` vim-cmd vmsvc/snapshot.removeall`).(Citation: Cybereason)\n\nAdversaries may also delete “online” backups that are connected to their network – whether via network storage media or through folders that sync to cloud services.(Citation: ZDNet Ransomware Backups 2020) In cloud environments, adversaries may disable versioning and backup policies and delete snapshots, database backups, machine images, and prior versions of objects designed to be used in disaster recovery scenarios.(Citation: Dark Reading Code Spaces Cyber Attack)(Citation: Rhino Security Labs AWS S3 Ransomware)",
+  "core_behavior": "Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1490 (Inhibit System Recovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1490 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能删除或移除内置数据，并关闭旨在帮助受损系统恢复的服务，以阻止恢复。这可能使可用备份和恢复选项无法访问。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "delete or remove",
+        "source_quote": "delete or remove built-in data"
+      },
+      {
+        "value": "turn off",
+        "source_quote": "turn off services designed to aid in the recovery of a corrupted system"
+      },
+      {
+        "value": "disable or delete",
+        "source_quote": "Adversaries may disable or delete system recovery features"
+      },
+      {
+        "value": "disable",
+        "source_quote": "adversaries may disable recovery notifications"
+      },
+      {
+        "value": "corrupt",
+        "source_quote": "then corrupt backups"
+      },
+      {
+        "value": "delete",
+        "source_quote": "delete backup firmware images"
+      },
+      {
+        "value": "reformat",
+        "source_quote": "reformat the file system"
+      },
+      {
+        "value": "delete or encrypt",
+        "source_quote": "adversaries may delete or encrypt snapshots of virtual machines"
+      },
+      {
+        "value": "delete",
+        "source_quote": "Adversaries may also delete “online” backups"
+      },
+      {
+        "value": "disable",
+        "source_quote": "adversaries may disable versioning and backup policies"
+      }
+    ],
+    "objects": [
+      {
+        "value": "built-in data",
+        "source_quote": "built-in data"
+      },
+      {
+        "value": "services designed to aid in the recovery of a corrupted system",
+        "source_quote": "services designed to aid in the recovery of a corrupted system"
+      },
+      {
+        "value": "system recovery features",
+        "source_quote": "system recovery features"
+      },
+      {
+        "value": "recovery notifications",
+        "source_quote": "recovery notifications"
+      },
+      {
+        "value": "backups",
+        "source_quote": "corrupt backups"
+      },
+      {
+        "value": "backup firmware images",
+        "source_quote": "delete backup firmware images"
+      },
+      {
+        "value": "the file system",
+        "source_quote": "reformat the file system"
+      },
+      {
+        "value": "snapshots of virtual machines",
+        "source_quote": "snapshots of virtual machines"
+      },
+      {
+        "value": "“online” backups",
+        "source_quote": "delete “online” backups"
+      },
+      {
+        "value": "versioning and backup policies",
+        "source_quote": "disable versioning and backup policies"
+      },
+      {
+        "value": "snapshots, database backups, machine images, and prior versions of objects",
+        "source_quote": "delete snapshots, database backups, machine images, and prior versions of objects"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "prevent recovery",
+        "source_quote": "to prevent recovery"
+      },
+      {
+        "value": "augment the effects of Data Destruction and Data Encrypted for Impact",
+        "source_quote": "to augment the effects of [Data Destruction](https://attack.mitre.org/techniques/T1485) and [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486)"
+      },
+      {
+        "value": "support Data Encrypted for Impact",
+        "source_quote": "to support [Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486)"
+      },
+      {
+        "value": "be used in disaster recovery scenarios",
+        "source_quote": "designed to be used in disaster recovery scenarios"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:01:38.598849+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

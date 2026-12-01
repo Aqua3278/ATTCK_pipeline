@@ -1,0 +1,94 @@
+{
+  "technique_id": "T1057",
+  "technique_name": "Process Discovery",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to get information about running processes on a system. Information obtained could be used to gain an understanding of common software/applications running on systems within the network. Administrator or otherwise elevated access may provide better process details. Adversaries may use the information from [Process Discovery](https://attack.mitre.org/techniques/T1057) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.\n\nIn Windows environments, adversaries could obtain details on running processes using the [Tasklist](https://attack.mitre.org/software/S0057) utility via [cmd](https://attack.mitre.org/software/S0106) or <code>Get-Process</code> via [PowerShell](https://attack.mitre.org/techniques/T1059/001). Information about processes can also be extracted from the output of [Native API](https://attack.mitre.org/techniques/T1106) calls such as <code>CreateToolhelp32Snapshot</code>. In Mac and Linux, this is accomplished with the <code>ps</code> command. Adversaries may also opt to enumerate processes via `/proc`. ESXi also supports use of the `ps` command, as well as `esxcli system process list`.(Citation: Sygnia ESXi Ransomware 2025)(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)\n\nOn network devices, [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) commands such as `show processes` can be used to display current running processes.(Citation: US-CERT-TA18-106A)(Citation: show_processes_cisco_cmd)",
+  "core_behavior": "Adversaries may attempt to get information about running processes on a system.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1057 (Process Discovery)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to get information about running processes on a system.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to get information about running processes on a system.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1057 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能尝试获取系统上正在运行的进程的信息。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "获取信息",
+        "source_quote": "get information"
+      },
+      {
+        "value": "获取正在运行的进程的详细信息",
+        "source_quote": "obtain details on running processes"
+      },
+      {
+        "value": "从输出中提取进程信息",
+        "source_quote": "Information about processes can also be extracted from the output"
+      },
+      {
+        "value": "枚举进程",
+        "source_quote": "enumerate processes"
+      },
+      {
+        "value": "显示当前正在运行的进程",
+        "source_quote": "display current running processes"
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统上正在运行的进程",
+        "source_quote": "running processes on a system"
+      },
+      {
+        "value": "系统网络中的常见软件/应用程序",
+        "source_quote": "common software/applications running on systems within the network"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "了解网络中系统上运行的常见软件/应用程序",
+        "source_quote": "used to gain an understanding of common software/applications running on systems within the network"
+      },
+      {
+        "value": "调整后续行为，包括是否完全感染目标和/或尝试特定操作",
+        "source_quote": "to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions."
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:35:45.365390+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "technique_id": "T1105",
+  "technique_name": "Ingress Tool Transfer",
+  "card_tier": "base",
+  "official_description": "Adversaries may transfer tools or other files from an external system into a compromised environment. Tools or files may be copied from an external adversary-controlled system to the victim network through the command and control channel or through alternate protocols such as [ftp](https://attack.mitre.org/software/S0095). Once present, adversaries may also transfer/spread tools between victim devices within a compromised environment (i.e. [Lateral Tool Transfer](https://attack.mitre.org/techniques/T1570)). \n\nOn Windows, adversaries may use various utilities to download tools, such as `copy`, `finger`, [certutil](https://attack.mitre.org/software/S0160), and [PowerShell](https://attack.mitre.org/techniques/T1059/001) commands such as <code>IEX(New-Object Net.WebClient).downloadString()</code> and <code>Invoke-WebRequest</code>. On Linux and macOS systems, a variety of utilities also exist, such as `curl`, `scp`, `sftp`, `tftp`, `rsync`, `finger`, and `wget`.(Citation: t1105_lolbas)  A number of these tools, such as `wget`, `curl`, and `scp`, also exist on ESXi. After downloading a file, a threat actor may attempt to verify its integrity by checking its hash value (e.g., via `certutil -hashfile`).(Citation: Google Cloud Threat Intelligence COSCMICENERGY 2023)\n\nAdversaries may also abuse installers and package managers, such as `yum` or `winget`, to download tools to victim hosts. Adversaries have also abused file application features, such as the Windows `search-ms` protocol handler, to deliver malicious files to victims through remote file searches invoked by [User Execution](https://attack.mitre.org/techniques/T1204) (typically after interacting with [Phishing](https://attack.mitre.org/techniques/T1566) lures).(Citation: T1105: Trellix_search-ms)\n\nFiles can also be transferred using various [Web Service](https://attack.mitre.org/techniques/T1102)s as well as native or otherwise present tools on the victim system.(Citation: PTSecurity Cobalt Dec 2016) In some cases, adversaries may be able to leverage services that sync between a web-based and an on-premises client, such as Dropbox or OneDrive, to transfer files onto victim systems. For example, by compromising a cloud account and logging into the service's web portal, an adversary may be able to trigger an automatic syncing process that transfers the file onto the victim's machine.(Citation: Dropbox Malware Sync)",
+  "core_behavior": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1105 (Ingress Tool Transfer)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1105 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能将工具或其他文件从外部系统传入已遭入侵的环境，也可能在该环境内的受害设备之间传递或扩散工具。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "将工具或其他文件从外部系统传入已遭入侵的环境",
+        "source_quote": "Adversaries may transfer tools or other files from an external system into a compromised environment."
+      },
+      {
+        "value": "将工具或文件从外部系统复制到受害者网络",
+        "source_quote": "Tools or files may be copied from an external adversary-controlled system to the victim network"
+      },
+      {
+        "value": "在已遭入侵环境内的受害设备之间传递或扩散工具",
+        "source_quote": "adversaries may also transfer/spread tools between victim devices within a compromised environment"
+      },
+      {
+        "value": "下载工具",
+        "source_quote": "adversaries may use various utilities to download tools"
+      },
+      {
+        "value": "检查文件哈希值以尝试验证文件完整性",
+        "source_quote": "a threat actor may attempt to verify its integrity by checking its hash value"
+      },
+      {
+        "value": "滥用安装程序和包管理器下载工具到受害主机",
+        "source_quote": "Adversaries may also abuse installers and package managers, such as `yum` or `winget`, to download tools to victim hosts."
+      },
+      {
+        "value": "滥用文件应用程序功能，通过远程文件搜索向受害者传递恶意文件",
+        "source_quote": "Adversaries have also abused file application features, such as the Windows `search-ms` protocol handler, to deliver malicious files to victims through remote file searches"
+      },
+      {
+        "value": "利用在网络端与本地客户端之间同步的服务将文件传输到受害者系统",
+        "source_quote": "adversaries may be able to leverage services that sync between a web-based and an on-premises client, such as Dropbox or OneDrive, to transfer files onto victim systems."
+      }
+    ],
+    "objects": [
+      {
+        "value": "工具或其他文件",
+        "source_quote": "tools or other files"
+      },
+      {
+        "value": "受害者网络",
+        "source_quote": "the victim network"
+      },
+      {
+        "value": "受害设备",
+        "source_quote": "victim devices"
+      },
+      {
+        "value": "受害主机",
+        "source_quote": "victim hosts"
+      },
+      {
+        "value": "文件哈希值",
+        "source_quote": "its hash value"
+      },
+      {
+        "value": "受害者系统",
+        "source_quote": "victim systems"
+      }
+    ],
+    "purpose": []
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:43:01.640045+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

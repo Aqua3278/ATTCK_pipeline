@@ -1,0 +1,90 @@
+{
+  "technique_id": "T1012",
+  "technique_name": "Query Registry",
+  "card_tier": "base",
+  "official_description": "Adversaries may interact with the Windows Registry to gather information about the system, configuration, and installed software.\n\nThe Registry contains a significant amount of information about the operating system, configuration, software, and security.(Citation: Wikipedia Windows Registry) Information can easily be queried using the [Reg](https://attack.mitre.org/software/S0075) utility, though other means to access the Registry exist. Some of the information may help adversaries to further their operation within a network. Adversaries may use the information from [Query Registry](https://attack.mitre.org/techniques/T1012) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
+  "core_behavior": "Adversaries may interact with the Windows Registry to gather information about the system, configuration, and installed software.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1012 (Query Registry)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may interact with the Windows Registry to gather information about the system, configuration, and installed software.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may interact with the Windows Registry to gather information about the system, configuration, and installed software.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1012 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能与 Windows 注册表交互，以收集系统、配置和已安装软件的信息。这些信息可能用于推动其在网络中的行动，并帮助塑造后续行为。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "与 Windows 注册表交互",
+        "source_quote": "interact with the Windows Registry"
+      },
+      {
+        "value": "收集信息",
+        "source_quote": "gather information"
+      },
+      {
+        "value": "查询信息",
+        "source_quote": "Information can easily be queried"
+      }
+    ],
+    "objects": [
+      {
+        "value": "Windows 注册表",
+        "source_quote": "the Windows Registry"
+      },
+      {
+        "value": "系统、配置和已安装软件的信息",
+        "source_quote": "information about the system, configuration, and installed software"
+      },
+      {
+        "value": "操作系统、配置、软件和安全方面的信息",
+        "source_quote": "information about the operating system, configuration, software, and security"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "推动其在网络中的行动",
+        "source_quote": "help adversaries to further their operation within a network"
+      },
+      {
+        "value": "塑造后续行为",
+        "source_quote": "to shape follow-on behaviors"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:20:26.390350+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

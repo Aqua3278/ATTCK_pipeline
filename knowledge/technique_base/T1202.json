@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1202",
+  "technique_name": "Indirect Command Execution",
+  "card_tier": "base",
+  "official_description": "Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters. Various Windows utilities may be used to execute commands, possibly without invoking [cmd](https://attack.mitre.org/software/S0106). For example, [Forfiles](https://attack.mitre.org/software/S0193), the Program Compatibility Assistant (`pcalua.exe`), components of the Windows Subsystem for Linux (WSL), `Scriptrunner.exe`, as well as other utilities may invoke the execution of programs and commands from a [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059), Run window, or via scripts.(Citation: VectorSec ForFiles Aug 2017)(Citation: Evi1cg Forfiles Nov 2017)(Citation: Secure Team - Scriptrunner.exe)(Citation: SS64)(Citation: Bleeping Computer - Scriptrunner.exe) Adversaries may also abuse the `ssh.exe` binary to execute malicious commands via the `ProxyCommand` and `LocalCommand` options, which can be invoked via the `-o` flag or by modifying the SSH config file.(Citation: Threat Actor Targets the Manufacturing industry with Lumma Stealer and Amadey Bot)\n\nAdversaries may abuse these features for [Stealth](https://attack.mitre.org/tactics/TA0005), specifically to perform arbitrary execution while subverting detections and/or mitigation controls (such as Group Policy) that limit/prevent the usage of [cmd](https://attack.mitre.org/software/S0106) or file extensions more commonly associated with malicious payloads.",
+  "core_behavior": "Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1202 (Indirect Command Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1202 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可滥用允许执行命令的实用程序，绕过限制命令行解释器使用的安全限制；也可利用这些功能执行任意操作，同时规避检测或缓解控制。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "滥用允许执行命令的实用程序",
+        "source_quote": "abuse utilities that allow for command execution"
+      },
+      {
+        "value": "执行命令",
+        "source_quote": "execute commands"
+      },
+      {
+        "value": "调用程序和命令的执行",
+        "source_quote": "invoke the execution of programs and commands"
+      },
+      {
+        "value": "通过 ssh.exe 执行恶意命令",
+        "source_quote": "abuse the `ssh.exe` binary to execute malicious commands"
+      },
+      {
+        "value": "修改 SSH 配置文件",
+        "source_quote": "by modifying the SSH config file"
+      }
+    ],
+    "objects": [
+      {
+        "value": "实用程序",
+        "source_quote": "utilities that allow for command execution"
+      },
+      {
+        "value": "程序和命令",
+        "source_quote": "programs and commands"
+      },
+      {
+        "value": "ssh.exe 二进制文件",
+        "source_quote": "the `ssh.exe` binary"
+      },
+      {
+        "value": "SSH 配置文件",
+        "source_quote": "the SSH config file"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "绕过限制命令行解释器使用的安全限制",
+        "source_quote": "to bypass security restrictions that limit the use of command-line interpreters"
+      },
+      {
+        "value": "执行任意操作，同时规避检测和/或缓解控制",
+        "source_quote": "to perform arbitrary execution while subverting detections and/or mitigation controls"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:54:03.049503+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

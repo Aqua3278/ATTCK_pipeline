@@ -1,0 +1,130 @@
+{
+  "technique_id": "T1665",
+  "technique_name": "Hide Infrastructure",
+  "card_tier": "base",
+  "official_description": "Adversaries may manipulate network traffic in order to hide and evade detection of their C2 infrastructure. This can be accomplished by identifying and filtering traffic from defensive tools,(Citation: TA571) masking malicious domains to obfuscate the true destination from both automated scanning tools and security researchers,(Citation: Schema-abuse)(Citation: Facad1ng)(Citation: Browser-updates) and otherwise hiding malicious artifacts to delay discovery and prolong the effectiveness of adversary infrastructure that could otherwise be identified, blocked, or taken down entirely.\n\nC2 networks may include the use of [Proxy](https://attack.mitre.org/techniques/T1090) or VPNs to disguise IP addresses, which can allow adversaries to blend in with normal network traffic and bypass conditional access policies or anti-abuse protections. For example, an adversary may use a virtual private cloud to spoof their IP address to closer align with a victim's IP address ranges. This may also bypass security measures relying on geolocation of the source IP address.(Citation: sysdig)(Citation: Orange Residential Proxies)\n\nAdversaries may also attempt to filter network traffic in order to evade defensive tools in numerous ways, including blocking/redirecting common incident responder or security appliance user agents.(Citation: mod_rewrite)(Citation: SocGholish-update) Filtering traffic based on IP and geo-fencing may also avoid automated sandboxing or researcher activity (i.e., [Virtualization/Sandbox Evasion](https://attack.mitre.org/techniques/T1497)).(Citation: TA571)(Citation: mod_rewrite)\n\nHiding C2 infrastructure may also be supported by [Resource Development](https://attack.mitre.org/tactics/TA0042) activities such as [Acquire Infrastructure](https://attack.mitre.org/techniques/T1583) and [Compromise Infrastructure](https://attack.mitre.org/techniques/T1584). For example, using widely trusted hosting services or domains such as prominent URL shortening providers or marketing services for C2 networks may enable adversaries to present benign content that later redirects victims to malicious web pages or infrastructure once specific conditions are met.(Citation: StarBlizzard)(Citation: QR-cofense)",
+  "core_behavior": "Adversaries may manipulate network traffic in order to hide and evade detection of their C2 infrastructure.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1665 (Hide Infrastructure)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may manipulate network traffic in order to hide and evade detection of their C2 infrastructure.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may manipulate network traffic in order to hide and evade detection of their C2 infrastructure.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1665 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对网络流量进行操纵，以隐藏 C2 基础设施并逃避检测。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "操纵网络流量",
+        "source_quote": "manipulate network traffic"
+      },
+      {
+        "value": "识别并过滤来自防御工具的流量",
+        "source_quote": "identifying and filtering traffic from defensive tools"
+      },
+      {
+        "value": "掩盖恶意域名",
+        "source_quote": "masking malicious domains"
+      },
+      {
+        "value": "隐藏恶意制品",
+        "source_quote": "hiding malicious artifacts"
+      },
+      {
+        "value": "使用代理或 VPN 掩饰 IP 地址",
+        "source_quote": "use of [Proxy](https://attack.mitre.org/techniques/T1090) or VPNs to disguise IP addresses"
+      },
+      {
+        "value": "阻止或重定向常见事件响应人员或安全设备的用户代理",
+        "source_quote": "blocking/redirecting common incident responder or security appliance user agents"
+      },
+      {
+        "value": "基于 IP 和地理围栏过滤流量",
+        "source_quote": "Filtering traffic based on IP and geo-fencing"
+      }
+    ],
+    "objects": [
+      {
+        "value": "网络流量",
+        "source_quote": "network traffic"
+      },
+      {
+        "value": "C2 基础设施",
+        "source_quote": "C2 infrastructure"
+      },
+      {
+        "value": "来自防御工具的流量",
+        "source_quote": "traffic from defensive tools"
+      },
+      {
+        "value": "恶意域名",
+        "source_quote": "malicious domains"
+      },
+      {
+        "value": "恶意制品",
+        "source_quote": "malicious artifacts"
+      },
+      {
+        "value": "IP 地址",
+        "source_quote": "IP addresses"
+      },
+      {
+        "value": "用户代理",
+        "source_quote": "user agents"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "隐藏并逃避对 C2 基础设施的检测",
+        "source_quote": "in order to hide and evade detection of their C2 infrastructure"
+      },
+      {
+        "value": "延迟发现并延长对手基础设施的有效性",
+        "source_quote": "to delay discovery and prolong the effectiveness of adversary infrastructure"
+      },
+      {
+        "value": "绕过条件访问策略或反滥用保护",
+        "source_quote": "bypass conditional access policies or anti-abuse protections"
+      },
+      {
+        "value": "避免自动化沙箱或研究人员活动",
+        "source_quote": "may also avoid automated sandboxing or researcher activity"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:31:59.576621+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

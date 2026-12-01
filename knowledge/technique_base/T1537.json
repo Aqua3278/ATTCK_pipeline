@@ -1,0 +1,111 @@
+{
+  "technique_id": "T1537",
+  "technique_name": "Transfer Data to Cloud Account",
+  "card_tier": "base",
+  "official_description": "Adversaries may exfiltrate data by transferring the data, including through sharing/syncing and creating backups of cloud environments, to another cloud account they control on the same service.\n\nA defender who is monitoring for large transfers to outside the cloud environment through normal file transfers or over command and control channels may not be watching for data transfers to another account within the same cloud provider. Such transfers may utilize existing cloud provider APIs and the internal address space of the cloud provider to blend into normal traffic or avoid data transfers over external network interfaces.(Citation: TLDRSec AWS Attacks)\n\nAdversaries may also use cloud-native mechanisms to share victim data with adversary-controlled cloud accounts, such as creating anonymous file sharing links or, in Azure, a shared access signature (SAS) URI.(Citation: Microsoft Azure Storage Shared Access Signature)\n\nIncidents have been observed where adversaries have created backups of cloud instances and transferred them to separate accounts.(Citation: DOJ GRU Indictment Jul 2018) ",
+  "core_behavior": "Adversaries may exfiltrate data by transferring the data, including through sharing/syncing and creating backups of cloud environments, to another cloud account they control on the same service.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1537 (Transfer Data to Cloud Account)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may exfiltrate data by transferring the data, including through sharing/syncing and creating backups of cloud environments, to another cloud account they control on the same service.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may exfiltrate data by transferring the data, including through sharing/syncing and creating backups of cloud environments, to another cloud account they control on the same service.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1537 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "攻击者可通过分享、同步或创建云环境备份，将数据转移到其控制的同一服务上的另一云账户以外传。他们也可利用云原生机制，将受害者数据共享给其控制的云账户。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "外传数据",
+        "source_quote": "exfiltrate data"
+      },
+      {
+        "value": "转移数据",
+        "source_quote": "transferring the data"
+      },
+      {
+        "value": "分享/同步",
+        "source_quote": "sharing/syncing"
+      },
+      {
+        "value": "创建云环境备份",
+        "source_quote": "creating backups of cloud environments"
+      },
+      {
+        "value": "使用云原生机制分享受害者数据",
+        "source_quote": "use cloud-native mechanisms to share victim data"
+      },
+      {
+        "value": "创建匿名文件共享链接",
+        "source_quote": "creating anonymous file sharing links"
+      }
+    ],
+    "objects": [
+      {
+        "value": "数据",
+        "source_quote": "the data"
+      },
+      {
+        "value": "云环境",
+        "source_quote": "cloud environments"
+      },
+      {
+        "value": "其控制的同一服务上的另一云账户",
+        "source_quote": "another cloud account they control on the same service"
+      },
+      {
+        "value": "受害者数据",
+        "source_quote": "victim data"
+      },
+      {
+        "value": "受攻击者控制的云账户",
+        "source_quote": "adversary-controlled cloud accounts"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "外传数据",
+        "source_quote": "exfiltrate data"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "数据被转移到攻击者控制的同一服务上的另一云账户",
+      "source_quote": "to another cloud account they control on the same service"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:06:58.313619+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

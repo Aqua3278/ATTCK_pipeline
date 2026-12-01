@@ -1,0 +1,115 @@
+{
+  "technique_id": "T1175",
+  "technique_name": "Component Object Model and Distributed COM",
+  "card_tier": "base",
+  "official_description": "**This technique has been deprecated. Please use [Distributed Component Object Model](https://attack.mitre.org/techniques/T1021/003) and [Component Object Model](https://attack.mitre.org/techniques/T1559/001).**\n\nAdversaries may use the Windows Component Object Model (COM) and Distributed Component Object Model (DCOM) for local code execution or to execute on remote systems as part of lateral movement. \n\nCOM is a component of the native Windows application programming interface (API) that enables interaction between software objects, or executable code that implements one or more interfaces.(Citation: Fireeye Hunting COM June 2019) Through COM, a client object can call methods of server objects, which are typically Dynamic Link Libraries (DLL) or executables (EXE).(Citation: Microsoft COM) DCOM is transparent middleware that extends the functionality of Component Object Model (COM) (Citation: Microsoft COM) beyond a local computer using remote procedure call (RPC) technology.(Citation: Fireeye Hunting COM June 2019)\n\nPermissions to interact with local and remote server COM objects are specified by access control lists (ACL) in the Registry. (Citation: Microsoft COM ACL)(Citation: Microsoft Process Wide Com Keys)(Citation: Microsoft System Wide Com Keys) By default, only Administrators may remotely activate and launch COM objects through DCOM.\n\nAdversaries may abuse COM for local command and/or payload execution. Various COM interfaces are exposed that can be abused to invoke arbitrary execution via a variety of programming languages such as C, C++, Java, and VBScript.(Citation: Microsoft COM) Specific COM objects also exists to directly perform functions beyond code execution, such as creating a [Scheduled Task/Job](https://attack.mitre.org/techniques/T1053), fileless download/execution, and other adversary behaviors such as Privilege Escalation and Persistence.(Citation: Fireeye Hunting COM June 2019)(Citation: ProjectZero File Write EoP Apr 2018)\n\nAdversaries may use DCOM for lateral movement. Through DCOM, adversaries operating in the context of an appropriately privileged user can remotely obtain arbitrary and even direct shellcode execution through Office applications (Citation: Enigma Outlook DCOM Lateral Movement Nov 2017) as well as other Windows objects that contain insecure methods.(Citation: Enigma MMC20 COM Jan 2017)(Citation: Enigma DCOM Lateral Movement Jan 2017) DCOM can also execute macros in existing documents (Citation: Enigma Excel DCOM Sept 2017) and may also invoke [Dynamic Data Exchange](https://attack.mitre.org/techniques/T1173) (DDE) execution directly through a COM created instance of a Microsoft Office application (Citation: Cyberreason DCOM DDE Lateral Movement Nov 2017), bypassing the need for a malicious document.",
+  "core_behavior": "**This technique has been deprecated. Please use Distributed Component Object Model and Component Object Model.** Adversaries may use the Windows Component Object Model (COM) and Distributed Component Object Model (DCOM) for local code execution or to execute on remote systems as part of lateral movement.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1175 (Component Object Model and Distributed COM)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "**This technique has been deprecated. Please use Distributed Component Object Model and Component Object Model.** Adversaries may use the Windows Component Object Model (COM) and Distributed Component Object Model (DCOM) for local code execution or to execute on remote systems as part of lateral movement.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "**This technique has been deprecated. Please use Distributed Component Object Model and Component Object Model.** Adversaries may use the Windows Component Object Model (COM) and Distributed Component Object Model (DCOM) for local code execution or to execute on remote systems as part of lateral movement.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1175 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能利用 COM 在本地执行代码，或利用 DCOM 在远程系统上执行操作以进行横向移动。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "使用 COM 和 DCOM",
+        "source_quote": "Adversaries may use the Windows Component Object Model (COM) and Distributed Component Object Model (DCOM)"
+      },
+      {
+        "value": "滥用 COM 执行本地命令和/或载荷",
+        "source_quote": "Adversaries may abuse COM for local command and/or payload execution."
+      },
+      {
+        "value": "通过 DCOM 远程获取执行能力",
+        "source_quote": "Through DCOM, adversaries operating in the context of an appropriately privileged user can remotely obtain arbitrary and even direct shellcode execution"
+      },
+      {
+        "value": "通过 DCOM 执行宏",
+        "source_quote": "DCOM can also execute macros in existing documents"
+      },
+      {
+        "value": "通过 COM 创建的 Microsoft Office 应用程序实例直接调用 DDE 执行",
+        "source_quote": "may also invoke [Dynamic Data Exchange](https://attack.mitre.org/techniques/T1173) (DDE) execution directly through a COM created instance of a Microsoft Office application"
+      }
+    ],
+    "objects": [
+      {
+        "value": "Windows Component Object Model (COM) 和 Distributed Component Object Model (DCOM)",
+        "source_quote": "the Windows Component Object Model (COM) and Distributed Component Object Model (DCOM)"
+      },
+      {
+        "value": "本地命令和/或载荷",
+        "source_quote": "local command and/or payload"
+      },
+      {
+        "value": "Office applications",
+        "source_quote": "Office applications"
+      },
+      {
+        "value": "existing documents",
+        "source_quote": "existing documents"
+      },
+      {
+        "value": "Microsoft Office application",
+        "source_quote": "a Microsoft Office application"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "本地代码执行",
+        "source_quote": "for local code execution"
+      },
+      {
+        "value": "在远程系统上执行以进行横向移动",
+        "source_quote": "to execute on remote systems as part of lateral movement"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "通过 DCOM 远程获取执行能力的描述限定于以适当特权用户上下文运行的对手。",
+      "source_quote": "adversaries operating in the context of an appropriately privileged user can remotely obtain arbitrary and even direct shellcode execution"
+    },
+    {
+      "value": "默认情况下，只有管理员可以通过 DCOM 远程激活和启动 COM 对象。",
+      "source_quote": "By default, only Administrators may remotely activate and launch COM objects through DCOM."
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:50:36.067218+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "technique_id": "T1547",
+  "technique_name": "Boot or Logon Autostart Execution",
+  "card_tier": "base",
+  "official_description": "Adversaries may configure system settings to automatically execute a program during system boot or logon to maintain persistence or gain higher-level privileges on compromised systems. Operating systems may have mechanisms for automatically running a program on system boot or account logon.(Citation: Microsoft Run Key)(Citation: MSDN Authentication Packages)(Citation: Microsoft TimeProvider)(Citation: Cylance Reg Persistence Sept 2013)(Citation: Linux Kernel Programming) These mechanisms may include automatically executing programs that are placed in specially designated directories or are referenced by repositories that store configuration information, such as the Windows Registry. An adversary may achieve the same goal by modifying or extending features of the kernel.\n\nSince some boot or logon autostart programs run with higher privileges, an adversary may leverage these to elevate privileges.",
+  "core_behavior": "Adversaries may configure system settings to automatically execute a program during system boot or logon to maintain persistence or gain higher-level privileges on compromised systems.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1547 (Boot or Logon Autostart Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may configure system settings to automatically execute a program during system boot or logon to maintain persistence or gain higher-level privileges on compromised systems.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may configure system settings to automatically execute a program during system boot or logon to maintain persistence or gain higher-level privileges on compromised systems.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1547 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "配置系统设置",
+        "source_quote": "configure system settings"
+      },
+      {
+        "value": "自动执行程序",
+        "source_quote": "automatically execute a program"
+      },
+      {
+        "value": "修改或扩展内核功能",
+        "source_quote": "modifying or extending features of the kernel"
+      },
+      {
+        "value": "利用以更高权限运行的启动或登录自动执行程序",
+        "source_quote": "leverage these to elevate privileges"
+      }
+    ],
+    "objects": [
+      {
+        "value": "系统设置",
+        "source_quote": "system settings"
+      },
+      {
+        "value": "程序",
+        "source_quote": "a program"
+      },
+      {
+        "value": "特别指定的目录",
+        "source_quote": "specially designated directories"
+      },
+      {
+        "value": "存储配置信息的仓库",
+        "source_quote": "repositories that store configuration information"
+      },
+      {
+        "value": "内核功能",
+        "source_quote": "features of the kernel"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "维持持久性或获取更高权限",
+        "source_quote": "to maintain persistence or gain higher-level privileges"
+      },
+      {
+        "value": "提升权限",
+        "source_quote": "to elevate privileges"
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "程序在系统启动或账户登录时自动执行",
+      "source_quote": "during system boot or logon"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:08:43.401317+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

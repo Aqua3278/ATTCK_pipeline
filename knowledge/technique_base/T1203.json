@@ -1,0 +1,90 @@
+{
+  "technique_id": "T1203",
+  "technique_name": "Exploitation for Client Execution",
+  "card_tier": "base",
+  "official_description": "Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior. Adversaries can take advantage of certain vulnerabilities through targeted exploitation for the purpose of arbitrary code execution. Oftentimes the most valuable exploits to an offensive toolkit are those that can be used to obtain code execution on a remote system because they can be used to gain access to that system. Users will expect to see files related to the applications they commonly used to do work, so they are a useful target for exploit research and development because of their high utility.\n\nSeveral types exist:\n\n### Browser-based Exploitation\n\nWeb browsers are a common target through [Drive-by Compromise](https://attack.mitre.org/techniques/T1189) and [Spearphishing Link](https://attack.mitre.org/techniques/T1566/002). Endpoint systems may be compromised through normal web browsing or from certain users being targeted by links in spearphishing emails to adversary controlled sites used to exploit the web browser. These often do not require an action by the user for the exploit to be executed.\n\n### Office Applications\n\nCommon office and productivity applications such as Microsoft Office are also targeted through [Phishing](https://attack.mitre.org/techniques/T1566). Malicious files will be transmitted directly as attachments or through links to download them. These require the user to open the document or file for the exploit to run.\n\n### Common Third-party Applications\n\nOther applications that are commonly seen or are part of the software deployed in a target network may also be used for exploitation. Applications such as Adobe Reader and Flash, which are common in enterprise environments, have been routinely targeted by adversaries attempting to gain access to systems. Depending on the software and nature of the vulnerability, some may be exploited in the browser or require the user to open a file. For instance, some Flash exploits have been delivered as objects within Microsoft Office documents.",
+  "core_behavior": "Adversaries may exploit software vulnerabilities in client applications to execute code.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1203 (Exploitation for Client Execution)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may exploit software vulnerabilities in client applications to execute code.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may exploit software vulnerabilities in client applications to execute code.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1203 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能利用客户端应用程序中的软件漏洞来执行代码。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "利用软件漏洞",
+        "source_quote": "exploit software vulnerabilities"
+      },
+      {
+        "value": "执行代码",
+        "source_quote": "execute code"
+      },
+      {
+        "value": "利用某些漏洞",
+        "source_quote": "take advantage of certain vulnerabilities"
+      }
+    ],
+    "objects": [
+      {
+        "value": "客户端应用程序",
+        "source_quote": "client applications"
+      },
+      {
+        "value": "软件漏洞",
+        "source_quote": "software vulnerabilities"
+      },
+      {
+        "value": "代码",
+        "source_quote": "code"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "实现任意代码执行",
+        "source_quote": "for the purpose of arbitrary code execution"
+      },
+      {
+        "value": "获得对该系统的访问权限",
+        "source_quote": "gain access to that system"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:54:19.189334+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

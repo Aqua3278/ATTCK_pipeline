@@ -1,0 +1,94 @@
+{
+  "technique_id": "T1558",
+  "technique_name": "Steal or Forge Kerberos Tickets",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to subvert Kerberos authentication by stealing or forging Kerberos tickets to enable [Pass the Ticket](https://attack.mitre.org/techniques/T1550/003). Kerberos is an authentication protocol widely used in modern Windows domain environments. In Kerberos environments, referred to as “realms”, there are three basic participants: client, service, and Key Distribution Center (KDC).(Citation: ADSecurity Kerberos Ring Decoder) Clients request access to a service and through the exchange of Kerberos tickets, originating from KDC, they are granted access after having successfully authenticated. The KDC is responsible for both authentication and ticket granting.  Adversaries may attempt to abuse Kerberos by stealing tickets or forging tickets to enable unauthorized access.\n\nOn Windows, the built-in <code>klist</code> utility can be used to list and analyze cached Kerberos tickets.(Citation: Microsoft Klist)\n",
+  "core_behavior": "Adversaries may attempt to subvert Kerberos authentication by stealing or forging Kerberos tickets to enable Pass the Ticket.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1558 (Steal or Forge Kerberos Tickets)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to subvert Kerberos authentication by stealing or forging Kerberos tickets to enable Pass the Ticket.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to subvert Kerberos authentication by stealing or forging Kerberos tickets to enable Pass the Ticket.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1558 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能通过窃取或伪造 Kerberos 票据，试图破坏 Kerberos 身份验证，以实现 Pass the Ticket。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "窃取 Kerberos 票据",
+        "source_quote": "stealing tickets"
+      },
+      {
+        "value": "伪造 Kerberos 票据",
+        "source_quote": "forging tickets"
+      },
+      {
+        "value": "列出缓存的 Kerberos 票据",
+        "source_quote": "list and analyze cached Kerberos tickets"
+      },
+      {
+        "value": "分析缓存的 Kerberos 票据",
+        "source_quote": "list and analyze cached Kerberos tickets"
+      }
+    ],
+    "objects": [
+      {
+        "value": "Kerberos 身份验证",
+        "source_quote": "Kerberos authentication"
+      },
+      {
+        "value": "Kerberos 票据",
+        "source_quote": "Kerberos tickets"
+      },
+      {
+        "value": "缓存的 Kerberos 票据",
+        "source_quote": "cached Kerberos tickets"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "实现 Pass the Ticket",
+        "source_quote": "to enable [Pass the Ticket](https://attack.mitre.org/techniques/T1550/003)"
+      },
+      {
+        "value": "获得未经授权的访问",
+        "source_quote": "to enable unauthorized access"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:11:23.222226+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

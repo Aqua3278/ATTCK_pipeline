@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1197",
+  "technique_name": "BITS Jobs",
+  "card_tier": "base",
+  "official_description": "Adversaries may abuse BITS jobs to persistently execute code and perform various background tasks. Windows Background Intelligent Transfer Service (BITS) is a low-bandwidth, asynchronous file transfer mechanism exposed through [Component Object Model](https://attack.mitre.org/techniques/T1559/001) (COM).(Citation: Microsoft COM)(Citation: Microsoft BITS) BITS is commonly used by updaters, messengers, and other applications preferred to operate in the background (using available idle bandwidth) without interrupting other networked applications. File transfer tasks are implemented as BITS jobs, which contain a queue of one or more file operations.\n\nThe interface to create and manage BITS jobs is accessible through [PowerShell](https://attack.mitre.org/techniques/T1059/001) and the [BITSAdmin](https://attack.mitre.org/software/S0190) tool.(Citation: Microsoft BITS)(Citation: Microsoft BITSAdmin)\n\nAdversaries may abuse BITS to download (e.g. [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)), execute, and even clean up after running malicious code (e.g. [Indicator Removal](https://attack.mitre.org/techniques/T1070)). BITS tasks are self-contained in the BITS job database, without new files or registry modifications, and often permitted by host firewalls.(Citation: CTU BITS Malware June 2016)(Citation: Mondok Windows PiggyBack BITS May 2007)(Citation: Symantec BITS May 2007) BITS enabled execution may also enable persistence by creating long-standing jobs (the default maximum lifetime is 90 days and extendable) or invoking an arbitrary program when a job completes or errors (including after system reboots).(Citation: PaloAlto UBoatRAT Nov 2017)(Citation: CTU BITS Malware June 2016)\n\nBITS upload functionalities can also be used to perform [Exfiltration Over Alternative Protocol](https://attack.mitre.org/techniques/T1048).(Citation: CTU BITS Malware June 2016)",
+  "core_behavior": "Adversaries may abuse BITS jobs to persistently execute code and perform various background tasks.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1197 (BITS Jobs)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may abuse BITS jobs to persistently execute code and perform various background tasks.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may abuse BITS jobs to persistently execute code and perform various background tasks.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1197 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能滥用 BITS 作业，以持续执行代码并执行各种后台任务。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "下载代码",
+        "source_quote": "download"
+      },
+      {
+        "value": "执行代码",
+        "source_quote": "execute"
+      },
+      {
+        "value": "清理运行恶意代码后的痕迹",
+        "source_quote": "clean up after running malicious code"
+      },
+      {
+        "value": "创建长期存在的作业",
+        "source_quote": "creating long-standing jobs"
+      },
+      {
+        "value": "在作业完成或发生错误时调用任意程序",
+        "source_quote": "invoking an arbitrary program when a job completes or errors"
+      },
+      {
+        "value": "使用 BITS 上传功能",
+        "source_quote": "BITS upload functionalities"
+      }
+    ],
+    "objects": [
+      {
+        "value": "BITS jobs",
+        "source_quote": "BITS jobs"
+      },
+      {
+        "value": "malicious code",
+        "source_quote": "malicious code"
+      },
+      {
+        "value": "an arbitrary program",
+        "source_quote": "an arbitrary program"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "持续执行代码并执行各种后台任务",
+        "source_quote": "persistently execute code and perform various background tasks"
+      },
+      {
+        "value": "进行替代协议外泄",
+        "source_quote": "perform [Exfiltration Over Alternative Protocol](https://attack.mitre.org/techniques/T1048)"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T13:52:35.865094+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "technique_id": "T1666",
+  "technique_name": "Modify Cloud Resource Hierarchy",
+  "card_tier": "base",
+  "official_description": "Adversaries may attempt to modify hierarchical structures in infrastructure-as-a-service (IaaS) environments in order to evade defenses.  \n\nIaaS environments often group resources into a hierarchy, enabling improved resource management and application of policies to relevant groups. Hierarchical structures differ among cloud providers. For example, in AWS environments, multiple accounts can be grouped under a single organization, while in Azure environments, multiple subscriptions can be grouped under a single management group.(Citation: AWS Organizations)(Citation: Microsoft Azure Resources)\n\nAdversaries may add, delete, or otherwise modify resource groups within an IaaS hierarchy. For example, in Azure environments, an adversary who has gained access to a Global Administrator account may create new subscriptions in which to deploy resources. They may also engage in subscription hijacking by transferring an existing pay-as-you-go subscription from a victim tenant to an adversary-controlled tenant. This will allow the adversary to use the victim’s compute resources without generating logs on the victim tenant.(Citation: Microsoft Peach Sandstorm 2023)(Citation: Microsoft Subscription Hijacking 2022)\n\nIn AWS environments, adversaries with appropriate permissions in a given account may call the `LeaveOrganization` API, causing the account to be severed from the AWS Organization to which it was tied and removing any Service Control Policies, guardrails, or restrictions imposed upon it by its former Organization. Alternatively, adversaries may call the `CreateAccount` API in order to create a new account within an AWS Organization. This account will use the same payment methods registered to the payment account but may not be subject to existing detections or Service Control Policies.(Citation: AWS re Inforce Trust Mod)",
+  "core_behavior": "Adversaries may attempt to modify hierarchical structures in infrastructure-as-a-service (IaaS) environments in order to evade defenses.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1666 (Modify Cloud Resource Hierarchy)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may attempt to modify hierarchical structures in infrastructure-as-a-service (IaaS) environments in order to evade defenses.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may attempt to modify hierarchical structures in infrastructure-as-a-service (IaaS) environments in order to evade defenses.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1666 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对手可能修改 IaaS 环境中的层级结构以规避防御，包括添加、删除或以其他方式修改层级中的资源组。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "modify hierarchical structures",
+        "source_quote": "modify hierarchical structures"
+      },
+      {
+        "value": "add, delete, or otherwise modify resource groups",
+        "source_quote": "add, delete, or otherwise modify resource groups"
+      },
+      {
+        "value": "create new subscriptions",
+        "source_quote": "create new subscriptions"
+      },
+      {
+        "value": "transfer an existing pay-as-you-go subscription from a victim tenant to an adversary-controlled tenant",
+        "source_quote": "transferring an existing pay-as-you-go subscription from a victim tenant to an adversary-controlled tenant"
+      },
+      {
+        "value": "call the `LeaveOrganization` API",
+        "source_quote": "call the `LeaveOrganization` API"
+      },
+      {
+        "value": "call the `CreateAccount` API",
+        "source_quote": "call the `CreateAccount` API"
+      },
+      {
+        "value": "create a new account within an AWS Organization",
+        "source_quote": "create a new account within an AWS Organization"
+      }
+    ],
+    "objects": [
+      {
+        "value": "hierarchical structures in infrastructure-as-a-service (IaaS) environments",
+        "source_quote": "hierarchical structures in infrastructure-as-a-service (IaaS) environments"
+      },
+      {
+        "value": "resource groups within an IaaS hierarchy",
+        "source_quote": "resource groups within an IaaS hierarchy"
+      },
+      {
+        "value": "an existing pay-as-you-go subscription",
+        "source_quote": "an existing pay-as-you-go subscription"
+      },
+      {
+        "value": "the AWS Organization to which it was tied",
+        "source_quote": "the AWS Organization to which it was tied"
+      },
+      {
+        "value": "a new account within an AWS Organization",
+        "source_quote": "a new account within an AWS Organization"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "evade defenses",
+        "source_quote": "in order to evade defenses"
+      },
+      {
+        "value": "use the victim’s compute resources without generating logs on the victim tenant",
+        "source_quote": "This will allow the adversary to use the victim’s compute resources without generating logs on the victim tenant."
+      }
+    ]
+  },
+  "definition_constraints": [
+    {
+      "value": "层级结构位于基础设施即服务（IaaS）环境中。",
+      "source_quote": "hierarchical structures in infrastructure-as-a-service (IaaS) environments"
+    }
+  ],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:32:17.338543+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}

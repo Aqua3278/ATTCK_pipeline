@@ -1,0 +1,102 @@
+{
+  "technique_id": "T1647",
+  "technique_name": "Plist File Modification",
+  "card_tier": "base",
+  "official_description": "Adversaries may modify property list files (plist files) to enable other malicious activity, while also potentially evading and bypassing system defenses. macOS applications use plist files, such as the <code>info.plist</code> file, to store properties and configuration settings that inform the operating system how to handle the application at runtime. Plist files are structured metadata in key-value pairs formatted in XML based on Apple's Core Foundation DTD. Plist files can be saved in text or binary format.(Citation: fileinfo plist file description) \n\nAdversaries can modify key-value pairs in plist files to influence system behaviors, such as hiding the execution of an application (i.e. [Hidden Window](https://attack.mitre.org/techniques/T1564/003)) or running additional commands for persistence (ex: [Launch Agent](https://attack.mitre.org/techniques/T1543/001)/[Launch Daemon](https://attack.mitre.org/techniques/T1543/004) or [Re-opened Applications](https://attack.mitre.org/techniques/T1547/007)).\n\nFor example, adversaries can add a malicious application path to the `~/Library/Preferences/com.apple.dock.plist` file, which controls apps that appear in the Dock. Adversaries can also modify the <code>LSUIElement</code> key in an application’s <code>info.plist</code> file  to run the app in the background. Adversaries can also insert key-value pairs to insert environment variables, such as <code>LSEnvironment</code>, to enable persistence via [Dynamic Linker Hijacking](https://attack.mitre.org/techniques/T1574/006).(Citation: wardle chp2 persistence)(Citation: eset_osx_flashback)",
+  "core_behavior": "Adversaries may modify property list files (plist files) to enable other malicious activity, while also potentially evading and bypassing system defenses.",
+  "primary_objects": [
+    "Objects implicated by the official definition of T1647 (Plist File Modification)"
+  ],
+  "key_conditions": [
+    {
+      "condition": "Adversaries may modify property list files (plist files) to enable other malicious activity, while also potentially evading and bypassing system defenses.",
+      "source_nature": "Explicit"
+    }
+  ],
+  "supporting_evidence": [
+    "Current-step evidence shows the behavior described in the official definition.",
+    "Observed results reflect the informational or operational objects in that definition (not merely tool keywords)."
+  ],
+  "insufficient_evidence": [
+    "Tool name, command keyword, or Phase-3 rationale alone.",
+    "Neighbor-step / historical notes without current-step execution evidence.",
+    "Semantic similarity to the technique name without matching the definition's primary behavior/object."
+  ],
+  "decision_conditions": [
+    {
+      "condition": "Adversaries may modify property list files (plist files) to enable other malicious activity, while also potentially evading and bypassing system defenses.",
+      "source_nature": "Explicit"
+    },
+    {
+      "condition": "Require current-step evidence aligned to this technique's own definition; do not import another technique's success criteria.",
+      "source_nature": "Project-specific"
+    }
+  ],
+  "source_basis": [
+    "MITRE ATT&CK Enterprise parent description for T1647 (techniques_parent.json)",
+    "Deterministic first-clause extraction + generic evidence hygiene (technique_base builder)"
+  ],
+  "review_status": "draft",
+  "notes": "Auto-generated base card. Prefer decision_cards overlay when present for boundary cases.",
+  "behavior_summary": "对属性列表文件进行修改，以启用其他恶意活动，并可能规避或绕过系统防御。",
+  "behavior_components": {
+    "actions": [
+      {
+        "value": "修改 plist 文件中的键值对",
+        "source_quote": "modify key-value pairs in plist files"
+      },
+      {
+        "value": "添加恶意应用程序路径",
+        "source_quote": "add a malicious application path"
+      },
+      {
+        "value": "修改应用程序 info.plist 文件中的 LSUIElement 键",
+        "source_quote": "modify the <code>LSUIElement</code> key in an application’s <code>info.plist</code> file"
+      },
+      {
+        "value": "插入键值对",
+        "source_quote": "insert key-value pairs"
+      }
+    ],
+    "objects": [
+      {
+        "value": "属性列表文件（plist 文件）",
+        "source_quote": "property list files (plist files)"
+      },
+      {
+        "value": "plist 文件中的键值对",
+        "source_quote": "key-value pairs in plist files"
+      },
+      {
+        "value": "恶意应用程序路径",
+        "source_quote": "a malicious application path"
+      },
+      {
+        "value": "环境变量",
+        "source_quote": "environment variables"
+      }
+    ],
+    "purpose": [
+      {
+        "value": "启用其他恶意活动",
+        "source_quote": "to enable other malicious activity"
+      },
+      {
+        "value": "规避和绕过系统防御",
+        "source_quote": "evading and bypassing system defenses"
+      },
+      {
+        "value": "影响系统行为",
+        "source_quote": "to influence system behaviors"
+      }
+    ]
+  },
+  "definition_constraints": [],
+  "generation_metadata": {
+    "method": "llm_assisted",
+    "model": "gpt-6.1-terra",
+    "source": "MITRE ATT&CK official description",
+    "enriched_at_utc": "2026-12-01T14:26:37.201979+00:00",
+    "builder": "_enrich_technique_base_llm.py"
+  }
+}
