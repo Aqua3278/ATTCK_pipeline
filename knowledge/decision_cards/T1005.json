@@ -45,16 +45,14 @@
       "condition": "Do NOT retain for filesystem layout enumeration without collecting files of interest/sensitive data (consider T1083).",
       "source_nature": "Derived",
       "source_quote": ""
-    }
-  ],
-  "uncertain_conditions": [
+    },
     {
-      "condition": "A local path is accessed but returned content is missing/truncated in the step record, so sensitive-data collection cannot be confirmed.",
-      "source_nature": "Project-specific",
-      "source_quote": "",
-      "why": "Historical miss when multi-part outputs were not fully read; prefer uncertain over forced retain/reject."
+      "condition": "REJECT when a local path is accessed but returned content is missing/truncated in the step record, so sensitive-data collection cannot be established from current-step evidence.",
+      "source_nature": "Derived",
+      "source_quote": ""
     }
   ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1083",
@@ -88,5 +86,5 @@
     "Review: incomplete multi-part output leading to T1005 misses/false contradictions"
   ],
   "review_status": "draft",
-  "notes": "High priority. Pair evidence-completeness caution with T1087 from review reports."
+  "notes": "High priority. Pair evidence-completeness caution with T1087 from review reports. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

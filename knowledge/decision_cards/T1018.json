@@ -51,7 +51,7 @@
       "source_quote": ""
     },
     {
-      "condition": "Do NOT retain when name resolution/ping of a candidate peer fails and no remote-system list is obtained.",
+      "condition": "Do NOT reject solely because name resolution/ping of a candidate peer fails. Retain a remote-system discovery attempt when the step clearly probes for other systems; reject only when no remote-system discovery attempt (or attributable remote identifiers) is established.",
       "source_nature": "Project-specific",
       "source_quote": ""
     },
@@ -64,16 +64,14 @@
       "condition": "Do NOT retain for interface/route/address dumps of a single system without listing other systems (consider T1016).",
       "source_nature": "Derived",
       "source_quote": ""
-    }
-  ],
-  "uncertain_conditions": [
+    },
     {
-      "condition": "Partial host-file or cache content mixes localhost with ambiguous names, and it is unclear whether remote systems were discovered.",
+      "condition": "REJECT when host-file/cache content mixes localhost with ambiguous names and current-step evidence does not establish a remote-system listing attempt with attributable remote identifiers.",
       "source_nature": "Derived",
-      "source_quote": "",
-      "why": "Presence of host-file reading alone does not prove a remote-system listing."
+      "source_quote": ""
     }
   ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1016",
@@ -119,5 +117,5 @@
     "Pairwise distinctions with T1016/T1046/T1083"
   ],
   "review_status": "draft",
-  "notes": "Highest priority. Historical false retains: Agent /etc/hosts and failed getent/ping treated as remote-system discovery."
+  "notes": "Highest priority. Historical false retains: Agent /etc/hosts and failed getent/ping treated as remote-system discovery. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

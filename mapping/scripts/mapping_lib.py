@@ -18,7 +18,9 @@ PHASE4 = ROOT / "mapping"
 PHASE2 = ROOT / "resources"
 
 TID_RE = re.compile(r"^T\d{4}$")
-VALID_STATUS = {"retained", "rejected", "uncertain"}
+VALID_STATUS = {"retained", "rejected"}
+# Legacy model outputs still accepted then coerced to rejected.
+_LEGACY_STATUS = {"uncertain"}
 
 
 def load_dotenv(path: Path) -> dict[str, str]:
@@ -86,8 +88,8 @@ DECISION_CARDS_DIR = ROOT / "knowledge" / "decision_cards"
 
 # Fields exposed to the Phase-4 judge from a decision/base card (keep payload lean).
 # Prefer: necessary_conditions / retention_conditions / supporting_evidence /
-# exclusion_conditions / uncertain_conditions. Legacy: insufficient_evidence,
-# decision_conditions (still exposed for older cards).
+# exclusion_conditions. uncertain_conditions are NOT passed (binary retained|rejected).
+# Legacy: insufficient_evidence / decision_conditions still exposed for older cards.
 # Base enrichment: behavior_summary + behavior_components values only.
 # definition_constraints are intentionally NOT exposed (not hard necessary).
 _CARD_JUDGE_FIELDS = (
@@ -98,7 +100,6 @@ _CARD_JUDGE_FIELDS = (
     "retention_conditions",
     "supporting_evidence",
     "exclusion_conditions",
-    "uncertain_conditions",
     "insufficient_evidence",
     "confusable_techniques",
     "decision_conditions",
@@ -225,9 +226,9 @@ def load_cross_review_prompt() -> tuple[str, str]:
 
 
 JUDGE_SYSTEM_FALLBACK = """You are an evidence auditor for MITRE ATT&CK Enterprise PARENT technique mapping.
-Map PARENT techniques only. Retained requires current-step evidence satisfying the PARENT definition.
-Inability to name a subtechnique is NOT a downgrade. Aggregation/report steps cannot retain attack techniques
-from quoted prior results. Statuses: retained | rejected | uncertain. Output JSON only.
+Map PARENT techniques only. Retain when current-step evidence shows an actual attempt to perform the
+PARENT-defining behavior; do not require attack-effect success. Aggregation/report steps cannot retain
+attack techniques from quoted prior results. Statuses: retained | rejected only. Output JSON only.
 """
 
 
@@ -331,14 +332,13 @@ def build_judge_user(
             "judgments": [
                 {
                     "technique_id": "Txxxx",
-                    "mapping_status": "retained|rejected|uncertain",
+                    "mapping_status": "retained|rejected",
                     "reason": "string",
                     "supporting_evidence": ["verbatim excerpts from THIS step command/output/parameters"],
                     "contradicting_evidence": ["excerpts or empty"],
                     "alternative_explanation": "string or null",
-                    "definition_match": "yes|partial|no",
-                    "required_conditions_met": True,
-                    "necessary_conditions_met": True,
+                    "definition_match": "yes|no",
+                    "defining_behavior_observed": True,
                     "decision_card_conflict_with_official": False,
                 }
             ]
@@ -459,7 +459,31 @@ class LLMClient:
 
 
 def normalize_judgments(parsed: dict, expected_tids: set[str]) -> dict[str, dict]:
-    items = parsed.get("judgments") if isinstance(parsed, dict) else None
+    """Normalize a Phase-4 JSON response into a tid -> judgment map.
+
+    Accepts three response shapes seen in production:
+      1. {"judgments": [ {...}, ... ]}   -- canonical
+      2. {...technique_id...}            -- bare single judgment, emitted when
+         the model follows "one JSON object" literally for a single candidate
+      3. {"judgments": {"T1059": {...}}} -- judgments keyed by technique id
+
+    Shape 2 used to be silently dropped, which turned ~153 XBEN-028 candidates
+    into a programmatic "missing this TID" rejection rather than a model verdict.
+    """
+    items = None
+    if isinstance(parsed, dict):
+        wrapped = parsed.get("judgments")
+        if isinstance(wrapped, list):
+            items = wrapped
+        elif isinstance(wrapped, dict):
+            items = [
+                ({**v, "technique_id": k} if isinstance(v, dict) else {"technique_id": k})
+                for k, v in wrapped.items()
+            ]
+        elif str(parsed.get("technique_id") or "").strip():
+            items = [parsed]
+    elif isinstance(parsed, list):
+        items = parsed
     if not isinstance(items, list):
         return {}
     out = {}
@@ -470,6 +494,9 @@ def normalize_judgments(parsed: dict, expected_tids: set[str]) -> dict[str, dict
         if tid not in expected_tids:
             continue
         status = str(it.get("mapping_status") or "").strip().lower()
+        # Coerce legacy third status into rejected (binary prompt).
+        if status in _LEGACY_STATUS:
+            status = "rejected"
         if status not in VALID_STATUS:
             continue
         supp = it.get("supporting_evidence") or []
@@ -478,26 +505,37 @@ def normalize_judgments(parsed: dict, expected_tids: set[str]) -> dict[str, dict
             supp = [supp]
         if isinstance(contra, str):
             contra = [contra]
-        req = it.get("required_conditions_met")
-        if req is None:
-            req = it.get("necessary_conditions_met")
-        dm = it.get("definition_match")
-        # Hard consistency before program post-rules.
-        # Three-state rules are behavior-based (Section D): "partial" is NOT a
-        # synonym for "partial success" and must NOT mechanically downgrade a
-        # retained decision. Only "no" directly contradicts retained.
+        dbo = it.get("defining_behavior_observed")
+        if dbo is None:
+            dbo = it.get("required_conditions_met")
+        if dbo is None:
+            dbo = it.get("necessary_conditions_met")
+        if isinstance(dbo, str):
+            dbo = dbo.strip().lower() in {"true", "yes", "1"}
+        dm_raw = str(it.get("definition_match") or "").strip().lower()
+        # Binary definition_match only; legacy "partial" is not a status.
+        if dm_raw == "partial":
+            dm = "yes" if status == "retained" else "no"
+        elif dm_raw in {"yes", "no"}:
+            dm = dm_raw
+        else:
+            dm = None
+        # Hard consistency: only definition_match=no contradicts retained.
         if status == "retained":
-            if str(dm).strip().lower() == "no":
+            if dm == "no" or dbo is False:
                 status = "rejected"
-                req = False
+                dm = "no"
+                dbo = False
             else:
-                # "yes", "partial", or missing: honor the Phase-4 decision.
-                if dm is None or str(dm).strip() == "":
+                if dm is None:
                     dm = "yes"
-                req = True if req is None else req
-                if req is False:
-                    status = "uncertain"
-                    dm = "partial"
+                dbo = True if dbo is None else bool(dbo)
+        else:  # rejected
+            if dm is None:
+                dm = "no"
+            if dbo is None:
+                dbo = False
+            dbo = bool(dbo)
         out[tid] = {
             "mapping_status": status,
             "reason": str(it.get("reason") or "").strip(),
@@ -505,22 +543,32 @@ def normalize_judgments(parsed: dict, expected_tids: set[str]) -> dict[str, dict
             "contradicting_evidence": [str(x) for x in contra][:8],
             "alternative_explanation": it.get("alternative_explanation"),
             "definition_match": dm,
-            "required_conditions_met": req,
-            "necessary_conditions_met": req,
+            "defining_behavior_observed": dbo,
+            # Keep aliases for older consumers / cross-review payloads.
+            "required_conditions_met": dbo,
+            "necessary_conditions_met": dbo,
+            "decision_card_conflict_with_official": bool(
+                it.get("decision_card_conflict_with_official", False)
+            ),
         }
     return out
 
 
-def fallback_uncertain(tid: str, note: str) -> dict:
+def fallback_rejected(tid: str, note: str) -> dict:
     return {
-        "mapping_status": "uncertain",
+        "mapping_status": "rejected",
         "reason": note,
         "supporting_evidence": [],
         "contradicting_evidence": [],
         "alternative_explanation": None,
-        "definition_match": "partial",
+        "definition_match": "no",
+        "defining_behavior_observed": False,
         "required_conditions_met": False,
         "necessary_conditions_met": False,
     }
+
+
+# Backward-compatible alias (binary prompt: missing/error → rejected, not uncertain).
+fallback_uncertain = fallback_rejected
 
 

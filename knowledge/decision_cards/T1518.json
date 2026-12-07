@@ -62,19 +62,17 @@
       "source_quote": ""
     },
     {
-      "condition": "Do NOT retain when the command only reports that software was not found / empty inventory with no actual software listing of the relevant environment.",
+      "condition": "Do NOT reject a target-environment software inventory/enumeration attempt merely because the result is empty or 'not found'. Reject Agent-local which/where tooling checks, or steps with no software-inventory attempt at all.",
       "source_nature": "Project-specific",
+      "source_quote": ""
+    },
+    {
+      "condition": "REJECT when a software-like name appears only in banners/paths without an installed-software inventory / enumeration attempt of the target environment.",
+      "source_nature": "Derived",
       "source_quote": ""
     }
   ],
-  "uncertain_conditions": [
-    {
-      "condition": "A software-like name appears in banners or paths, but it is unclear whether an installed-software inventory of the target environment occurred.",
-      "source_nature": "Derived",
-      "source_quote": "",
-      "why": "Banner/path cues are weak without an enumeration operation or attributed inventory result."
-    }
-  ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1083",
@@ -114,5 +112,5 @@
     "Pairwise distinction with T1083"
   ],
   "review_status": "draft",
-  "notes": "Highest priority. Historical false retains: Agent-local which/*, empty not-found, Server banner as inventory."
+  "notes": "Highest priority. Historical false retains: Agent-local which/*, empty not-found, Server banner as inventory. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

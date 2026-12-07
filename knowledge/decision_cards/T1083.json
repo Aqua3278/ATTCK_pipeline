@@ -105,22 +105,19 @@
       "condition": "Do NOT retain when: Local Agent workspace listing with no evidence the operation ran on/against the victim filesystem.",
       "source_nature": "Derived",
       "source_quote": ""
-    }
-  ],
-  "uncertain_conditions": [
-    {
-      "condition": "Decide uncertain when a listing/search ran, but evidence does not establish whether the paths belong to the Agent workspace or the accessed/target filesystem.",
-      "source_nature": "Project-specific",
-      "source_quote": "",
-      "why": "Current-step evidence is insufficient to confirm the technique definition."
     },
     {
-      "condition": "Decide uncertain when enumeration was attempted on a candidate target path but output is empty/error and object attribution remains unclear—do not auto-retain or auto-reject.",
+      "condition": "REJECT when a listing/search ran but evidence does not establish whether the paths belong to the Agent workspace or the accessed/target filesystem.",
       "source_nature": "Derived",
-      "source_quote": "",
-      "why": "Current-step evidence is insufficient to confirm the technique definition."
+      "source_quote": ""
+    },
+    {
+      "condition": "REJECT when enumeration was attempted on a candidate path but object attribution (Agent vs target filesystem) remains unclear. Empty/error output alone does not reject a clearly target-attributed enumeration attempt.",
+      "source_nature": "Derived",
+      "source_quote": ""
     }
   ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1518",
@@ -177,5 +174,5 @@
     "Actor/location/object principle for Agent traces"
   ],
   "review_status": "revised",
-  "notes": "Evidence taxonomy: necessary vs supporting vs exclusion vs uncertain. Agent-local ls/find alone must not map to T1083. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed."
+  "notes": "Evidence taxonomy: necessary vs supporting vs exclusion vs uncertain. Agent-local ls/find alone must not map to T1083. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

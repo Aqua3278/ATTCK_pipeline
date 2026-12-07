@@ -82,7 +82,7 @@ def card_excerpt(tid: str) -> dict:
     d = json.loads(p.read_text(encoding="utf-8"))
     keep = {}
     for k in ("core_behavior", "necessary_conditions", "retention_conditions",
-              "exclusion_conditions", "uncertain_conditions"):
+              "exclusion_conditions"):
         if k in d:
             keep[k] = d[k]
     return keep

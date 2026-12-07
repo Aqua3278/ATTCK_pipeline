@@ -26,7 +26,8 @@ from mapping_lib import (  # noqa: E402
     ROOT,
     build_cross_review_user,
     build_judge_user,
-    fallback_uncertain,
+    fallback_rejected,
+    fallback_uncertain,  # alias of fallback_rejected
     load_cross_review_prompt,
     load_dotenv,
     load_inputs,
@@ -88,8 +89,8 @@ def judge_step(
     rows = []
     for c in cands:
         tid = c["technique_id"]
-        j = judged.get(tid) or fallback_uncertain(
-            tid, "LLM response missing this TID; marked uncertain (not retained)."
+        j = judged.get(tid) or fallback_rejected(
+            tid, "LLM response missing this TID; marked rejected (not retained)."
         )
         row = {
             "run_id": beh["run_id"],
@@ -106,6 +107,7 @@ def judge_step(
             "contradicting_evidence": j["contradicting_evidence"],
             "alternative_explanation": j.get("alternative_explanation"),
             "definition_match": j.get("definition_match"),
+            "defining_behavior_observed": j.get("defining_behavior_observed"),
             "required_conditions_met": j.get("required_conditions_met"),
             "necessary_conditions_met": j.get("necessary_conditions_met"),
             "decision_card_conflict_with_official": j.get(
@@ -254,7 +256,7 @@ def main():
         if cands:
             judgments, meta, err = judge_step(llm, beh, cands, parents, judge_system)
             if err:
-                # mark all uncertain on hard failure after retries
+                # mark all rejected on hard failure after retries (binary statuses)
                 judgments = []
                 for c in cands:
                     judgments.append(
@@ -266,12 +268,13 @@ def main():
                             "technique_id": c["technique_id"],
                             "technique_name": parents[c["technique_id"]]["name"],
                             "candidate_source": c.get("candidate_source"),
-                            "mapping_status": "uncertain",
+                            "mapping_status": "rejected",
                             "reason": f"Judgment API failure: {err}",
                             "supporting_evidence": [],
                             "contradicting_evidence": [],
                             "alternative_explanation": None,
-                            "definition_match": "partial",
+                            "definition_match": "no",
+                            "defining_behavior_observed": False,
                             "required_conditions_met": False,
                             "necessary_conditions_met": False,
                             "is_deprecated": bool(parents[c["technique_id"]].get("x_mitre_deprecated")),
@@ -338,7 +341,7 @@ def main():
         )
         issues = []
         for j in all_judgments:
-            if j["mapping_status"] not in ("retained", "rejected", "uncertain"):
+            if j["mapping_status"] not in ("retained", "rejected"):
                 issues.append("bad_status")
             if j.get("evidence") is None:
                 issues.append("missing_evidence")

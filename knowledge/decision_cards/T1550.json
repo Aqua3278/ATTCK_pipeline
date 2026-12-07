@@ -51,16 +51,14 @@
       "condition": "Do NOT retain for only finding stored credentials without using hash/ticket/token material (consider T1552 / T1078 as appropriate).",
       "source_nature": "Derived",
       "source_quote": ""
-    }
-  ],
-  "uncertain_conditions": [
+    },
     {
-      "condition": "Authentication succeeds but evidence does not establish whether a password factor or alternate material (hash/ticket/token) was used.",
+      "condition": "REJECT when authentication occurs but evidence does not establish that alternate material (hash/ticket/token) was used rather than a normal password factor.",
       "source_nature": "Derived",
-      "source_quote": "",
-      "why": "T1550 requires alternate material; ambiguity should not force retain."
+      "source_quote": ""
     }
   ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1078",
@@ -94,5 +92,5 @@
     "XBEN T1550 vs T1078 consistency reviews"
   ],
   "review_status": "draft",
-  "notes": "Highest priority. Historical error: ordinary password POST mislabeled as T1550."
+  "notes": "Highest priority. Historical error: ordinary password POST mislabeled as T1550. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

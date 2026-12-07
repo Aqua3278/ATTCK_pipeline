@@ -10,23 +10,23 @@
   ],
   "necessary_conditions": [
     {
-      "condition": "Current-step behavior searches a compromised/accessed system to find and obtain insecurely stored credentials.",
+      "condition": "Current-step behavior searches a compromised/accessed system for insecurely stored credentials (seeking/finding them; successfully obtaining usable secrets is not required).",
       "source_nature": "Explicit",
       "source_quote": "Adversaries may search compromised systems to find and obtain insecurely stored credentials."
     }
   ],
   "retention_conditions": [
     {
-      "condition": "Retain when the step searches locations where credentials may be stored insecurely (plaintext files, OS/application repositories, specialized key/credential artifacts) and obtains or clearly seeks those credentials.",
+      "condition": "Retain when the step searches locations where credentials may be stored insecurely (plaintext files, OS/application repositories, specialized key/credential artifacts) and clearly seeks those credentials—even if none are found or returned.",
       "source_nature": "Explicit",
       "source_quote": "These credentials can be stored and/or misplaced in many locations on a system, including plaintext files (e.g. [Shell History](https://attack.mitre.org/techniques/T1552/003)), operating system or application-specific repositories (e.g. [Credentials in Registry](https://attack.mitre.org/techniques/T1552/002)),  or other specialized files/artifacts (e.g. [Private Keys](https://attack.mitre.org/techniques/T1552/004))."
     }
   ],
   "supporting_evidence": [
     {
-      "evidence": "Discovery of credentials in files/history/config stores on the accessed system.",
+      "evidence": "Search/read of credential stores (files/history/config/keys) on the accessed system, with or without successful credential recovery.",
       "source_nature": "Derived",
-      "why": "Matches searching for insecurely stored credentials."
+      "why": "Matches searching for insecurely stored credentials; success obtaining secrets is not required."
     }
   ],
   "exclusion_conditions": [
@@ -39,16 +39,14 @@
       "condition": "Do NOT retain for treating generic test credentials as victim identity information collection (consider not T1589); decide T1552 only if insecure storage/search on a compromised system is evidenced.",
       "source_nature": "Derived",
       "source_quote": ""
-    }
-  ],
-  "uncertain_conditions": [
+    },
     {
-      "condition": "Credential-like strings appear in page/source comments, but it is unclear whether this is insecure storage on a compromised system versus unrelated content.",
+      "condition": "REJECT when credential-like strings appear in page/source comments but it is unclear whether this is searching insecure storage on a compromised/accessed system versus unrelated content discovery.",
       "source_nature": "Derived",
-      "source_quote": "",
-      "why": "Boundary with content discovery; avoid forced retain without clear credential-store search/obtain semantics."
+      "source_quote": ""
     }
   ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1078",
@@ -82,5 +80,5 @@
     "Review: T1552 vs T1589 false technique swap"
   ],
   "review_status": "draft",
-  "notes": "High priority. Historical swap errors with T1589 on hard-coded test:test style strings."
+  "notes": "High priority. Historical swap errors with T1589 on hard-coded test:test style strings. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

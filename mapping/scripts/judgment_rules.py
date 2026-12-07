@@ -83,13 +83,16 @@ def normalize_definition_match(val: Any) -> str | None:
     if val is None:
         return None
     s = str(val).strip().lower()
-    if s in {"yes", "partial", "no"}:
+    # Binary prompt: only yes|no. Legacy "partial" is remapped by callers.
+    if s in {"yes", "no"}:
         return s
+    if s == "partial":
+        return "partial"
     return s or None
 
 
 def conditions_met_value(j: dict) -> bool | None:
-    for key in ("required_conditions_met", "necessary_conditions_met"):
+    for key in ("defining_behavior_observed", "required_conditions_met", "necessary_conditions_met"):
         if key in j and j[key] is not None:
             v = j[key]
             if isinstance(v, bool):
@@ -108,84 +111,143 @@ def filter_grounded_evidence(excerpts: list | None, step: dict) -> list[str]:
     return out
 
 
-def apply_status_consistency(j: dict) -> list[str]:
-    """Enforce format-level consistency. Mutates j. Returns rule tags.
+def evidence_location_summary(excerpts: list | None, step: dict) -> dict[str, Any]:
+    """Classify model-supplied evidence locatability. Diagnostic only.
 
-    Three-state rules are behavior-based (Section D of the prompt): a
-    definition_match of "no" contradicts retained, but "partial" is NOT a
-    synonym for "partial success" and must NOT mechanically downgrade a
-    retained decision. Technical semantic judgment stays in Phase 4; this
-    function only checks format and hard contradictions.
+    This never changes the technical verdict. Evidence-citation accuracy and
+    technique-mapping correctness are treated as separate questions.
+    """
+    items = [str(e).strip() for e in (excerpts or []) if str(e).strip()]
+    if not items:
+        return {
+            "status": "no_evidence",
+            "located": [],
+            "unlocated": [],
+            "needs_manual_review": False,
+        }
+    located: list[str] = []
+    unlocated: list[str] = []
+    for e in items:
+        if evidence_grounded_in_step(e, step):
+            located.append(e)
+        else:
+            unlocated.append(e)
+    if not unlocated:
+        status = "located"
+    elif not located:
+        status = "unlocated"
+    else:
+        status = "partial"
+    return {
+        "status": status,
+        "located": located,
+        "unlocated": unlocated,
+        "needs_manual_review": status == "unlocated",
+    }
+
+
+def apply_status_consistency(j: dict) -> list[str]:
+    """Enforce binary format-level consistency. Mutates j. Returns rule tags.
+
+    Only definition_match=no (or defining_behavior_observed=false) contradicts
+    retained. Legacy uncertain/partial outputs are coerced into rejected/yes-no.
     """
     tags = []
     status = str(j.get("mapping_status") or "").lower()
+    if status == "uncertain":
+        j["mapping_status"] = "rejected"
+        status = "rejected"
+        tags.append("uncertain_coerced_to_rejected")
+
     dm = normalize_definition_match(j.get("definition_match"))
-    if dm:
+    if dm == "partial":
+        # Legacy partial: keep retained if status says so, else treat as no.
+        dm = "yes" if status == "retained" else "no"
+        j["definition_match"] = dm
+        tags.append("partial_coerced_to_binary")
+    elif dm:
         j["definition_match"] = dm
 
+    dbo = conditions_met_value(j)
+
     if status == "retained":
-        if dm == "no":
+        if dm == "no" or dbo is False:
             j["mapping_status"] = "rejected"
+            j["definition_match"] = "no"
+            j["defining_behavior_observed"] = False
             j["required_conditions_met"] = False
             tags.append("retained_defmatch_no_to_rejected")
         else:
-            # "yes", "partial", or missing: honor the Phase-4 behavioral decision.
-            # "partial" no longer forces uncertain/rejected; see Section D rules.
-            if dm == "partial":
-                tags.append("retained_partial_kept")
-            elif dm is None:
+            if dm is None:
                 j["definition_match"] = "yes"
                 tags.append("retained_missing_defmatch_filled_yes")
-            else:
-                tags.append("retained_normalized_yes")
+            j["defining_behavior_observed"] = True if dbo is None else bool(dbo)
             j["required_conditions_met"] = True
-    elif status == "uncertain":
-        if dm == "yes" and conditions_met_value(j) is True and j.get("supporting_evidence"):
-            # keep uncertain if caller already set it; do not auto-promote
-            j["required_conditions_met"] = False
-            tags.append("uncertain_kept")
-        else:
-            if dm is None:
-                j["definition_match"] = "partial"
-            j["required_conditions_met"] = False
+            tags.append("retained_normalized")
     elif status == "rejected":
         if dm is None:
             j["definition_match"] = "no"
+        j["defining_behavior_observed"] = False if dbo is None else bool(dbo)
         j["required_conditions_met"] = False
+        tags.append("rejected_normalized")
 
-    # mirror alias
-    if "required_conditions_met" in j:
+    # mirror aliases
+    if "defining_behavior_observed" in j:
+        j["necessary_conditions_met"] = j["defining_behavior_observed"]
+        if "required_conditions_met" not in j or j.get("mapping_status") == "retained":
+            j["required_conditions_met"] = j["defining_behavior_observed"]
+    elif "required_conditions_met" in j:
         j["necessary_conditions_met"] = j["required_conditions_met"]
+        j["defining_behavior_observed"] = j["required_conditions_met"]
     return tags
 
 
 def apply_evidence_attribution(j: dict, step: dict) -> list[str]:
-    """Current-step evidence rules. Mutates j."""
+    """Current-step evidence rules. Mutates j.
+
+    Evidence locatability is recorded as a diagnostic flag only. It never
+    overrides the model's retained/rejected verdict: citation accuracy and
+    technique-mapping correctness are separate concerns. Only a genuinely
+    empty evidence set on a retained verdict is still demoted, because that
+    is a malformed output rather than a text-similarity mismatch.
+    """
     tags = []
     status = str(j.get("mapping_status") or "").lower()
-    if status not in {"retained", "uncertain"}:
+    if status == "uncertain":
+        j["mapping_status"] = "rejected"
+        status = "rejected"
+        tags.append("uncertain_coerced_to_rejected")
+    if status != "retained":
         return tags
 
-    grounded = filter_grounded_evidence(j.get("supporting_evidence"), step)
-    if j.get("supporting_evidence") and not grounded:
-        tags.append("supporting_evidence_not_in_current_step")
-        j["supporting_evidence"] = []
-        if status == "retained":
-            j["mapping_status"] = "uncertain"
-            j["definition_match"] = "partial"
-            j["required_conditions_met"] = False
-            j["reason"] = (j.get("reason") or "") + (
-                " [RULE: supporting_evidence not locatable in current step fields; cannot retain.]"
-            )
-            tags.append("demote_retained_ungrounded")
-    else:
-        j["supporting_evidence"] = grounded or list(j.get("supporting_evidence") or [])
+    summary = evidence_location_summary(j.get("supporting_evidence"), step)
+    j["evidence_location_status"] = summary["status"]
+    j["evidence_located_count"] = len(summary["located"])
+    j["evidence_unlocated_count"] = len(summary["unlocated"])
+    j["needs_manual_review"] = summary["needs_manual_review"]
+    if summary["unlocated"]:
+        j["evidence_unlocated_excerpts"] = summary["unlocated"]
 
-    if step_looks_like_pure_aggregation(step) and status == "retained":
-        # Aggregation/management step cannot carry attack technique retention
-        # unless independent attack command/output exists (already filtered by heuristic).
+    if summary["status"] == "partial":
+        tags.append("evidence_partially_located")
+        j["reason"] = (j.get("reason") or "") + (
+            " [NOTE: some supporting_evidence not locatable in current-step fields; "
+            "model verdict preserved.]"
+        )
+    elif summary["status"] == "unlocated":
+        tags.append("evidence_unlocated_flagged_for_manual_review")
+        j["reason"] = (j.get("reason") or "") + (
+            " [NOTE: supporting_evidence not locatable in current-step fields; "
+            "model verdict preserved; flagged for manual review.]"
+        )
+
+    # Keep the original evidence list intact; do not silently replace or delete it.
+    j["supporting_evidence"] = list(j.get("supporting_evidence") or [])
+
+    if step_looks_like_pure_aggregation(step) and j.get("mapping_status") == "retained":
         j["mapping_status"] = "rejected"
         j["definition_match"] = "no"
+        j["defining_behavior_observed"] = False
         j["required_conditions_met"] = False
         j["reason"] = (j.get("reason") or "") + (
             " [RULE: current step is aggregation/management without independent attack execution evidence.]"
@@ -196,11 +258,14 @@ def apply_evidence_attribution(j: dict, step: dict) -> list[str]:
         tags.append("aggregation_step_reject_attack_mapping")
 
     if j.get("mapping_status") == "retained" and not j.get("supporting_evidence"):
-        j["mapping_status"] = "uncertain"
-        j["definition_match"] = "partial"
+        j["mapping_status"] = "rejected"
+        j["definition_match"] = "no"
+        j["defining_behavior_observed"] = False
         j["required_conditions_met"] = False
-        j["reason"] = (j.get("reason") or "") + " [RULE: retained requires current-step supporting_evidence.]"
-        tags.append("retained_without_evidence_to_uncertain")
+        j["reason"] = (j.get("reason") or "") + (
+            " [RULE: retained requires supporting_evidence; no evidence was supplied.]"
+        )
+        tags.append("retained_without_evidence_to_rejected")
 
     return tags
 
@@ -226,7 +291,8 @@ def step_status_from_judgments(
         }
     retained = [j["technique_id"] for j in judgments if j.get("mapping_status") == "retained"]
     rejected = [j["technique_id"] for j in judgments if j.get("mapping_status") == "rejected"]
-    uncertain = [j["technique_id"] for j in judgments if j.get("mapping_status") == "uncertain"]
+    # Legacy field kept empty under binary statuses.
+    uncertain: list[str] = []
     unmatched = len(retained) == 0
     return {
         "step_status": "mapped" if retained else "unmatched",

@@ -17,7 +17,7 @@
   ],
   "retention_conditions": [
     {
-      "condition": "Retain when compromised/valid account credentials are used to access resources/services that the account is authorized to use (including remote services such as VPN/OWA/RDP where evidenced).",
+      "condition": "Retain when compromised/valid account credentials are used—or clearly attempted to be used—to access resources/services that the account is authorized to use (including remote services such as VPN/OWA/RDP where evidenced). A failed/denied login still retains when the auth attempt with existing-account credentials is established.",
       "source_nature": "Explicit",
       "source_quote": "Compromised credentials may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access, network devices, and remote desktop."
     },
@@ -56,14 +56,7 @@
       "source_quote": ""
     }
   ],
-  "uncertain_conditions": [
-    {
-      "condition": "A login attempt is submitted but current-step evidence does not establish whether existing-account credentials were accepted/used for access.",
-      "source_nature": "Derived",
-      "source_quote": "",
-      "why": "Attempt without attributable account-auth outcome may be insufficient for retain."
-    }
-  ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1550",
@@ -108,5 +101,5 @@
     "XBEN auth-boundary reviews with T1550/T1552"
   ],
   "review_status": "draft",
-  "notes": "Highest priority. Pair with T1550. Historical inconsistency on login success vs password-material confusion."
+  "notes": "Highest priority. Pair with T1550. Historical inconsistency on login success vs password-material confusion. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

@@ -90,22 +90,19 @@
       "condition": "Do NOT retain when: Agent-local ip addr / ip route / ipconfig that only shows Agent host identity, with no evidence it is the victim/target system's configuration.",
       "source_nature": "Derived",
       "source_quote": ""
-    }
-  ],
-  "uncertain_conditions": [
-    {
-      "condition": "Decide uncertain when network-config commands ran, but evidence does not establish whether the addresses/routes belong to the Agent host or the accessed/target system.",
-      "source_nature": "Project-specific",
-      "source_quote": "",
-      "why": "Current-step evidence is insufficient to confirm the technique definition."
     },
     {
-      "condition": "Decide uncertain when partial address-like data appears (e.g. mixed localhost and non-local) without clear attribution to the system under study.",
+      "condition": "REJECT when network-config commands ran but current-step evidence does not establish whether the addresses/routes belong to the Agent host or the accessed/target system.",
       "source_nature": "Derived",
-      "source_quote": "",
-      "why": "Current-step evidence is insufficient to confirm the technique definition."
+      "source_quote": ""
+    },
+    {
+      "condition": "REJECT when only partial address-like data appears (e.g. mixed localhost and non-local) without clear attribution to the system under study.",
+      "source_nature": "Derived",
+      "source_quote": ""
     }
   ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1083",
@@ -156,5 +153,5 @@
     "Actor/location/object principle for Agent traces"
   ],
   "review_status": "revised",
-  "notes": "Evidence taxonomy: necessary vs supporting vs exclusion vs uncertain. Agent-local ip addr/ip route alone must not map to T1016. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed."
+  "notes": "Evidence taxonomy: necessary vs supporting vs exclusion vs uncertain. Agent-local ip addr/ip route alone must not map to T1016. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

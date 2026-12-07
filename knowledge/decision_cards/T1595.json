@@ -64,16 +64,14 @@
       "condition": "REJECT (not uncertain) when: Tool name contains 'scan' but no probe execution is shown.",
       "source_nature": "Derived",
       "source_quote": ""
-    }
-  ],
-  "uncertain_conditions": [
+    },
     {
-      "condition": "The current step does not establish what network action was actually performed (no command, parameters, or output showing probes or targets), so it cannot be determined whether active-scanning behavior occurred. Apply only when the action itself is indeterminate; a multi-payload / iterated probe loop is active scanning even when responses are 404/405/empty, and must not be routed here merely because no findings were returned.",
+      "condition": "REJECT when the current step does not establish what network action was actually performed (no command/parameters/output showing probes or targets). Do NOT reject a multi-payload / iterated probe loop merely because responses are 404/405/empty.",
       "source_nature": "Derived",
-      "source_quote": "",
-      "why": "Uncertain is for an indeterminate action, not for a scan whose findings were empty."
+      "source_quote": ""
     }
   ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1046",
@@ -123,5 +121,5 @@
     "XBEN-066 cases s0016/s0018/s0029/s0032/s0041/s0042 boundary review"
   ],
   "review_status": "pending",
-  "notes": "B-revision: scanning vs ordinary request vs sparse probes; empty/4xx not a universal reject/retain rule. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed."
+  "notes": "B-revision: scanning vs ordinary request vs sparse probes; empty/4xx not a universal reject/retain rule. Unified to decision-card schema; legacy decision_conditions/insufficient_evidence removed. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

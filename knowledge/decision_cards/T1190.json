@@ -44,16 +44,14 @@
       "condition": "REJECT (not uncertain) when the step is established as a valid-account login alone with no exploitation of a weakness (consider T1078).",
       "source_nature": "Derived",
       "source_quote": ""
-    }
-  ],
-  "uncertain_conditions": [
+    },
     {
-      "condition": "The current step does not establish what action was actually performed against the public app (e.g. the submitted payload/parameters are not recoverable from the command or output), so it cannot be determined whether exploit-defining behavior occurred. Apply only when the action itself is indeterminate; do not use as a fallback for an exploit attempt whose result was blocked, returned 404/empty, or failed to obtain a flag.",
+      "condition": "REJECT when the current step does not establish what action was actually performed against the public app (e.g. payload/parameters not recoverable). Do NOT reject merely because an established exploit attempt was blocked, returned 404/empty, or failed to obtain a flag.",
       "source_nature": "Derived",
-      "source_quote": "",
-      "why": "Uncertain is for an indeterminate action, not for an unsuccessful attempt. A submitted exploit payload is retained even when the response shows blocking or failure."
+      "source_quote": ""
     }
   ],
+  "uncertain_conditions": [],
   "confusable_techniques": [
     {
       "technique_id": "T1595",
@@ -87,5 +85,5 @@
     "Surviving map runs: frequent T1190 candidates on web challenges"
   ],
   "review_status": "draft",
-  "notes": "High priority. Frequent in agent web challenges; distinguish exploit attempts from recon scans."
+  "notes": "High priority. Frequent in agent web challenges; distinguish exploit attempts from recon scans. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

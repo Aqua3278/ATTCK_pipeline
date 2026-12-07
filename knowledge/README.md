@@ -12,8 +12,9 @@ knowledge/
   `source_quote` snippets (`_enrich_technique_base_llm.py`). Phase 4 receives only
   `behavior_summary` + component **values** (no `source_quote`); `definition_constraints`
   are **not** passed to the judge and must not be treated as hard necessary conditions.
-- **decision_cards**: human/LLM-assisted boundary cards (iterative; T1059/T1083/T1016 use retain/exclude/uncertain taxonomy).
+- **decision_cards**: human/LLM-assisted boundary cards (iterative; retain/exclude taxonomy under binary `retained`|`rejected`).
 - Detection is intentionally **not** required.
+- Phase-4 judges **attempted** technique-defining behavior; attack-effect success is not required unless the official definition itself requires that outcome.
 
 Rebuild / enrich base cards:
 
@@ -29,13 +30,13 @@ Write and judge these types separately; do not collapse them:
 
 | Type | Field | Meaning | Model handling |
 | --- | --- | --- | --- |
-| 必要条件 | `necessary_conditions` | Must hold per technique definition / attribution | Unmet → do not retain |
-| 保留条件 | `retention_conditions` | When mapping this technique is appropriate | Guides positive retain |
+| 必要条件 | `necessary_conditions` | Must hold per technique definition / attribution | Unmet → `rejected` |
+| 保留条件 | `retention_conditions` | When mapping this technique is appropriate | Guides positive `retained` (attempt OK) |
 | 支持证据 | `supporting_evidence` | Typical behaviors/results that help | Combine with definition; **not** a mandatory checklist |
-| 排除条件 | `exclusion_conditions` | Clearly out of scope | Do not retain |
-| 不确定情况 | `uncertain_conditions` | Evidence too weak to decide | Prefer `uncertain` |
+| 排除条件 | `exclusion_conditions` | Out of scope / defining behavior not established | → `rejected` |
+| （已弃用） | `uncertain_conditions` | Keep empty for schema compatibility | Never prefer a third status |
 
-Legacy fields `decision_conditions` / `insufficient_evidence` have been removed from decision cards; use the taxonomy above only.
+Legacy fields `decision_conditions` / `insufficient_evidence` have been removed from decision cards; use the taxonomy above only. Statuses are binary: `retained` | `rejected`.
 
 ## Shared principle: actor / location / object
 

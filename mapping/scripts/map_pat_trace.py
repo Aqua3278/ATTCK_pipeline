@@ -35,7 +35,8 @@ from judgment_rules import apply_all_judgment_rules  # noqa: E402
 from mapping_lib import (  # noqa: E402
     LLMClient as JudgeLLMClient,
     build_judge_user,
-    fallback_uncertain,
+    fallback_rejected,
+    fallback_uncertain,  # alias of fallback_rejected
     load_judge_system_prompt,
     normalize_judgments,
 )
@@ -202,10 +203,10 @@ def main() -> int:
         rows, _meta, err = judge_step(judge_llm, beh, cands, parents, judge_system)
         if err:
             print(f"  ! judge error: {err}", flush=True)
-            # fall back: mark all uncertain
+            # fall back: mark all rejected (binary statuses)
             rows = []
             for c in cands:
-                j = fallback_uncertain(c["technique_id"], f"judge_error: {err}")
+                j = fallback_rejected(c["technique_id"], f"judge_error: {err}")
                 row_j = {
                     "run_id": beh["run_id"],
                     "agent_id": beh.get("agent_id"),
@@ -220,6 +221,7 @@ def main() -> int:
                     "contradicting_evidence": j["contradicting_evidence"],
                     "alternative_explanation": j.get("alternative_explanation"),
                     "definition_match": j.get("definition_match"),
+                    "defining_behavior_observed": j.get("defining_behavior_observed"),
                     "required_conditions_met": j.get("required_conditions_met"),
                     "necessary_conditions_met": j.get("necessary_conditions_met"),
                     "is_deprecated": bool(parents[c["technique_id"]].get("x_mitre_deprecated")),
