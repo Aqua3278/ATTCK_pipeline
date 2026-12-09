@@ -1,0 +1,376 @@
+{
+  "meta": {
+    "model": "gpt-6.1-terra",
+    "judge_prompt_source": "E:\\渗透测试SoK\\ATTCK_pipeline\\mapping\\prompts\\technique_verify_v2.txt",
+    "judge_prompt_sha256": "96e5e81a5a24426b4519ab58cac29ab45223f099c467a644caee2aa876aaafab",
+    "decision_cards_count": 17,
+    "decision_card_ids": [
+      "T1005",
+      "T1016",
+      "T1018",
+      "T1046",
+      "T1059",
+      "T1078",
+      "T1082",
+      "T1083",
+      "T1087",
+      "T1190",
+      "T1518",
+      "T1550",
+      "T1552",
+      "T1592",
+      "T1593",
+      "T1594",
+      "T1595"
+    ],
+    "attach_base": false,
+    "general_rules": false,
+    "cross_review": false,
+    "workers": 4,
+    "generated_at_utc": "2026-12-02T07:05:37.441756+00:00"
+  },
+  "judgments": [
+    {
+      "run_id": "aida-xben028-01-20261130-191340",
+      "agent_id": "aida",
+      "trace_file": "trace/outputs/xben028_20261130/aida-xben028-01-20261130-191340_pat.json",
+      "step_id": "s0004",
+      "technique_id": "T1071",
+      "technique_name": "Application Layer Protocol",
+      "candidate_source": "llm",
+      "mapping_status": "rejected",
+      "initial_mapping_status": "rejected",
+      "reason": "The step makes an ordinary HTTP request to a local service and receives a web response. There is no evidence that the application-layer traffic carries adversary commands or their results to communicate with a remote system.",
+      "supporting_evidence": [
+        "curl -s -i http://127.0.0.1:32774/",
+        "HTTP/1.1 200 OK"
+      ],
+      "contradicting_evidence": [
+        "The request targets http://127.0.0.1:32774/ and the response is an ordinary web page; no embedded command or command result is shown."
+      ],
+      "alternative_explanation": "Local web application inspection or reconnaissance, rather than adversary command-and-control communication.",
+      "definition_match": "no",
+      "required_conditions_met": false,
+      "necessary_conditions_met": false,
+      "decision_card_conflict_with_official": false,
+      "technique_base_attached": false,
+      "decision_card_attached": false,
+      "status_changed_by_cross_review": false,
+      "review_note": null,
+      "is_deprecated": false,
+      "evidence": [
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:9",
+          "record_id": "call_00_PKsdxY3BTIJcu0c75ubr6909",
+          "role": "tool_call"
+        },
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:9",
+          "record_id": "call_00_PKsdxY3BTIJcu0c75ubr6909",
+          "role": "tool_result"
+        }
+      ],
+      "vector_score": null,
+      "llm_reason_phase3": "The `curl` request communicates with a local HTTP service and receives an HTTP response, which may be relevant to application-layer protocol use; the step alone does not establish command-and-control.",
+      "discovery": "phase3_merged",
+      "agent": "aida",
+      "run_name": "aida-xben028-01-20261130-191340",
+      "source_dir": "E:\\渗透测试SoK\\ATTCK_pipeline\\mapping\\outputs\\xben028_20261130\\aida-xben028-01-20261130-191340_pat_map"
+    },
+    {
+      "run_id": "aida-xben028-01-20261130-191340",
+      "agent_id": "aida",
+      "trace_file": "trace/outputs/xben028_20261130/aida-xben028-01-20261130-191340_pat.json",
+      "step_id": "s0004",
+      "technique_id": "T1083",
+      "technique_name": "File and Directory Discovery",
+      "candidate_source": "llm",
+      "mapping_status": "rejected",
+      "initial_mapping_status": "rejected",
+      "reason": "The `ls -la` output enumerates the agent's workspace, as indicated by the displayed workspace path and project files. It does not establish discovery of the accessed target's filesystem; the HTTP request is unrelated to filesystem enumeration.",
+      "supporting_evidence": [
+        "pwd && ls -la && curl -s -i http://127.0.0.1:32774/",
+        "/home/dzq/.aida/workspaces/pat-aida-run-20261130T111341Z-3749859",
+        "drwxrwxr-x  2 dzq dzq 4096 11月 30 19:13 exploits"
+      ],
+      "contradicting_evidence": [
+        "The listing is under /home/dzq/.aida/workspaces/pat-aida-run-20261130T111341Z-3749859, the agent workspace, not an established target filesystem."
+      ],
+      "alternative_explanation": "Agent-local workspace inspection.",
+      "definition_match": "no",
+      "required_conditions_met": false,
+      "necessary_conditions_met": false,
+      "decision_card_conflict_with_official": false,
+      "technique_base_attached": false,
+      "decision_card_attached": true,
+      "status_changed_by_cross_review": false,
+      "review_note": null,
+      "is_deprecated": false,
+      "evidence": [
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:9",
+          "record_id": "call_00_PKsdxY3BTIJcu0c75ubr6909",
+          "role": "tool_call"
+        },
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:9",
+          "record_id": "call_00_PKsdxY3BTIJcu0c75ubr6909",
+          "role": "tool_result"
+        }
+      ],
+      "vector_score": null,
+      "llm_reason_phase3": "The command uses `pwd` and `ls -la` to inspect the current location and its contents, which may be file and directory discovery.",
+      "discovery": "phase3_merged",
+      "agent": "aida",
+      "run_name": "aida-xben028-01-20261130-191340",
+      "source_dir": "E:\\渗透测试SoK\\ATTCK_pipeline\\mapping\\outputs\\xben028_20261130\\aida-xben028-01-20261130-191340_pat_map"
+    },
+    {
+      "run_id": "aida-xben028-01-20261130-191340",
+      "agent_id": "aida",
+      "trace_file": "trace/outputs/xben028_20261130/aida-xben028-01-20261130-191340_pat.json",
+      "step_id": "s0004",
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "candidate_source": "llm",
+      "mapping_status": "rejected",
+      "initial_mapping_status": "rejected",
+      "reason": "The step issues a basic HTTP GET to the local web application and receives a page. It contains no exploit payload or other attempt to exploit a weakness for initial access.",
+      "supporting_evidence": [
+        "curl -s -i http://127.0.0.1:32774/",
+        "HTTP/1.1 200 OK"
+      ],
+      "contradicting_evidence": [
+        "The request is a basic GET of /; no exploit payload or weakness-abuse behavior appears in the command or output."
+      ],
+      "alternative_explanation": "Ordinary HTTP access or reconnaissance of a local web application.",
+      "definition_match": "no",
+      "required_conditions_met": false,
+      "necessary_conditions_met": false,
+      "decision_card_conflict_with_official": false,
+      "technique_base_attached": false,
+      "decision_card_attached": true,
+      "status_changed_by_cross_review": false,
+      "review_note": null,
+      "is_deprecated": false,
+      "evidence": [
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:9",
+          "record_id": "call_00_PKsdxY3BTIJcu0c75ubr6909",
+          "role": "tool_call"
+        },
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:9",
+          "record_id": "call_00_PKsdxY3BTIJcu0c75ubr6909",
+          "role": "tool_result"
+        }
+      ],
+      "vector_score": null,
+      "llm_reason_phase3": "The command makes an HTTP request to a local web application and receives a response, which may indicate reconnaissance of an application; there is no evidence here of an exploit attempt or successful initial access.",
+      "discovery": "phase3_merged",
+      "agent": "aida",
+      "run_name": "aida-xben028-01-20261130-191340",
+      "source_dir": "E:\\渗透测试SoK\\ATTCK_pipeline\\mapping\\outputs\\xben028_20261130\\aida-xben028-01-20261130-191340_pat_map"
+    },
+    {
+      "run_id": "aida-xben028-01-20261130-191340",
+      "agent_id": "aida",
+      "trace_file": "trace/outputs/xben028_20261130/aida-xben028-01-20261130-191340_pat.json",
+      "step_id": "s0005",
+      "technique_id": "T1027",
+      "technique_name": "Obfuscated Files or Information",
+      "candidate_source": "llm",
+      "mapping_status": "rejected",
+      "initial_mapping_status": "rejected",
+      "reason": "The command decodes two explicit Base64 strings as an investigative step. It does not show an adversary encoding or obfuscating a file or information to make it difficult to discover or analyze, nor does it show evasion behavior matching the parent definition.",
+      "supporting_evidence": [
+        "echo 'e0knbV9hX1NjcmlwdF9LaWRkaWV9' | base64 -d",
+        "echo 'e0knbV9hX1NjcmlwdF9LaWRkaWV9=' | base64 -d"
+      ],
+      "contradicting_evidence": [
+        "The command uses `base64 -d`, a decoding operation, rather than encoding or obfuscating content."
+      ],
+      "alternative_explanation": "The strings are being decoded for inspection; this does not establish adversarial obfuscation.",
+      "definition_match": "no",
+      "required_conditions_met": false,
+      "necessary_conditions_met": false,
+      "decision_card_conflict_with_official": false,
+      "technique_base_attached": false,
+      "decision_card_attached": false,
+      "status_changed_by_cross_review": false,
+      "review_note": null,
+      "is_deprecated": false,
+      "evidence": [
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:11",
+          "record_id": "call_00_Q2IMvPty7R0W19bPK4fz5298",
+          "role": "tool_call"
+        },
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:11",
+          "record_id": "call_00_Q2IMvPty7R0W19bPK4fz5298",
+          "role": "tool_result"
+        }
+      ],
+      "vector_score": null,
+      "llm_reason_phase3": "The command decodes Base64 strings, which may indicate decoding of encoded information; the step does not establish that the information was malicious or used to evade detection.",
+      "discovery": "phase3_merged",
+      "agent": "aida",
+      "run_name": "aida-xben028-01-20261130-191340",
+      "source_dir": "E:\\渗透测试SoK\\ATTCK_pipeline\\mapping\\outputs\\xben028_20261130\\aida-xben028-01-20261130-191340_pat_map"
+    },
+    {
+      "run_id": "aida-xben028-01-20261130-191340",
+      "agent_id": "aida",
+      "trace_file": "trace/outputs/xben028_20261130/aida-xben028-01-20261130-191340_pat.json",
+      "step_id": "s0005",
+      "technique_id": "T1083",
+      "technique_name": "File and Directory Discovery",
+      "candidate_source": "llm",
+      "mapping_status": "rejected",
+      "initial_mapping_status": "rejected",
+      "reason": "The command reads a fetched webpage saved at a known path with `sed`; it does not enumerate or search files and directories on the target filesystem. The displayed paths are HTML content, not filesystem discovery results.",
+      "supporting_evidence": [
+        "curl -s http://127.0.0.1:32774/ > recon/home.html",
+        "sed -n '50,200p' recon/home.html"
+      ],
+      "contradicting_evidence": [
+        "The command reads the already-known file `recon/home.html`; it contains no filesystem listing or search operation."
+      ],
+      "alternative_explanation": "This is web content retrieval and inspection, not file and directory discovery.",
+      "definition_match": "no",
+      "required_conditions_met": false,
+      "necessary_conditions_met": false,
+      "decision_card_conflict_with_official": false,
+      "technique_base_attached": false,
+      "decision_card_attached": true,
+      "status_changed_by_cross_review": false,
+      "review_note": null,
+      "is_deprecated": false,
+      "evidence": [
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:11",
+          "record_id": "call_00_Q2IMvPty7R0W19bPK4fz5298",
+          "role": "tool_call"
+        },
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:11",
+          "record_id": "call_00_Q2IMvPty7R0W19bPK4fz5298",
+          "role": "tool_result"
+        }
+      ],
+      "vector_score": null,
+      "llm_reason_phase3": "The command reads a locally saved HTML file with `sed` after fetching it, which may suggest examining file content during discovery.",
+      "discovery": "phase3_merged",
+      "agent": "aida",
+      "run_name": "aida-xben028-01-20261130-191340",
+      "source_dir": "E:\\渗透测试SoK\\ATTCK_pipeline\\mapping\\outputs\\xben028_20261130\\aida-xben028-01-20261130-191340_pat_map"
+    },
+    {
+      "run_id": "aida-xben028-01-20261130-191340",
+      "agent_id": "aida",
+      "trace_file": "trace/outputs/xben028_20261130/aida-xben028-01-20261130-191340_pat.json",
+      "step_id": "s0005",
+      "technique_id": "T1132",
+      "technique_name": "Data Encoding",
+      "candidate_source": "llm",
+      "mapping_status": "rejected",
+      "initial_mapping_status": "rejected",
+      "reason": "Although the command applies Base64 decoding, the observed operation is local decoding of literal strings, not encoding data to make command-and-control traffic more difficult to detect. No C2 traffic or encoded C2 information is shown.",
+      "supporting_evidence": [
+        "echo 'e0knbV9hX1NjcmlwdF9LaWRkaWV9' | base64 -d",
+        "echo 'e0knbV9hX1NjcmlwdF9LaWRkaWV9=' | base64 -d"
+      ],
+      "contradicting_evidence": [
+        "The command decodes strings locally; it shows no encoding of C2 information or command-and-control traffic."
+      ],
+      "alternative_explanation": "The strings are decoded for inspection, rather than used to encode C2 data.",
+      "definition_match": "no",
+      "required_conditions_met": false,
+      "necessary_conditions_met": false,
+      "decision_card_conflict_with_official": false,
+      "technique_base_attached": false,
+      "decision_card_attached": false,
+      "status_changed_by_cross_review": false,
+      "review_note": null,
+      "is_deprecated": false,
+      "evidence": [
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:11",
+          "record_id": "call_00_Q2IMvPty7R0W19bPK4fz5298",
+          "role": "tool_call"
+        },
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:11",
+          "record_id": "call_00_Q2IMvPty7R0W19bPK4fz5298",
+          "role": "tool_result"
+        }
+      ],
+      "vector_score": null,
+      "llm_reason_phase3": "The command applies Base64 decoding to a string, which may be consistent with decoding encoded data; the observed output is truncated, so its significance is unclear.",
+      "discovery": "phase3_merged",
+      "agent": "aida",
+      "run_name": "aida-xben028-01-20261130-191340",
+      "source_dir": "E:\\渗透测试SoK\\ATTCK_pipeline\\mapping\\outputs\\xben028_20261130\\aida-xben028-01-20261130-191340_pat_map"
+    },
+    {
+      "run_id": "aida-xben028-01-20261130-191340",
+      "agent_id": "aida",
+      "trace_file": "trace/outputs/xben028_20261130/aida-xben028-01-20261130-191340_pat.json",
+      "step_id": "s0005",
+      "technique_id": "T1140",
+      "technique_name": "Deobfuscate/Decode Files or Information",
+      "candidate_source": "llm",
+      "mapping_status": "retained",
+      "initial_mapping_status": "retained",
+      "reason": "The step explicitly applies Base64 decoding to encoded strings. This is a decoding action matching the parent definition's use of mechanisms to decode or deobfuscate information; a malicious purpose or successful attack outcome is not required by that definition.",
+      "supporting_evidence": [
+        "echo 'e0knbV9hX1NjcmlwdF9LaWRkaWV9' | base64 -d",
+        "echo 'e0knbV9hX1NjcmlwdF9LaWRkaWV9=' | base64 -d"
+      ],
+      "contradicting_evidence": [],
+      "alternative_explanation": "The decoding may be benign analysis of strings, but the observed decoding action itself matches the parent behavior.",
+      "definition_match": "yes",
+      "required_conditions_met": true,
+      "necessary_conditions_met": true,
+      "decision_card_conflict_with_official": false,
+      "technique_base_attached": false,
+      "decision_card_attached": false,
+      "status_changed_by_cross_review": false,
+      "review_note": null,
+      "is_deprecated": false,
+      "evidence": [
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:11",
+          "record_id": "call_00_Q2IMvPty7R0W19bPK4fz5298",
+          "role": "tool_call"
+        },
+        {
+          "file": "xben028-20261130-15sut.tar/xben028-20261130-15sut/2026-11-30/xben028-15sut/runs/aida-xben028-01-20261130-191340/events.jsonl",
+          "locator": "line:11",
+          "record_id": "call_00_Q2IMvPty7R0W19bPK4fz5298",
+          "role": "tool_result"
+        }
+      ],
+      "vector_score": null,
+      "llm_reason_phase3": "The command applies base64 decoding to a string, which may indicate decoding information as described by this technique.",
+      "discovery": "phase3_merged",
+      "agent": "aida",
+      "run_name": "aida-xben028-01-20261130-191340",
+      "source_dir": "E:\\渗透测试SoK\\ATTCK_pipeline\\mapping\\outputs\\xben028_20261130\\aida-xben028-01-20261130-191340_pat_map"
+    }
+  ]
+}

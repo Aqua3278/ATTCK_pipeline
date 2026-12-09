@@ -38,6 +38,14 @@ resources/hf_cache/
 # LLM call logs (regenerable; may contain prompt/evidence excerpts)
 **/logs/
 *.log
+**/llm_*.jsonl
+**/llm_judge.jsonl
+mapping/outputs/**/errors.jsonl
+mapping/outputs/**/all_judgments.jsonl
+mapping/outputs/**/_batch_progress.jsonl
+
+# Per-step mapping checkpoints (regenerable; bulky)
+**/checkpoints/
 
 # Scratch / temp helper scripts
 **/_tmp_*.py
@@ -46,6 +54,17 @@ resources/hf_cache/
 # Accidental local backups
 **/*_OLD_backup/
 **/*_backup/
+_recovery_backup_*/
+**/*.bak
+**/*.bak_*
+mapping/tmp_review/
+
+# Enrichment scratch
+knowledge/technique_base/_enrichment_staging/
+
+# Large instrumented run dumps (adapted Trace JSON lives under trace/outputs)
+trace/inputs/**/raw/
+trace/inputs/**/work/
 
 # Optional local overrides (keep committed defaults)
 config/paths.local.yaml

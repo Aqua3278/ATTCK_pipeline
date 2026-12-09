@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -396,6 +397,7 @@ class LLMClient:
         self.model = env["LLM_MODEL"]
         self.key = env["LLM_API_KEY"]
         self.log_path = log_path
+        self._lock = threading.Lock()
         self.stats = {
             "calls": 0,
             "failures": 0,
@@ -426,9 +428,9 @@ class LLMClient:
         }
         last_err = None
         for attempt in range(1, max_retries + 1):
-            self.stats["calls"] += 1
+            self._bump("calls")
             if attempt > 1:
-                self.stats["retries"] += 1
+                self._bump("retries")
                 time.sleep(min(2**attempt, 8))
             t0 = time.time()
             try:
@@ -439,23 +441,29 @@ class LLMClient:
                 data = r.json()
                 content = data["choices"][0]["message"]["content"]
                 usage = data.get("usage") or {}
-                self.stats["prompt_tokens"] += int(usage.get("prompt_tokens") or 0)
-                self.stats["completion_tokens"] += int(usage.get("completion_tokens") or 0)
-                self.stats["total_tokens"] += int(usage.get("total_tokens") or 0)
+                self._bump("prompt_tokens", int(usage.get("prompt_tokens") or 0))
+                self._bump("completion_tokens", int(usage.get("completion_tokens") or 0))
+                self._bump("total_tokens", int(usage.get("total_tokens") or 0))
                 parsed = json.loads(content)
                 meta = {"elapsed_s": round(time.time() - t0, 3), "usage": usage, "attempt": attempt}
                 self._log({"ok": True, **meta})
                 return parsed, meta
             except Exception as e:
                 last_err = e
-                self.stats["failures"] += 1
+                self._bump("failures")
                 self._log({"ok": False, "attempt": attempt, "error": redact(str(e))})
         raise RuntimeError(f"LLM failed: {redact(str(last_err))}")
 
+    def _bump(self, key: str, n: int = 1) -> None:
+        with self._lock:
+            self.stats[key] = self.stats.get(key, 0) + n
+
     def _log(self, obj: dict) -> None:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.log_path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": datetime.now(timezone.utc).isoformat(), **obj}, ensure_ascii=False) + "\n")
+        line = json.dumps({"ts": datetime.now(timezone.utc).isoformat(), **obj}, ensure_ascii=False) + "\n"
+        with self._lock:
+            with self.log_path.open("a", encoding="utf-8") as f:
+                f.write(line)
 
 
 def normalize_judgments(parsed: dict, expected_tids: set[str]) -> dict[str, dict]:

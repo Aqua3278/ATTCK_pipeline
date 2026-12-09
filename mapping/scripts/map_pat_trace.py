@@ -3,19 +3,30 @@
 
 Writes only under mapping/outputs/<run_tag>/ — does not overwrite formal corpus outputs.
 
+Per-step checkpoints land under:
+  <out-dir>/checkpoints/phase3/<step_id>.json
+  <out-dir>/checkpoints/phase4/<step_id>.json
+
+Resume after interrupt / quota exhaustion:
+  python map_pat_trace.py --trace ... --workers 8 --resume
+
 Example:
-  python map_pat_trace.py --trace ../outputs/cairn_xben045_pat.json
+  python map_pat_trace.py --trace ../outputs/cairn_xben045_pat.json --workers 8
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+import threading
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 CAND_SCRIPTS = ROOT / "candidates" / "scripts"
@@ -34,13 +45,45 @@ from phase3_lib import (  # noqa: E402
 from judgment_rules import apply_all_judgment_rules  # noqa: E402
 from mapping_lib import (  # noqa: E402
     LLMClient as JudgeLLMClient,
-    build_judge_user,
     fallback_rejected,
-    fallback_uncertain,  # alias of fallback_rejected
+    fallback_uncertain,  # alias of fallback_rejected  # noqa: F401
     load_judge_system_prompt,
-    normalize_judgments,
 )
 from run_mapping import judge_step  # noqa: E402
+
+
+def _atomic_write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _load_json(path: Path) -> Any | None:
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
+def _ckpt_path(out_dir: Path, phase: str, step_id: str) -> Path:
+    safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in step_id)
+    return out_dir / "checkpoints" / phase / f"{safe}.json"
+
+
+def _phase4_ckpt_usable(cached: dict | None) -> bool:
+    """True only for complete Phase4 results (not LLM/billing fallbacks)."""
+    if not isinstance(cached, dict):
+        return False
+    if "summary" not in cached or "judgments" not in cached:
+        return False
+    for j in cached.get("judgments") or []:
+        reason = str(j.get("reason") or "")
+        if reason.startswith("judge_error"):
+            return False
+    return True
 
 
 def main() -> int:
@@ -57,7 +100,25 @@ def main() -> int:
         default=None,
         help="Output directory (default: mapping/outputs/<run_id>_pat_map)",
     )
+    ap.add_argument(
+        "--workers",
+        type=int,
+        default=8,
+        help="Parallel steps per phase (default: 8; use 1 to reproduce the old serial run)",
+    )
+    ap.add_argument(
+        "--resume",
+        action="store_true",
+        help="Skip steps that already have checkpoints under <out-dir>/checkpoints/",
+    )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="Ignore existing checkpoints and re-run all steps (still writes new checkpoints)",
+    )
     args = ap.parse_args()
+    workers = max(1, int(args.workers))
+    resume = bool(args.resume) and not bool(args.force)
 
     trace_path = args.trace.resolve()
     if not trace_path.is_file():
@@ -69,6 +130,10 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     log_dir = out_dir / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
+    ckpt3_dir = out_dir / "checkpoints" / "phase3"
+    ckpt4_dir = out_dir / "checkpoints" / "phase4"
+    ckpt3_dir.mkdir(parents=True, exist_ok=True)
+    ckpt4_dir.mkdir(parents=True, exist_ok=True)
 
     env = load_dotenv(ROOT / ".env")
     catalog = load_parent_catalog()
@@ -88,15 +153,33 @@ def main() -> int:
     t0 = time.time()
     step_rows: list[dict] = []
     all_merged: list[dict] = []
+    resume_stats = {"phase3_skipped": 0, "phase3_ran": 0, "phase4_skipped": 0, "phase4_ran": 0}
     print(f"[map_pat] trace={trace_path}")
-    print(f"[map_pat] steps={len(trace['steps'])} parents={len(catalog)} out={out_dir}")
+    print(
+        f"[map_pat] steps={len(trace['steps'])} parents={len(catalog)} "
+        f"workers={workers} resume={resume} force={bool(args.force)} out={out_dir}"
+    )
 
-    for i, beh in enumerate(behaviors, 1):
-        print(
-            f"[phase3] {i}/{len(behaviors)} {beh['step_id']} "
-            f"suff={beh.get('information_sufficient')} ...",
-            flush=True,
-        )
+    progress = {"phase3": 0, "phase4": 0}
+    prog_lock = threading.Lock()
+
+    def _tick(phase: str, total: int, step_id: str, detail: str = "") -> None:
+        with prog_lock:
+            progress[phase] += 1
+            done = progress[phase]
+        print(f"[{phase}] {done}/{total} {step_id} {detail}", flush=True)
+
+    def _phase3_one(beh: dict) -> tuple[list[dict], dict]:
+        sid = beh["step_id"]
+        ckpt = _ckpt_path(out_dir, "phase3", sid)
+        if resume:
+            cached = _load_json(ckpt)
+            if isinstance(cached, dict) and "row" in cached and "merged" in cached:
+                with prog_lock:
+                    resume_stats["phase3_skipped"] += 1
+                _tick("phase3", len(behaviors), sid, f"resume cands={len(cached['merged'])}")
+                return cached["merged"], cached["row"]
+
         disc = discover_step_candidates(
             beh,
             catalog,
@@ -106,23 +189,41 @@ def main() -> int:
             enable_vector=False,
         )
         merged = disc["merged_candidates"]
-        all_merged.extend(merged)
-        step_rows.append(
+        row = {
+            "run_id": beh["run_id"],
+            "step_id": sid,
+            "information_sufficient": beh.get("information_sufficient"),
+            "insufficient_reason": beh.get("insufficient_reason"),
+            "n_candidates": len(merged),
+            "candidates": merged,
+            "llm_error": disc.get("llm_error"),
+            "skipped": disc.get("skipped"),
+        }
+        _atomic_write_json(
+            ckpt,
             {
-                "run_id": beh["run_id"],
-                "step_id": beh["step_id"],
-                "information_sufficient": beh.get("information_sufficient"),
-                "insufficient_reason": beh.get("insufficient_reason"),
-                "n_candidates": len(merged),
-                "candidates": merged,
-                "llm_error": disc.get("llm_error"),
-                "skipped": disc.get("skipped"),
-            }
+                "step_id": sid,
+                "saved_at_utc": datetime.now(timezone.utc).isoformat(),
+                "merged": merged,
+                "row": row,
+            },
         )
-        print(
-            f"  -> cands={len(merged)} err={disc.get('llm_error')!r}",
-            flush=True,
+        with prog_lock:
+            resume_stats["phase3_ran"] += 1
+        _tick(
+            "phase3",
+            len(behaviors),
+            sid,
+            f"suff={beh.get('information_sufficient')} cands={len(merged)} err={disc.get('llm_error')!r}",
         )
+        return merged, row
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        phase3_results = list(ex.map(_phase3_one, behaviors))
+
+    for merged, row in phase3_results:
+        all_merged.extend(merged)
+        step_rows.append(row)
 
     (out_dir / "behavior_descriptions.json").write_text(
         json.dumps(
@@ -146,6 +247,9 @@ def main() -> int:
                     "created_at_utc": datetime.now(timezone.utc).isoformat(),
                     "strategy": "llm_only",
                     "n_candidate_mentions": len(all_merged),
+                    "resume": resume,
+                    "phase3_skipped": resume_stats["phase3_skipped"],
+                    "phase3_ran": resume_stats["phase3_ran"],
                 },
                 "steps": step_rows,
             },
@@ -154,56 +258,76 @@ def main() -> int:
         ),
         encoding="utf-8",
     )
+    print(
+        f"[map_pat] phase3 done skipped={resume_stats['phase3_skipped']} "
+        f"ran={resume_stats['phase3_ran']}",
+        flush=True,
+    )
 
     by_beh = {(b["run_id"], b["step_id"]): b for b in behaviors}
-    judgments: list[dict] = []
-    step_summaries: list[dict] = []
 
-    for i, row in enumerate(step_rows, 1):
-        key = (row["run_id"], row["step_id"])
-        beh = by_beh[key]
+    def _skipped_summary(row: dict, status: str, unmatched: bool) -> dict:
+        return {
+            "run_id": row["run_id"],
+            "step_id": row["step_id"],
+            "information_sufficient": status != "insufficient_evidence",
+            "n_candidates_phase3": 0,
+            "n_judgments": 0,
+            "retained_tids": [],
+            "rejected_tids": [],
+            "uncertain_tids": [],
+            "step_status": status,
+            "unmatched": unmatched,
+        }
+
+    def _phase4_one(row: dict) -> tuple[dict, list[dict]]:
+        sid = row["step_id"]
+        ckpt = _ckpt_path(out_dir, "phase4", sid)
+        if resume:
+            cached = _load_json(ckpt)
+            if _phase4_ckpt_usable(cached):
+                with prog_lock:
+                    resume_stats["phase4_skipped"] += 1
+                _tick("phase4", len(step_rows), sid, "resume")
+                return cached["summary"], cached["judgments"]
+
+        beh = by_beh[(row["run_id"], sid)]
         cands = row["candidates"]
-        print(
-            f"[phase4] {i}/{len(step_rows)} {row['step_id']} cands={len(cands)} ...",
-            flush=True,
-        )
         if not beh.get("information_sufficient"):
-            step_summaries.append(
+            summary, judgments = _skipped_summary(row, "insufficient_evidence", False), []
+            _atomic_write_json(
+                ckpt,
                 {
-                    "run_id": row["run_id"],
-                    "step_id": row["step_id"],
-                    "information_sufficient": False,
-                    "n_candidates_phase3": 0,
-                    "n_judgments": 0,
-                    "retained_tids": [],
-                    "rejected_tids": [],
-                    "uncertain_tids": [],
-                    "step_status": "insufficient_evidence",
-                    "unmatched": False,
-                }
+                    "step_id": sid,
+                    "saved_at_utc": datetime.now(timezone.utc).isoformat(),
+                    "summary": summary,
+                    "judgments": judgments,
+                },
             )
-            continue
+            with prog_lock:
+                resume_stats["phase4_ran"] += 1
+            _tick("phase4", len(step_rows), sid, "insufficient")
+            return summary, judgments
         if not cands:
-            step_summaries.append(
+            summary, judgments = _skipped_summary(row, "unmatched", True), []
+            _atomic_write_json(
+                ckpt,
                 {
-                    "run_id": row["run_id"],
-                    "step_id": row["step_id"],
-                    "information_sufficient": True,
-                    "n_candidates_phase3": 0,
-                    "n_judgments": 0,
-                    "retained_tids": [],
-                    "rejected_tids": [],
-                    "uncertain_tids": [],
-                    "step_status": "unmatched",
-                    "unmatched": True,
-                }
+                    "step_id": sid,
+                    "saved_at_utc": datetime.now(timezone.utc).isoformat(),
+                    "summary": summary,
+                    "judgments": judgments,
+                },
             )
-            continue
+            with prog_lock:
+                resume_stats["phase4_ran"] += 1
+            _tick("phase4", len(step_rows), sid, "no candidates")
+            return summary, judgments
 
         rows, _meta, err = judge_step(judge_llm, beh, cands, parents, judge_system)
         if err:
-            print(f"  ! judge error: {err}", flush=True)
-            # fall back: mark all rejected (binary statuses)
+            # Do NOT checkpoint: resume must re-run LLM failures (e.g. 402 balance).
+            # In-memory fallback keeps this process able to finish aggregating.
             rows = []
             for c in cands:
                 j = fallback_rejected(c["technique_id"], f"judge_error: {err}")
@@ -211,7 +335,7 @@ def main() -> int:
                     "run_id": beh["run_id"],
                     "agent_id": beh.get("agent_id"),
                     "trace_file": beh.get("trace_file"),
-                    "step_id": beh["step_id"],
+                    "step_id": sid,
                     "technique_id": c["technique_id"],
                     "technique_name": parents[c["technique_id"]]["name"],
                     "candidate_source": c.get("candidate_source"),
@@ -230,30 +354,69 @@ def main() -> int:
                 }
                 apply_all_judgment_rules(row_j, beh)
                 rows.append(row_j)
-
-        retained = [j for j in rows if j["mapping_status"] == "retained"]
-        rejected = [j for j in rows if j["mapping_status"] == "rejected"]
-        uncertain = [j for j in rows if j["mapping_status"] == "uncertain"]
-        unmatched = len(retained) == 0
-        step_summaries.append(
-            {
+            if ckpt.is_file():
+                try:
+                    ckpt.unlink()
+                except OSError:
+                    pass
+            retained = [j for j in rows if j["mapping_status"] == "retained"]
+            summary = {
                 "run_id": row["run_id"],
-                "step_id": row["step_id"],
+                "step_id": sid,
                 "information_sufficient": True,
                 "n_candidates_phase3": len(cands),
                 "n_judgments": len(rows),
                 "retained_tids": [j["technique_id"] for j in retained],
-                "rejected_tids": [j["technique_id"] for j in rejected],
-                "uncertain_tids": [j["technique_id"] for j in uncertain],
+                "rejected_tids": [j["technique_id"] for j in rows if j["mapping_status"] == "rejected"],
+                "uncertain_tids": [j["technique_id"] for j in rows if j["mapping_status"] == "uncertain"],
                 "step_status": "mapped" if retained else "unmatched",
-                "unmatched": unmatched,
+                "unmatched": len(retained) == 0,
             }
+            with prog_lock:
+                resume_stats["phase4_ran"] += 1
+            _tick("phase4", len(step_rows), sid, f"cands={len(cands)} judge_error={err!r} (no ckpt)")
+            return summary, rows
+
+        retained = [j for j in rows if j["mapping_status"] == "retained"]
+        rejected = [j for j in rows if j["mapping_status"] == "rejected"]
+        uncertain = [j for j in rows if j["mapping_status"] == "uncertain"]
+        summary = {
+            "run_id": row["run_id"],
+            "step_id": sid,
+            "information_sufficient": True,
+            "n_candidates_phase3": len(cands),
+            "n_judgments": len(rows),
+            "retained_tids": [j["technique_id"] for j in retained],
+            "rejected_tids": [j["technique_id"] for j in rejected],
+            "uncertain_tids": [j["technique_id"] for j in uncertain],
+            "step_status": "mapped" if retained else "unmatched",
+            "unmatched": len(retained) == 0,
+        }
+        _atomic_write_json(
+            ckpt,
+            {
+                "step_id": sid,
+                "saved_at_utc": datetime.now(timezone.utc).isoformat(),
+                "summary": summary,
+                "judgments": rows,
+            },
         )
-        judgments.extend(rows)
-        print(
-            f"  -> retained={ [j['technique_id'] for j in retained] }",
-            flush=True,
-        )
+        with prog_lock:
+            resume_stats["phase4_ran"] += 1
+        detail = f"cands={len(cands)} retained={[j['technique_id'] for j in retained]}"
+        _tick("phase4", len(step_rows), sid, detail)
+        return summary, rows
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        phase4_results = list(ex.map(_phase4_one, step_rows))
+
+    step_summaries: list[dict] = [s for s, _rows in phase4_results]
+    judgments: list[dict] = [j for _s, rows in phase4_results for j in rows]
+    print(
+        f"[map_pat] phase4 done skipped={resume_stats['phase4_skipped']} "
+        f"ran={resume_stats['phase4_ran']}",
+        flush=True,
+    )
 
     elapsed = round(time.time() - t0, 2)
     status_ctr = Counter(j["mapping_status"] for j in judgments)
@@ -270,8 +433,13 @@ def main() -> int:
         "base_url": env.get("LLM_BASE_URL"),
         "judge_prompt_source": judge_source,
         "elapsed_seconds": elapsed,
+        "workers": workers,
+        "resume": resume,
+        "force": bool(args.force),
+        "checkpoint_stats": dict(resume_stats),
         "phase3_llm_stats": cand_llm.stats,
         "phase4_llm_stats": judge_llm.stats,
+        "note": "llm_stats cover this process only; resumed steps are excluded",
     }
     overall = {
         "total_steps": len(step_summaries),
