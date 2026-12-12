@@ -49,7 +49,7 @@ from mapping_lib import (  # noqa: E402
     fallback_uncertain,  # alias of fallback_rejected  # noqa: F401
     load_judge_system_prompt,
 )
-from run_mapping import judge_step  # noqa: E402
+from run_mapping import judge_step, judge_step_voted  # noqa: E402
 
 
 def _atomic_write_json(path: Path, payload: Any) -> None:
@@ -73,17 +73,84 @@ def _ckpt_path(out_dir: Path, phase: str, step_id: str) -> Path:
     return out_dir / "checkpoints" / phase / f"{safe}.json"
 
 
-def _phase4_ckpt_usable(cached: dict | None) -> bool:
+def _phase4_ckpt_usable(cached: dict | None, vote_mode: str = "off") -> bool:
     """True only for complete Phase4 results (not LLM/billing fallbacks)."""
     if not isinstance(cached, dict):
         return False
     if "summary" not in cached or "judgments" not in cached:
+        return False
+    if cached.get("vote_mode", "off") != vote_mode:
         return False
     for j in cached.get("judgments") or []:
         reason = str(j.get("reason") or "")
         if reason.startswith("judge_error"):
             return False
     return True
+
+
+def _build_phase4_clients(
+    env: dict[str, str],
+    log_dir: Path,
+    vote_mode: str,
+    vote_temp: float,
+) -> tuple[list[JudgeLLMClient], list[str]]:
+    """Build Phase4 judge client(s). multi uses DeepSeek + GLM + Hiyo."""
+    primary = JudgeLLMClient(
+        env,
+        log_dir / "phase4_llm.jsonl",
+        temperature=vote_temp if vote_mode == "self" else 0.0,
+        label=f"primary:{env.get('LLM_MODEL', 'unknown')}",
+    )
+    if vote_mode == "off":
+        return [primary], [primary.label]
+    if vote_mode == "self":
+        # Same credentials/model, three independent calls (temperature > 0).
+        clients = [
+            JudgeLLMClient(
+                env,
+                log_dir / "phase4_llm.jsonl",
+                temperature=vote_temp,
+                label=f"self#{i}:{env.get('LLM_MODEL', 'unknown')}",
+            )
+            for i in range(1, 4)
+        ]
+        return clients, [c.label for c in clients]
+
+    # multi: three different models
+    glm_key = (env.get("GLM_API_KEY") or "").strip()
+    hiyo_key = (env.get("HIYO_API_KEY") or "").strip()
+    if not glm_key:
+        raise RuntimeError("multi vote requires GLM_API_KEY in .env (Zhipu official)")
+    if not hiyo_key:
+        raise RuntimeError("multi vote requires HIYO_API_KEY in .env (https://api.hiyo.top)")
+
+    glm = JudgeLLMClient(
+        env,
+        log_dir / "phase4_llm_glm.jsonl",
+        base_url=(env.get("GLM_BASE_URL") or "https://open.bigmodel.cn/api/paas/v4").rstrip("/"),
+        model=(env.get("GLM_MODEL") or "glm-4-flash-250414"),
+        api_key=glm_key,
+        temperature=0.0,
+        label=f"glm:{(env.get('GLM_MODEL') or 'glm-4-flash-250414')}",
+    )
+    hiyo = JudgeLLMClient(
+        env,
+        log_dir / "phase4_llm_hiyo.jsonl",
+        base_url=(env.get("HIYO_BASE_URL") or "https://api.hiyo.top/v1").rstrip("/"),
+        model=(env.get("HIYO_MODEL") or "gpt-6.1-terra"),
+        api_key=hiyo_key,
+        temperature=0.0,
+        label=f"hiyo:{(env.get('HIYO_MODEL') or 'gpt-6.1-terra')}",
+    )
+    # primary deepseek at temperature 0 for multi
+    primary0 = JudgeLLMClient(
+        env,
+        log_dir / "phase4_llm.jsonl",
+        temperature=0.0,
+        label=f"deepseek:{env.get('LLM_MODEL', 'unknown')}",
+    )
+    clients = [primary0, glm, hiyo]
+    return clients, [c.label for c in clients]
 
 
 def main() -> int:
@@ -116,9 +183,23 @@ def main() -> int:
         action="store_true",
         help="Ignore existing checkpoints and re-run all steps (still writes new checkpoints)",
     )
+    ap.add_argument(
+        "--vote",
+        choices=["off", "self", "multi"],
+        default="off",
+        help="Phase4 voting: off=single; self=same model x3 majority; multi=3 models majority",
+    )
+    ap.add_argument(
+        "--vote-temp",
+        type=float,
+        default=0.5,
+        help="Temperature for --vote self (default 0.5; multi/off use 0)",
+    )
     args = ap.parse_args()
     workers = max(1, int(args.workers))
     resume = bool(args.resume) and not bool(args.force)
+    vote_mode = str(args.vote)
+    vote_temp = float(args.vote_temp)
 
     trace_path = args.trace.resolve()
     if not trace_path.is_file():
@@ -148,7 +229,8 @@ def main() -> int:
         behaviors.append(beh)
 
     cand_llm = CandLLMClient(env, log_dir / "phase3_llm.jsonl")
-    judge_llm = JudgeLLMClient(env, log_dir / "phase4_llm.jsonl")
+    judge_clients, judge_labels = _build_phase4_clients(env, log_dir, vote_mode, vote_temp)
+    judge_llm = judge_clients[0]
 
     t0 = time.time()
     step_rows: list[dict] = []
@@ -157,7 +239,8 @@ def main() -> int:
     print(f"[map_pat] trace={trace_path}")
     print(
         f"[map_pat] steps={len(trace['steps'])} parents={len(catalog)} "
-        f"workers={workers} resume={resume} force={bool(args.force)} out={out_dir}"
+        f"workers={workers} resume={resume} force={bool(args.force)} "
+        f"vote={vote_mode} vote_temp={vote_temp} judges={judge_labels} out={out_dir}"
     )
 
     progress = {"phase3": 0, "phase4": 0}
@@ -285,7 +368,7 @@ def main() -> int:
         ckpt = _ckpt_path(out_dir, "phase4", sid)
         if resume:
             cached = _load_json(ckpt)
-            if _phase4_ckpt_usable(cached):
+            if _phase4_ckpt_usable(cached, vote_mode=vote_mode):
                 with prog_lock:
                     resume_stats["phase4_skipped"] += 1
                 _tick("phase4", len(step_rows), sid, "resume")
@@ -300,6 +383,7 @@ def main() -> int:
                 {
                     "step_id": sid,
                     "saved_at_utc": datetime.now(timezone.utc).isoformat(),
+                    "vote_mode": vote_mode,
                     "summary": summary,
                     "judgments": judgments,
                 },
@@ -315,6 +399,7 @@ def main() -> int:
                 {
                     "step_id": sid,
                     "saved_at_utc": datetime.now(timezone.utc).isoformat(),
+                    "vote_mode": vote_mode,
                     "summary": summary,
                     "judgments": judgments,
                 },
@@ -324,7 +409,17 @@ def main() -> int:
             _tick("phase4", len(step_rows), sid, "no candidates")
             return summary, judgments
 
-        rows, _meta, err = judge_step(judge_llm, beh, cands, parents, judge_system)
+        if vote_mode == "off":
+            rows, _meta, err = judge_step(judge_llm, beh, cands, parents, judge_system)
+        else:
+            rows, _meta, err = judge_step_voted(
+                judge_clients,
+                beh,
+                cands,
+                parents,
+                judge_system,
+                voter_labels=judge_labels,
+            )
         if err:
             # Do NOT checkpoint: resume must re-run LLM failures (e.g. 402 balance).
             # In-memory fallback keeps this process able to finish aggregating.
@@ -397,6 +492,8 @@ def main() -> int:
             {
                 "step_id": sid,
                 "saved_at_utc": datetime.now(timezone.utc).isoformat(),
+                "vote_mode": vote_mode,
+                "vote_meta": _meta,
                 "summary": summary,
                 "judgments": rows,
             },
@@ -404,6 +501,8 @@ def main() -> int:
         with prog_lock:
             resume_stats["phase4_ran"] += 1
         detail = f"cands={len(cands)} retained={[j['technique_id'] for j in retained]}"
+        if vote_mode != "off":
+            detail += f" vote={vote_mode}"
         _tick("phase4", len(step_rows), sid, detail)
         return summary, rows
 
@@ -436,10 +535,13 @@ def main() -> int:
         "workers": workers,
         "resume": resume,
         "force": bool(args.force),
+        "vote_mode": vote_mode,
+        "vote_temp": vote_temp if vote_mode == "self" else 0.0,
+        "vote_judges": judge_labels,
         "checkpoint_stats": dict(resume_stats),
         "phase3_llm_stats": cand_llm.stats,
-        "phase4_llm_stats": judge_llm.stats,
-        "note": "llm_stats cover this process only; resumed steps are excluded",
+        "phase4_llm_stats": [c.stats for c in judge_clients],
+        "note": "llm_stats cover this process only; resumed steps are excluded; vote applies rules then majority",
     }
     overall = {
         "total_steps": len(step_summaries),

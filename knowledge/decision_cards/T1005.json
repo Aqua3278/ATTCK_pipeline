@@ -23,14 +23,14 @@
   ],
   "retention_conditions": [
     {
-      "condition": "Retain when the step collects sensitive/local data objects from the accessed system's local sources (including via interpreters/CLIs that interact with the filesystem).",
+      "condition": "Retain when the step attempts to collect sensitive/local data objects from the accessed system's local sources (including via interpreters/CLIs that interact with the filesystem), whether or not data is returned.",
       "source_nature": "Explicit",
       "source_quote": "Adversaries may do this using a [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059), such as [cmd](https://attack.mitre.org/software/S0106) as well as a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008), which have functionality to interact with the file system to gather information."
     }
   ],
   "supporting_evidence": [
     {
-      "evidence": "Reading/collecting sensitive local files (e.g., passwd, configs, DB files) from the accessed system with content returned in this step.",
+      "evidence": "Reading/collecting attempts against sensitive local files (e.g., passwd, configs, DB files) on the accessed system, whether or not content is returned in this step.",
       "source_nature": "Derived",
       "why": "Shows search/collection of local sensitive data sources."
     }
@@ -43,11 +43,6 @@
     },
     {
       "condition": "Do NOT retain for filesystem layout enumeration without collecting files of interest/sensitive data (consider T1083).",
-      "source_nature": "Derived",
-      "source_quote": ""
-    },
-    {
-      "condition": "REJECT when a local path is accessed but returned content is missing/truncated in the step record, so sensitive-data collection cannot be established from current-step evidence.",
       "source_nature": "Derived",
       "source_quote": ""
     }
@@ -82,9 +77,8 @@
     }
   ],
   "source_basis": [
-    "MITRE ATT&CK Enterprise parent description for T1005",
-    "Review: incomplete multi-part output leading to T1005 misses/false contradictions"
+    "MITRE ATT&CK Enterprise parent description for T1005"
   ],
   "review_status": "draft",
-  "notes": "High priority. Pair evidence-completeness caution with T1087 from review reports. Binary statuses only (retained|rejected); uncertain_conditions cleared."
+  "notes": "High priority. Often co-occurs with T1087 on passwd-like reads. A target-side local-data read attempt suffices; content retrieval is not required. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }

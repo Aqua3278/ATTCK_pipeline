@@ -10,12 +10,15 @@ Full-catalog miss review has been removed by design.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 import time
 import traceback
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -178,6 +181,144 @@ def judge_step(
                 meta = {"cross_review_error": redact(str(e))}
 
     return rows, meta, None
+
+
+def merge_majority_vote(
+    ballots: list[tuple[str, list[dict] | None, str | None]],
+    *,
+    cands: list[dict],
+    beh: dict,
+    parents: dict,
+) -> tuple[list[dict], dict, str | None]:
+    """Merge post-rule ballots by majority mapping_status per technique_id.
+
+    Each ballot is (voter_label, rows_or_none, err_or_none). Rules are assumed
+    already applied inside each successful ballot (judge_step).
+    """
+    vote_meta: dict[str, Any] = {
+        "vote_policy": "rules_then_majority",
+        "n_ballots": len(ballots),
+        "voters": [],
+        "per_tid": {},
+    }
+    ok_ballots: list[tuple[str, dict[str, dict]]] = []
+    for label, rows, err in ballots:
+        vote_meta["voters"].append({"label": label, "ok": rows is not None and not err, "error": err})
+        if rows is None or err:
+            continue
+        by_tid = {r["technique_id"]: r for r in rows}
+        ok_ballots.append((label, by_tid))
+
+    if not ok_ballots:
+        errs = [f"{lab}: {err}" for lab, _rows, err in ballots if err]
+        return [], vote_meta, "; ".join(errs) if errs else "all vote ballots failed"
+
+    merged: list[dict] = []
+    for c in cands:
+        tid = c["technique_id"]
+        statuses: list[str] = []
+        labeled: list[tuple[str, str]] = []
+        for label, by_tid in ok_ballots:
+            row = by_tid.get(tid)
+            if not row:
+                continue
+            st = str(row.get("mapping_status") or "rejected")
+            statuses.append(st)
+            labeled.append((label, st))
+
+        if not statuses:
+            j = fallback_rejected(tid, "vote: technique missing from all successful ballots")
+            row = {
+                "run_id": beh["run_id"],
+                "agent_id": beh.get("agent_id"),
+                "trace_file": beh.get("trace_file"),
+                "step_id": beh["step_id"],
+                "technique_id": tid,
+                "technique_name": parents[tid]["name"],
+                "candidate_source": c.get("candidate_source"),
+                "mapping_status": j["mapping_status"],
+                "reason": j["reason"],
+                "supporting_evidence": j["supporting_evidence"],
+                "contradicting_evidence": j["contradicting_evidence"],
+                "is_deprecated": bool(parents[tid].get("x_mitre_deprecated")),
+                "evidence": beh.get("evidence"),
+                "discovery": "phase3_merged",
+                "vote": {"ballots": labeled, "winner": "rejected", "tie_break": False},
+            }
+            apply_all_judgment_rules(row, beh)
+            merged.append(row)
+            vote_meta["per_tid"][tid] = row["vote"]
+            continue
+
+        ctr = Counter(statuses)
+        # Prefer retained/rejected binary; on exact tie -> rejected (stricter).
+        top = ctr.most_common()
+        winner = top[0][0]
+        tie_break = False
+        if len(top) >= 2 and top[0][1] == top[1][1]:
+            winner = "rejected"
+            tie_break = True
+
+        source = None
+        source_label = None
+        for label, by_tid in ok_ballots:
+            row = by_tid.get(tid)
+            if row and row.get("mapping_status") == winner:
+                source = row
+                source_label = label
+                break
+        if source is None:
+            source_label, by_tid = ok_ballots[0]
+            source = by_tid[tid]
+
+        out = copy.deepcopy(source)
+        out["mapping_status"] = winner
+        out["vote"] = {
+            "ballots": [{"label": lab, "mapping_status": st} for lab, st in labeled],
+            "counts": dict(ctr),
+            "winner": winner,
+            "tie_break": tie_break,
+            "source_label": source_label,
+        }
+        if tie_break and source.get("mapping_status") != "rejected":
+            out["reason"] = ("[vote tie-break -> rejected] " + str(out.get("reason") or "")).strip()
+        vote_meta["per_tid"][tid] = out["vote"]
+        merged.append(out)
+
+    return merged, vote_meta, None
+
+
+def judge_step_voted(
+    llms: list[LLMClient],
+    beh: dict,
+    cands: list[dict],
+    parents: dict,
+    judge_system: str,
+    *,
+    voter_labels: list[str] | None = None,
+    **judge_kwargs: Any,
+) -> tuple[list[dict], dict | None, str | None]:
+    """Run judge_step on each client (rules inside), then majority-vote statuses."""
+    if not cands:
+        return [], {"vote_policy": "rules_then_majority", "n_ballots": 0}, None
+    if not llms:
+        return [], None, "no judge clients for vote"
+    labels = voter_labels or [getattr(x, "label", x.model) for x in llms]
+    if len(labels) != len(llms):
+        raise ValueError("voter_labels length must match llms")
+
+    ballots: list[tuple[str, list[dict] | None, str | None]] = []
+    metas: list[dict] = []
+    for llm, label in zip(llms, labels):
+        rows, meta, err = judge_step(llm, beh, cands, parents, judge_system, **judge_kwargs)
+        if meta:
+            metas.append({"label": label, **meta})
+        ballots.append((label, rows if not err else None, err))
+
+    merged, vote_meta, err = merge_majority_vote(ballots, cands=cands, beh=beh, parents=parents)
+    vote_meta["ballot_metas"] = metas
+    return merged, vote_meta, err
+
 
 def main():
     ap = argparse.ArgumentParser()

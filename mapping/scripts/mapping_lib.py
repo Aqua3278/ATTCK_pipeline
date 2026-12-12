@@ -391,11 +391,32 @@ def build_cross_review_user(
     }
     return json.dumps(payload, ensure_ascii=False)
 
+ALLOWED_JUDGE_MODELS = {
+    "deepseek-flash",
+    "deepseek-v4-pro",
+    "gpt-6.1-terra",
+    "glm-4-flash-250414",
+    "GLM-4-Flash-250414",
+}
+
+
 class LLMClient:
-    def __init__(self, env: dict[str, str], log_path: Path):
-        self.base = env["LLM_BASE_URL"].rstrip("/")
-        self.model = env["LLM_MODEL"]
-        self.key = env["LLM_API_KEY"]
+    def __init__(
+        self,
+        env: dict[str, str],
+        log_path: Path,
+        *,
+        base_url: str | None = None,
+        model: str | None = None,
+        api_key: str | None = None,
+        temperature: float = 0.0,
+        label: str | None = None,
+    ):
+        self.base = (base_url or env["LLM_BASE_URL"]).rstrip("/")
+        self.model = model or env["LLM_MODEL"]
+        self.key = api_key or env["LLM_API_KEY"]
+        self.temperature = float(temperature)
+        self.label = label or self.model
         self.log_path = log_path
         self._lock = threading.Lock()
         self.stats = {
@@ -405,13 +426,15 @@ class LLMClient:
             "prompt_tokens": 0,
             "completion_tokens": 0,
             "total_tokens": 0,
+            "model": self.model,
+            "label": self.label,
         }
-        # Allowlisted models for formal/compare runs. Expand deliberately.
-        _allowed = {"deepseek-flash", "deepseek-v4-pro", "gpt-6.1-terra"}
-        if self.model not in _allowed:
+        if self.model not in ALLOWED_JUDGE_MODELS:
             raise RuntimeError(
-                f"Refusing model switch: expected one of {sorted(_allowed)}, got {self.model}"
+                f"Refusing model switch: expected one of {sorted(ALLOWED_JUDGE_MODELS)}, got {self.model}"
             )
+        if not self.key:
+            raise RuntimeError(f"Missing API key for judge client label={self.label!r} model={self.model!r}")
 
     def _url(self) -> str:
         if self.base.endswith("/chat/completions"):
@@ -423,7 +446,7 @@ class LLMClient:
         body = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "temperature": 0.0,
+            "temperature": self.temperature,
             "response_format": {"type": "json_object"},
         }
         last_err = None
@@ -445,13 +468,28 @@ class LLMClient:
                 self._bump("completion_tokens", int(usage.get("completion_tokens") or 0))
                 self._bump("total_tokens", int(usage.get("total_tokens") or 0))
                 parsed = json.loads(content)
-                meta = {"elapsed_s": round(time.time() - t0, 3), "usage": usage, "attempt": attempt}
+                meta = {
+                    "elapsed_s": round(time.time() - t0, 3),
+                    "usage": usage,
+                    "attempt": attempt,
+                    "model": self.model,
+                    "label": self.label,
+                    "temperature": self.temperature,
+                }
                 self._log({"ok": True, **meta})
                 return parsed, meta
             except Exception as e:
                 last_err = e
                 self._bump("failures")
-                self._log({"ok": False, "attempt": attempt, "error": redact(str(e))})
+                self._log(
+                    {
+                        "ok": False,
+                        "attempt": attempt,
+                        "model": self.model,
+                        "label": self.label,
+                        "error": redact(str(e)),
+                    }
+                )
         raise RuntimeError(f"LLM failed: {redact(str(last_err))}")
 
     def _bump(self, key: str, n: int = 1) -> None:

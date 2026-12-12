@@ -18,14 +18,14 @@
   ],
   "retention_conditions": [
     {
-      "condition": "Retain when account enumeration methods (built-in commands, cloud user-list APIs, misconfig leaks of account names/roles) yield account identifiers in this step.",
+      "condition": "Retain when the step attempts account enumeration via built-in commands, cloud user-list APIs, or misconfig leaks of account names/roles, whether or not account identifiers are returned in this step.",
       "source_nature": "Explicit",
       "source_quote": "Adversaries may use several methods to enumerate accounts, including abuse of existing tools, built-in commands, and potential misconfigurations that leak account names and roles or permissions in the targeted environment."
     }
   ],
   "supporting_evidence": [
     {
-      "evidence": "Returned account/username/email listings from the accessed/target environment.",
+      "evidence": "Account-enumeration operations against the accessed/target environment (account-list commands, cloud user-list APIs, reads of account stores), whether or not a listing is returned.",
       "source_nature": "Derived",
       "why": "Direct account discovery objects."
     }
@@ -38,11 +38,6 @@
     },
     {
       "condition": "Do NOT retain for generic identity-info collection about people for targeting without account enumeration on a system/environment (consider T1589).",
-      "source_nature": "Derived",
-      "source_quote": ""
-    },
-    {
-      "condition": "REJECT when an account-related file is accessed but listing content with account identifiers is not present in the current-step evidence record.",
       "source_nature": "Derived",
       "source_quote": ""
     }
@@ -64,7 +59,7 @@
   ],
   "positive_examples": [
     {
-      "example": "Enumerating local users / cloud IAM user list / reading passwd yielding usernames",
+      "example": "Enumerating local users / cloud IAM user list / reading passwd to enumerate usernames",
       "why": "Lists valid accounts/usernames.",
       "source_nature": "Example-based"
     }
@@ -81,5 +76,5 @@
     "Review: T1087/T1005 co-judgment on account file reads"
   ],
   "review_status": "draft",
-  "notes": "High priority. Often co-occurs with T1005 on passwd-like reads; require visible account listing evidence. Binary statuses only (retained|rejected); uncertain_conditions cleared."
+  "notes": "High priority. Often co-occurs with T1005 on passwd-like reads; an account-enumeration attempt suffices, visible listing output is not required. Binary statuses only (retained|rejected); uncertain_conditions cleared."
 }
